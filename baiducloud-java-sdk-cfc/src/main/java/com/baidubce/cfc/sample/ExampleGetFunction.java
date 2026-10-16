@@ -5,6 +5,7 @@ import com.baidubce.BceClientException;
 import com.baidubce.auth.DefaultBceCredentials;
 import com.baidubce.cfc.CfcClient;
 import com.baidubce.cfc.models.GetFunctionRequest;
+import com.baidubce.cfc.models.GetFunctionResponse;
 
 public class ExampleGetFunction {
     public static void main(String[] args) {
@@ -22,7 +23,7 @@ public class ExampleGetFunction {
         getFunctionRequest.setFunctionName("");
         getFunctionRequest.setQualifier("");
         try {
-            client.getFunction(getFunctionRequest);
+            GetFunctionResponse response = client.getFunction(getFunctionRequest);
         } catch (BceClientException e) {
             // 此处仅做打印展示，请谨慎对待异常处理，在工程项目中切勿直接忽略异常。
             System.out.println(e.getMessage());

@@ -6,7 +6,7 @@ import com.baidubce.auth.DefaultBceCredentials;
 import com.baidubce.cfc.CfcClient;
 import com.baidubce.cfc.models.CreateTriggerRequest;
 import com.baidubce.cfc.models.CreateTriggerResponse;
-import java.util.HashMap;
+import com.baidubce.cfc.models.RelationConfiguration;
 
 public class ExampleCreateTrigger {
     public static void main(String[] args) {
@@ -23,7 +23,7 @@ public class ExampleCreateTrigger {
         CreateTriggerRequest createTriggerRequest = new CreateTriggerRequest();
         createTriggerRequest.setTarget("");
         createTriggerRequest.setSource("");
-        createTriggerRequest.setData(new HashMap<>());
+        createTriggerRequest.setData(new RelationConfiguration());
         try {
             CreateTriggerResponse response = client.createTrigger(createTriggerRequest);
             System.out.println(response.toJsonString());

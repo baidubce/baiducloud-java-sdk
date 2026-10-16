@@ -1,7 +1,6 @@
 package com.baidubce.cfc.models;
 
 import com.baidubce.common.BaseBceRequest;
-import java.util.Map;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
@@ -13,6 +12,9 @@ public class UpdateTriggerRequest extends BaseBceRequest {
     */
     @JsonProperty("RelationId")
     private String relationId;
+
+    @JsonProperty("Sid")
+    private String sid;
 
     /**
     * 函数BRN
@@ -30,7 +32,7 @@ public class UpdateTriggerRequest extends BaseBceRequest {
     * 触发器参数配置
     */
     @JsonProperty("Data")
-    private Map<String, String> data;
+    private RelationConfiguration data;
 
     public String getRelationId() {
         return relationId;
@@ -38,6 +40,15 @@ public class UpdateTriggerRequest extends BaseBceRequest {
 
     public UpdateTriggerRequest setRelationId(String relationId) {
         this.relationId = relationId;
+        return this;
+    }
+
+    public String getSid() {
+        return sid;
+    }
+
+    public UpdateTriggerRequest setSid(String sid) {
+        this.sid = sid;
         return this;
     }
 
@@ -59,11 +70,11 @@ public class UpdateTriggerRequest extends BaseBceRequest {
         return this;
     }
 
-    public Map<String, String> getData() {
+    public RelationConfiguration getData() {
         return data;
     }
 
-    public UpdateTriggerRequest setData(Map<String, String> data) {
+    public UpdateTriggerRequest setData(RelationConfiguration data) {
         this.data = data;
         return this;
     }

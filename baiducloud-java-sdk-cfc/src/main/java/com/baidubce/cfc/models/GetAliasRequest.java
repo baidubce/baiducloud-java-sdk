@@ -5,7 +5,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class GetAliasInformationRequest extends BaseBceRequest {
+public class GetAliasRequest extends BaseBceRequest {
 
     /**
     * aliasName
@@ -23,7 +23,7 @@ public class GetAliasInformationRequest extends BaseBceRequest {
         return aliasName;
     }
 
-    public GetAliasInformationRequest setAliasName(String aliasName) {
+    public GetAliasRequest setAliasName(String aliasName) {
         this.aliasName = aliasName;
         return this;
     }
@@ -32,7 +32,7 @@ public class GetAliasInformationRequest extends BaseBceRequest {
         return functionName;
     }
 
-    public GetAliasInformationRequest setFunctionName(String functionName) {
+    public GetAliasRequest setFunctionName(String functionName) {
         this.functionName = functionName;
         return this;
     }

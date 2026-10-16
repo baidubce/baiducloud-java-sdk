@@ -4,10 +4,10 @@ import com.baidubce.BceClientConfiguration;
 import com.baidubce.BceClientException;
 import com.baidubce.auth.DefaultBceCredentials;
 import com.baidubce.cfc.CfcClient;
-import com.baidubce.cfc.models.UpdateWorkflowRequest;
-import com.baidubce.cfc.models.UpdateWorkflowResponse;
+import com.baidubce.cfc.models.GetAliasRequest;
+import com.baidubce.cfc.models.GetAliasResponse;
 
-public class ExampleUpdateWorkflow {
+public class ExampleGetAlias {
     public static void main(String[] args) {
         String endpoint = "Your Endpoint";
         BceClientConfiguration bceClientConfig = new BceClientConfiguration();
@@ -19,13 +19,11 @@ public class ExampleUpdateWorkflow {
         bceClientConfig.setCredentials(new DefaultBceCredentials(ak, sk));
 
         CfcClient client = new CfcClient(bceClientConfig);
-        UpdateWorkflowRequest updateWorkflowRequest = new UpdateWorkflowRequest();
-        updateWorkflowRequest.setName("");
-        updateWorkflowRequest.setType("");
-        updateWorkflowRequest.setDefinition("");
-        updateWorkflowRequest.setDescription("");
+        GetAliasRequest getAliasRequest = new GetAliasRequest();
+        getAliasRequest.setAliasName("");
+        getAliasRequest.setFunctionName("");
         try {
-            UpdateWorkflowResponse response = client.updateWorkflow(updateWorkflowRequest);
+            GetAliasResponse response = client.getAlias(getAliasRequest);
             System.out.println(response.toJsonString());
         } catch (BceClientException e) {
             System.out.println(e.getMessage());

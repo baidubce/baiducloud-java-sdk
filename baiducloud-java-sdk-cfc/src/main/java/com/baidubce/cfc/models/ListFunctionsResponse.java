@@ -14,6 +14,9 @@ public class ListFunctionsResponse extends BaseBceResponse {
     @JsonProperty("Functions")
     private List<FunctionConfiguration> functions;
 
+    @JsonProperty("NextMarker")
+    private String nextMarker;
+
     public List<FunctionConfiguration> getFunctions() {
         return functions;
     }
@@ -23,9 +26,18 @@ public class ListFunctionsResponse extends BaseBceResponse {
         return this;
     }
 
+    public String getNextMarker() {
+        return nextMarker;
+    }
+
+    public ListFunctionsResponse setNextMarker(String nextMarker) {
+        this.nextMarker = nextMarker;
+        return this;
+    }
+
     @Override
     public String toString() {
-        return "ListFunctionsResponse{" + "functions=" + functions + "\n" + "}";
+        return "ListFunctionsResponse{" + "functions=" + functions + "\n" + "nextMarker=" + nextMarker + "\n" + "}";
     }
 
 }

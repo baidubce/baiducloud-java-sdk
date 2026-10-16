@@ -3,6 +3,7 @@ package com.baidubce.cfc.models;
 import com.baidubce.common.BaseBceResponse;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class ListTriggersResponse extends BaseBceResponse {
@@ -11,13 +12,13 @@ public class ListTriggersResponse extends BaseBceResponse {
     * relation
     */
     @JsonProperty("Relation")
-    private Relation relation;
+    private List<Relation> relation;
 
-    public Relation getRelation() {
+    public List<Relation> getRelation() {
         return relation;
     }
 
-    public ListTriggersResponse setRelation(Relation relation) {
+    public ListTriggersResponse setRelation(List<Relation> relation) {
         this.relation = relation;
         return this;
     }

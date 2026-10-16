@@ -4,9 +4,10 @@ import com.baidubce.common.BaseBceResponse;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.List;
+import java.util.Map;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class WorkflowListListflowResponse extends BaseBceResponse {
+public class ListFlowResponse extends BaseBceResponse {
 
     /**
     * 工作流列表；每项包含以下字段
@@ -53,7 +54,7 @@ public class WorkflowListListflowResponse extends BaseBceResponse {
         return flows;
     }
 
-    public WorkflowListListflowResponse setFlows(List<Map<String, String>> flows) {
+    public ListFlowResponse setFlows(List<Map<String, String>> flows) {
         this.flows = flows;
         return this;
     }
@@ -62,7 +63,7 @@ public class WorkflowListListflowResponse extends BaseBceResponse {
         return flowsCreatedTime;
     }
 
-    public WorkflowListListflowResponse setFlowsCreatedTime(String flowsCreatedTime) {
+    public ListFlowResponse setFlowsCreatedTime(String flowsCreatedTime) {
         this.flowsCreatedTime = flowsCreatedTime;
         return this;
     }
@@ -71,7 +72,7 @@ public class WorkflowListListflowResponse extends BaseBceResponse {
         return flowsDefinition;
     }
 
-    public WorkflowListListflowResponse setFlowsDefinition(String flowsDefinition) {
+    public ListFlowResponse setFlowsDefinition(String flowsDefinition) {
         this.flowsDefinition = flowsDefinition;
         return this;
     }
@@ -80,7 +81,7 @@ public class WorkflowListListflowResponse extends BaseBceResponse {
         return flowsDescription;
     }
 
-    public WorkflowListListflowResponse setFlowsDescription(String flowsDescription) {
+    public ListFlowResponse setFlowsDescription(String flowsDescription) {
         this.flowsDescription = flowsDescription;
         return this;
     }
@@ -89,7 +90,7 @@ public class WorkflowListListflowResponse extends BaseBceResponse {
         return flowsLastModifiedTime;
     }
 
-    public WorkflowListListflowResponse setFlowsLastModifiedTime(String flowsLastModifiedTime) {
+    public ListFlowResponse setFlowsLastModifiedTime(String flowsLastModifiedTime) {
         this.flowsLastModifiedTime = flowsLastModifiedTime;
         return this;
     }
@@ -98,7 +99,7 @@ public class WorkflowListListflowResponse extends BaseBceResponse {
         return flowsName;
     }
 
-    public WorkflowListListflowResponse setFlowsName(String flowsName) {
+    public ListFlowResponse setFlowsName(String flowsName) {
         this.flowsName = flowsName;
         return this;
     }
@@ -107,14 +108,14 @@ public class WorkflowListListflowResponse extends BaseBceResponse {
         return flowsType;
     }
 
-    public WorkflowListListflowResponse setFlowsType(String flowsType) {
+    public ListFlowResponse setFlowsType(String flowsType) {
         this.flowsType = flowsType;
         return this;
     }
 
     @Override
     public String toString() {
-        return "WorkflowListListflowResponse{" + "flows=" + flows + "\n" + "flowsCreatedTime=" + flowsCreatedTime + "\n" + "flowsDefinition=" + flowsDefinition + "\n"
+        return "ListFlowResponse{" + "flows=" + flows + "\n" + "flowsCreatedTime=" + flowsCreatedTime + "\n" + "flowsDefinition=" + flowsDefinition + "\n"
                 + "flowsDescription=" + flowsDescription + "\n" + "flowsLastModifiedTime=" + flowsLastModifiedTime + "\n" + "flowsName=" + flowsName + "\n" + "flowsType="
                 + flowsType + "\n" + "}";
     }

@@ -4,10 +4,9 @@ import com.baidubce.BceClientConfiguration;
 import com.baidubce.BceClientException;
 import com.baidubce.auth.DefaultBceCredentials;
 import com.baidubce.cfc.CfcClient;
-import com.baidubce.cfc.models.UpdateAliasInformationRequest;
-import com.baidubce.cfc.models.UpdateAliasInformationResponse;
+import com.baidubce.cfc.models.ListFlowResponse;
 
-public class ExampleUpdateAliasInformation {
+public class ExampleListFlow {
     public static void main(String[] args) {
         String endpoint = "Your Endpoint";
         BceClientConfiguration bceClientConfig = new BceClientConfiguration();
@@ -19,13 +18,8 @@ public class ExampleUpdateAliasInformation {
         bceClientConfig.setCredentials(new DefaultBceCredentials(ak, sk));
 
         CfcClient client = new CfcClient(bceClientConfig);
-        UpdateAliasInformationRequest updateAliasInformationRequest = new UpdateAliasInformationRequest();
-        updateAliasInformationRequest.setFunctionName("");
-        updateAliasInformationRequest.setAliasName("");
-        updateAliasInformationRequest.setFunctionVersion("");
-        updateAliasInformationRequest.setDescription("");
         try {
-            UpdateAliasInformationResponse response = client.updateAliasInformation(updateAliasInformationRequest);
+            ListFlowResponse response = client.listFlow();
             System.out.println(response.toJsonString());
         } catch (BceClientException e) {
             System.out.println(e.getMessage());

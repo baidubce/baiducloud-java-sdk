@@ -4,25 +4,25 @@ import com.baidubce.common.BaseBceRequest;
 import com.fasterxml.jackson.annotation.JsonInclude;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class CreateWorkflowCreateFlowRequest extends BaseBceRequest {
+public class UpdateFlowRequest extends BaseBceRequest {
 
     /**
-    * 工作流的名字，最大长度: 128，最小长度: 1
+    * 要更新的工作流的名字，最大长度: 128，最小长度: 1
     */
     private String name;
 
     /**
-    * 类型，当前为固定值 "FDL"
+    * 类型，当前为固定值"FDL"
     */
     private String type;
 
     /**
-    * 自定义的 yaml，最大长度10000
+    * 满足工作流语法规范的YAML定义，最大长度10000
     */
     private String definition;
 
     /**
-    * 一个简短的说明 0-128字符
+    * 工作流描述信息，最大长度128
     */
     private String description;
 
@@ -30,7 +30,7 @@ public class CreateWorkflowCreateFlowRequest extends BaseBceRequest {
         return name;
     }
 
-    public CreateWorkflowCreateFlowRequest setName(String name) {
+    public UpdateFlowRequest setName(String name) {
         this.name = name;
         return this;
     }
@@ -39,7 +39,7 @@ public class CreateWorkflowCreateFlowRequest extends BaseBceRequest {
         return type;
     }
 
-    public CreateWorkflowCreateFlowRequest setType(String type) {
+    public UpdateFlowRequest setType(String type) {
         this.type = type;
         return this;
     }
@@ -48,7 +48,7 @@ public class CreateWorkflowCreateFlowRequest extends BaseBceRequest {
         return definition;
     }
 
-    public CreateWorkflowCreateFlowRequest setDefinition(String definition) {
+    public UpdateFlowRequest setDefinition(String definition) {
         this.definition = definition;
         return this;
     }
@@ -57,7 +57,7 @@ public class CreateWorkflowCreateFlowRequest extends BaseBceRequest {
         return description;
     }
 
-    public CreateWorkflowCreateFlowRequest setDescription(String description) {
+    public UpdateFlowRequest setDescription(String description) {
         this.description = description;
         return this;
     }

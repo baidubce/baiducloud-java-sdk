@@ -5,7 +5,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class UpdateAliasInformationResponse extends BaseBceResponse {
+public class GetAliasResponse extends BaseBceResponse {
 
     /**
     * 别名的唯一性资源标志符
@@ -65,7 +65,7 @@ public class UpdateAliasInformationResponse extends BaseBceResponse {
         return aliasBrn;
     }
 
-    public UpdateAliasInformationResponse setAliasBrn(String aliasBrn) {
+    public GetAliasResponse setAliasBrn(String aliasBrn) {
         this.aliasBrn = aliasBrn;
         return this;
     }
@@ -74,7 +74,7 @@ public class UpdateAliasInformationResponse extends BaseBceResponse {
         return aliasArn;
     }
 
-    public UpdateAliasInformationResponse setAliasArn(String aliasArn) {
+    public GetAliasResponse setAliasArn(String aliasArn) {
         this.aliasArn = aliasArn;
         return this;
     }
@@ -83,7 +83,7 @@ public class UpdateAliasInformationResponse extends BaseBceResponse {
         return functionName;
     }
 
-    public UpdateAliasInformationResponse setFunctionName(String functionName) {
+    public GetAliasResponse setFunctionName(String functionName) {
         this.functionName = functionName;
         return this;
     }
@@ -92,7 +92,7 @@ public class UpdateAliasInformationResponse extends BaseBceResponse {
         return functionVersion;
     }
 
-    public UpdateAliasInformationResponse setFunctionVersion(String functionVersion) {
+    public GetAliasResponse setFunctionVersion(String functionVersion) {
         this.functionVersion = functionVersion;
         return this;
     }
@@ -101,7 +101,7 @@ public class UpdateAliasInformationResponse extends BaseBceResponse {
         return name;
     }
 
-    public UpdateAliasInformationResponse setName(String name) {
+    public GetAliasResponse setName(String name) {
         this.name = name;
         return this;
     }
@@ -110,7 +110,7 @@ public class UpdateAliasInformationResponse extends BaseBceResponse {
         return description;
     }
 
-    public UpdateAliasInformationResponse setDescription(String description) {
+    public GetAliasResponse setDescription(String description) {
         this.description = description;
         return this;
     }
@@ -119,7 +119,7 @@ public class UpdateAliasInformationResponse extends BaseBceResponse {
         return uid;
     }
 
-    public UpdateAliasInformationResponse setUid(String uid) {
+    public GetAliasResponse setUid(String uid) {
         this.uid = uid;
         return this;
     }
@@ -128,7 +128,7 @@ public class UpdateAliasInformationResponse extends BaseBceResponse {
         return updatedAt;
     }
 
-    public UpdateAliasInformationResponse setUpdatedAt(String updatedAt) {
+    public GetAliasResponse setUpdatedAt(String updatedAt) {
         this.updatedAt = updatedAt;
         return this;
     }
@@ -137,14 +137,14 @@ public class UpdateAliasInformationResponse extends BaseBceResponse {
         return createdAt;
     }
 
-    public UpdateAliasInformationResponse setCreatedAt(String createdAt) {
+    public GetAliasResponse setCreatedAt(String createdAt) {
         this.createdAt = createdAt;
         return this;
     }
 
     @Override
     public String toString() {
-        return "UpdateAliasInformationResponse{" + "aliasBrn=" + aliasBrn + "\n" + "aliasArn=" + aliasArn + "\n" + "functionName=" + functionName + "\n" + "functionVersion="
+        return "GetAliasResponse{" + "aliasBrn=" + aliasBrn + "\n" + "aliasArn=" + aliasArn + "\n" + "functionName=" + functionName + "\n" + "functionVersion="
                 + functionVersion + "\n" + "name=" + name + "\n" + "description=" + description + "\n" + "uid=" + uid + "\n" + "updatedAt=" + updatedAt + "\n" + "createdAt="
                 + createdAt + "\n" + "}";
     }

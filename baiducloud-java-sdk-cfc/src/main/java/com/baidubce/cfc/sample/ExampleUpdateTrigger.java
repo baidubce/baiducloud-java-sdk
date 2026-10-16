@@ -6,7 +6,7 @@ import com.baidubce.auth.DefaultBceCredentials;
 import com.baidubce.cfc.CfcClient;
 import com.baidubce.cfc.models.UpdateTriggerRequest;
 import com.baidubce.cfc.models.UpdateTriggerResponse;
-import java.util.HashMap;
+import com.baidubce.cfc.models.RelationConfiguration;
 
 public class ExampleUpdateTrigger {
     public static void main(String[] args) {
@@ -24,7 +24,7 @@ public class ExampleUpdateTrigger {
         updateTriggerRequest.setRelationId("");
         updateTriggerRequest.setTarget("");
         updateTriggerRequest.setSource("");
-        updateTriggerRequest.setData(new HashMap<>());
+        updateTriggerRequest.setData(new RelationConfiguration());
         try {
             UpdateTriggerResponse response = client.updateTrigger(updateTriggerRequest);
             System.out.println(response.toJsonString());

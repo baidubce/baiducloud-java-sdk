@@ -3,7 +3,6 @@ package com.baidubce.cfc.models;
 import com.baidubce.common.BaseBceResponse;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import java.util.Map;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class PublishVersionResponse extends BaseBceResponse {
@@ -108,7 +107,7 @@ public class PublishVersionResponse extends BaseBceResponse {
     * 环境变量参数
     */
     @JsonProperty("Environment")
-    private Map<String, String> environment;
+    private Environment environment;
 
     /**
     * 单次提交唯一标志
@@ -278,11 +277,11 @@ public class PublishVersionResponse extends BaseBceResponse {
         return this;
     }
 
-    public Map<String, String> getEnvironment() {
+    public Environment getEnvironment() {
         return environment;
     }
 
-    public PublishVersionResponse setEnvironment(Map<String, String> environment) {
+    public PublishVersionResponse setEnvironment(Environment environment) {
         this.environment = environment;
         return this;
     }

@@ -5,7 +5,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class RetrieveExecutionHistoryRequest extends BaseBceRequest {
+public class GetExecutionHistoryRequest extends BaseBceRequest {
 
     /**
     * flowName
@@ -29,7 +29,7 @@ public class RetrieveExecutionHistoryRequest extends BaseBceRequest {
         return flowName;
     }
 
-    public RetrieveExecutionHistoryRequest setFlowName(String flowName) {
+    public GetExecutionHistoryRequest setFlowName(String flowName) {
         this.flowName = flowName;
         return this;
     }
@@ -38,7 +38,7 @@ public class RetrieveExecutionHistoryRequest extends BaseBceRequest {
         return executionName;
     }
 
-    public RetrieveExecutionHistoryRequest setExecutionName(String executionName) {
+    public GetExecutionHistoryRequest setExecutionName(String executionName) {
         this.executionName = executionName;
         return this;
     }
@@ -47,7 +47,7 @@ public class RetrieveExecutionHistoryRequest extends BaseBceRequest {
         return limit;
     }
 
-    public RetrieveExecutionHistoryRequest setLimit(Integer limit) {
+    public GetExecutionHistoryRequest setLimit(Integer limit) {
         this.limit = limit;
         return this;
     }

@@ -1,7 +1,6 @@
 package com.baidubce.cfc.models;
 
 import com.baidubce.common.BaseBceRequest;
-import java.util.Map;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
@@ -24,7 +23,7 @@ public class CreateTriggerRequest extends BaseBceRequest {
     * 触发器参数配置
     */
     @JsonProperty("Data")
-    private Map<String, String> data;
+    private RelationConfiguration data;
 
     public String getTarget() {
         return target;
@@ -44,11 +43,11 @@ public class CreateTriggerRequest extends BaseBceRequest {
         return this;
     }
 
-    public Map<String, String> getData() {
+    public RelationConfiguration getData() {
         return data;
     }
 
-    public CreateTriggerRequest setData(Map<String, String> data) {
+    public CreateTriggerRequest setData(RelationConfiguration data) {
         this.data = data;
         return this;
     }

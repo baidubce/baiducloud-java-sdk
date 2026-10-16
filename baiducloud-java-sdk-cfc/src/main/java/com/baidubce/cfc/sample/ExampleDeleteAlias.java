@@ -4,10 +4,9 @@ import com.baidubce.BceClientConfiguration;
 import com.baidubce.BceClientException;
 import com.baidubce.auth.DefaultBceCredentials;
 import com.baidubce.cfc.CfcClient;
-import com.baidubce.cfc.models.GetAliasInformationRequest;
-import com.baidubce.cfc.models.GetAliasInformationResponse;
+import com.baidubce.cfc.models.DeleteAliasRequest;
 
-public class ExampleGetAliasInformation {
+public class ExampleDeleteAlias {
     public static void main(String[] args) {
         String endpoint = "Your Endpoint";
         BceClientConfiguration bceClientConfig = new BceClientConfiguration();
@@ -19,13 +18,13 @@ public class ExampleGetAliasInformation {
         bceClientConfig.setCredentials(new DefaultBceCredentials(ak, sk));
 
         CfcClient client = new CfcClient(bceClientConfig);
-        GetAliasInformationRequest getAliasInformationRequest = new GetAliasInformationRequest();
-        getAliasInformationRequest.setAliasName("");
-        getAliasInformationRequest.setFunctionName("");
+        DeleteAliasRequest deleteAliasRequest = new DeleteAliasRequest();
+        deleteAliasRequest.setFunctionName("");
+        deleteAliasRequest.setAliasName("");
         try {
-            GetAliasInformationResponse response = client.getAliasInformation(getAliasInformationRequest);
-            System.out.println(response.toJsonString());
+            client.deleteAlias(deleteAliasRequest);
         } catch (BceClientException e) {
+            // 此处仅做打印展示，请谨慎对待异常处理，在工程项目中切勿直接忽略异常。
             System.out.println(e.getMessage());
         }
     }

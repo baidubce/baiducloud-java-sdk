@@ -1,10 +1,11 @@
 package com.baidubce.cfc.models;
 
+import com.baidubce.common.BaseBceResponse;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class FunctionConfiguration {
+public class FunctionConfiguration extends BaseBceResponse {
     /**
      * 用户ID（由数字、字母、下划线组成），长度限制128字符。
      */
@@ -130,6 +131,12 @@ public class FunctionConfiguration {
      */
     @JsonProperty("LogBosDir")
     private String logBosDir;
+
+    /**
+     * 函数死信队列配置。
+     */
+    @JsonProperty("DeadLetterTopic")
+    private String deadLetterTopic;
 
     public FunctionConfiguration setUid(String uid) {
         this.uid = uid;
@@ -320,13 +327,22 @@ public class FunctionConfiguration {
         return this.logBosDir;
     }
 
+    public FunctionConfiguration setDeadLetterTopic(String deadLetterTopic) {
+        this.deadLetterTopic = deadLetterTopic;
+        return this;
+    }
+
+    public String getDeadLetterTopic() {
+        return this.deadLetterTopic;
+    }
+
     @Override
     public String toString() {
         return "FunctionConfiguration{" + "uid=" + uid + "\n" + "description=" + description + "\n" + "functionBrn=" + functionBrn + "\n" + "region=" + region + "\n" + "timeout="
                 + timeout + "\n" + "versionDesc=" + versionDesc + "\n" + "updatedAt=" + updatedAt + "\n" + "lastModified=" + lastModified + "\n" + "codeSha256=" + codeSha256
                 + "\n" + "codeSize=" + codeSize + "\n" + "functionArn=" + functionArn + "\n" + "functionName=" + functionName + "\n" + "handler=" + handler + "\n" + "version="
                 + version + "\n" + "runtime=" + runtime + "\n" + "memorySize=" + memorySize + "\n" + "environment=" + environment + "\n" + "commitId=" + commitId + "\n" + "role="
-                + role + "\n" + "logType=" + logType + "\n" + "logBosDir=" + logBosDir + "\n" + "}";
+                + role + "\n" + "logType=" + logType + "\n" + "logBosDir=" + logBosDir + "\n" + "deadLetterTopic=" + deadLetterTopic + "\n" + "}";
     }
 
 }

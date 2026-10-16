@@ -4,9 +4,10 @@ import com.baidubce.BceClientConfiguration;
 import com.baidubce.BceClientException;
 import com.baidubce.auth.DefaultBceCredentials;
 import com.baidubce.cfc.CfcClient;
-import com.baidubce.cfc.models.WorkflowListListflowResponse;
+import com.baidubce.cfc.models.GetExecutionHistoryRequest;
+import com.baidubce.cfc.models.GetExecutionHistoryResponse;
 
-public class ExampleWorkflowListListflow {
+public class ExampleGetExecutionHistory {
     public static void main(String[] args) {
         String endpoint = "Your Endpoint";
         BceClientConfiguration bceClientConfig = new BceClientConfiguration();
@@ -18,8 +19,12 @@ public class ExampleWorkflowListListflow {
         bceClientConfig.setCredentials(new DefaultBceCredentials(ak, sk));
 
         CfcClient client = new CfcClient(bceClientConfig);
+        GetExecutionHistoryRequest getExecutionHistoryRequest = new GetExecutionHistoryRequest();
+        getExecutionHistoryRequest.setFlowName("");
+        getExecutionHistoryRequest.setExecutionName("");
+        getExecutionHistoryRequest.setLimit(0);
         try {
-            WorkflowListListflowResponse response = client.workflowListListflow();
+            GetExecutionHistoryResponse response = client.getExecutionHistory(getExecutionHistoryRequest);
             System.out.println(response.toJsonString());
         } catch (BceClientException e) {
             System.out.println(e.getMessage());

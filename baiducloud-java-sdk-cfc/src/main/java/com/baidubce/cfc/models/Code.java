@@ -29,6 +29,14 @@ public class Code {
     @JsonProperty("BosObject")
     private String bosObject;
 
+    /** Download URL returned by GetFunction. */
+    @JsonProperty("Location")
+    private String location;
+
+    /** Code repository type returned by GetFunction. */
+    @JsonProperty("RepositoryType")
+    private String repositoryType;
+
     public Code setZipFile(String zipFile) {
         this.zipFile = zipFile;
         return this;
@@ -65,9 +73,28 @@ public class Code {
         return this.bosObject;
     }
 
+    public String getLocation() {
+        return location;
+    }
+
+    public Code setLocation(String location) {
+        this.location = location;
+        return this;
+    }
+
+    public String getRepositoryType() {
+        return repositoryType;
+    }
+
+    public Code setRepositoryType(String repositoryType) {
+        this.repositoryType = repositoryType;
+        return this;
+    }
+
     @Override
     public String toString() {
-        return "Code{" + "zipFile=" + zipFile + "\n" + "publish=" + publish + "\n" + "bosBucket=" + bosBucket + "\n" + "bosObject=" + bosObject + "\n" + "}";
+        return "Code{" + "zipFile=" + zipFile + "\n" + "publish=" + publish + "\n" + "bosBucket=" + bosBucket + "\n" + "bosObject=" + bosObject
+                + "\n" + "location=" + location + "\n" + "repositoryType=" + repositoryType + "\n" + "}";
     }
 
 }

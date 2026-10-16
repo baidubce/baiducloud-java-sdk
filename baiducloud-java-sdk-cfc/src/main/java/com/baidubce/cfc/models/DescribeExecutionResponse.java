@@ -19,12 +19,12 @@ public class DescribeExecutionResponse extends BaseBceResponse {
     /**
     * 执行的开始时间戳
     */
-    private Integer startedTime;
+    private Long startedTime;
 
     /**
     * 执行的结束时间戳，若未执行完则为0
     */
-    private Integer stoppedTime;
+    private Long stoppedTime;
 
     /**
     * 执行所属的工作流的名称
@@ -64,20 +64,20 @@ public class DescribeExecutionResponse extends BaseBceResponse {
         return this;
     }
 
-    public Integer getStartedTime() {
+    public Long getStartedTime() {
         return startedTime;
     }
 
-    public DescribeExecutionResponse setStartedTime(Integer startedTime) {
+    public DescribeExecutionResponse setStartedTime(Long startedTime) {
         this.startedTime = startedTime;
         return this;
     }
 
-    public Integer getStoppedTime() {
+    public Long getStoppedTime() {
         return stoppedTime;
     }
 
-    public DescribeExecutionResponse setStoppedTime(Integer stoppedTime) {
+    public DescribeExecutionResponse setStoppedTime(Long stoppedTime) {
         this.stoppedTime = stoppedTime;
         return this;
     }
