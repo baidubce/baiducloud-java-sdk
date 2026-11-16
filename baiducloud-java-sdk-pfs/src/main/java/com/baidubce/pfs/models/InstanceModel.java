@@ -5,7 +5,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class InstanceModel {
     /**
-     * PFS实例最大容量（单位GB）
+     * PFS实例最大容量（单位GB，仅PFSL1、PFSL2有该参数）
      */
     private Integer capacity;
 
@@ -55,9 +55,9 @@ public class InstanceModel {
     private SubnetDetail subnetModel;
 
     /**
-     * PFS实例使用量（单位GB）
+     * PFS实例使用量（PFSL1、PFSL2单位GB，PFSL3单位B）
      */
-    private Integer usage;
+    private Long usage;
 
     /**
      * PFS所在VPCID
@@ -154,12 +154,12 @@ public class InstanceModel {
         return this.subnetModel;
     }
 
-    public InstanceModel setUsage(Integer usage) {
+    public InstanceModel setUsage(Long usage) {
         this.usage = usage;
         return this;
     }
 
-    public Integer getUsage() {
+    public Long getUsage() {
         return this.usage;
     }
 
