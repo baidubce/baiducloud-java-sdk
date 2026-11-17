@@ -8,7 +8,7 @@ import java.util.List;
 public class DescPfsResponse extends BaseBceResponse {
 
     /**
-    * PFS实例最大容量（单位GB）
+    * PFS实例最大容量（单位GB，仅PFSL1、PFSL2有该参数）
     */
     private Integer capacity;
 
@@ -58,9 +58,9 @@ public class DescPfsResponse extends BaseBceResponse {
     private SubnetDetail subnetModel;
 
     /**
-    * PFS实例使用量（单位GB）
+    * PFS实例使用量（PFSL1、PFSL2单位GB，PFSL3单位B）
     */
-    private Integer usage;
+    private Long usage;
 
     /**
     * PFS所在VPCID
@@ -172,11 +172,11 @@ public class DescPfsResponse extends BaseBceResponse {
         return this;
     }
 
-    public Integer getUsage() {
+    public Long getUsage() {
         return usage;
     }
 
-    public DescPfsResponse setUsage(Integer usage) {
+    public DescPfsResponse setUsage(Long usage) {
         this.usage = usage;
         return this;
     }
