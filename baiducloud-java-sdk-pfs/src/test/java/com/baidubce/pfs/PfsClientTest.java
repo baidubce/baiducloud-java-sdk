@@ -41,6 +41,8 @@ import com.baidubce.pfs.models.DescribeL3AccessGroupRequest;
 import com.baidubce.pfs.models.DescribeL3AccessGroupResponse;
 import com.baidubce.pfs.models.DescribeL3MountTargetRequest;
 import com.baidubce.pfs.models.DescribeL3MountTargetResponse;
+import com.baidubce.pfs.models.InstanceAvailableVersionsRequest;
+import com.baidubce.pfs.models.InstanceAvailableVersionsResponse;
 import com.baidubce.pfs.models.InstanceListClientsRequest;
 import com.baidubce.pfs.models.InstanceListClientsResponse;
 import com.baidubce.pfs.models.ListFilesetRequest;
@@ -241,6 +243,8 @@ public class PfsClientTest {
         createPfsRequest.setDescription("");
         createPfsRequest.setTags(new ArrayList<>());
         createPfsRequest.setResourceGroupId("");
+        createPfsRequest.setVersionNumber("");
+        createPfsRequest.setMountTargetBinds(new ArrayList<>());
         CreatePfsResponse response = pfsClient.createPfs(createPfsRequest);
         System.out.println(response);
     }
@@ -396,6 +400,18 @@ public class PfsClientTest {
         describeL3MountTargetRequest.setInstanceId("");
         describeL3MountTargetRequest.setMountTargetId("");
         DescribeL3MountTargetResponse response = pfsClient.describeL3MountTarget(describeL3MountTargetRequest);
+        System.out.println(response);
+    }
+    /**
+     * instanceAvailableVersions
+     *
+     */
+    @Test
+    public void instanceAvailableVersionsTest() {
+        InstanceAvailableVersionsRequest instanceAvailableVersionsRequest = new InstanceAvailableVersionsRequest();
+        instanceAvailableVersionsRequest.setInstanceType("");
+        instanceAvailableVersionsRequest.setVpcId("");
+        InstanceAvailableVersionsResponse response = pfsClient.instanceAvailableVersions(instanceAvailableVersionsRequest);
         System.out.println(response);
     }
     /**

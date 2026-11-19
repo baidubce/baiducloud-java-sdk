@@ -47,6 +47,16 @@ public class CreatePfsRequest extends BaseBceRequest {
     */
     private String resourceGroupId;
 
+    /**
+    * 指定的后端 instance 版本号
+    */
+    private String versionNumber;
+
+    /**
+    * 创建实例时绑定的挂载服务配置列表
+    */
+    private List<MountTargetBindConfig> mountTargetBinds;
+
     public String getName() {
         return name;
     }
@@ -116,6 +126,24 @@ public class CreatePfsRequest extends BaseBceRequest {
 
     public CreatePfsRequest setResourceGroupId(String resourceGroupId) {
         this.resourceGroupId = resourceGroupId;
+        return this;
+    }
+
+    public String getVersionNumber() {
+        return versionNumber;
+    }
+
+    public CreatePfsRequest setVersionNumber(String versionNumber) {
+        this.versionNumber = versionNumber;
+        return this;
+    }
+
+    public List<MountTargetBindConfig> getMountTargetBinds() {
+        return mountTargetBinds;
+    }
+
+    public CreatePfsRequest setMountTargetBinds(List<MountTargetBindConfig> mountTargetBinds) {
+        this.mountTargetBinds = mountTargetBinds;
         return this;
     }
 

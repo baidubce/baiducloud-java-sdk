@@ -29,6 +29,8 @@ public class ExampleCreatePfs {
         createPfsRequest.setDescription("");
         createPfsRequest.setTags(new ArrayList<>());
         createPfsRequest.setResourceGroupId("");
+        createPfsRequest.setVersionNumber("");
+        createPfsRequest.setMountTargetBinds(new ArrayList<>());
         try {
             CreatePfsResponse response = client.createPfs(createPfsRequest);
             System.out.println(response.toJsonString());

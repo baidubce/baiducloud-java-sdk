@@ -56,6 +56,8 @@ import com.baidubce.pfs.models.DescribeL3AccessGroupRequest;
 import com.baidubce.pfs.models.DescribeL3AccessGroupResponse;
 import com.baidubce.pfs.models.DescribeL3MountTargetRequest;
 import com.baidubce.pfs.models.DescribeL3MountTargetResponse;
+import com.baidubce.pfs.models.InstanceAvailableVersionsRequest;
+import com.baidubce.pfs.models.InstanceAvailableVersionsResponse;
 import com.baidubce.pfs.models.InstanceListClientsRequest;
 import com.baidubce.pfs.models.InstanceListClientsResponse;
 import com.baidubce.pfs.models.ListFilesetRequest;
@@ -417,6 +419,20 @@ public class PfsClient extends AbstractBceClient {
         internalRequest.addHeader("Version", "v2");
         RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
         return invokeHttpClient(internalRequest, DescribeL3MountTargetResponse.class);
+    }
+
+    /**
+     * instanceAvailableVersions
+     * 
+     * @param request 入参结构体
+     * @return InstanceAvailableVersionsResponse
+     */
+    public InstanceAvailableVersionsResponse instanceAvailableVersions(InstanceAvailableVersionsRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, null);
+        internalRequest.addParameter("action", "InstanceAvailableVersions");
+        internalRequest.addHeader("Version", "v2");
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, InstanceAvailableVersionsResponse.class);
     }
 
     /**

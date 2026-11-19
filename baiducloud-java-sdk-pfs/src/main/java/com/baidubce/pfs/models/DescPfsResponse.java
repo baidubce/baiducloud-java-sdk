@@ -82,6 +82,11 @@ public class DescPfsResponse extends BaseBceResponse {
     */
     private String resourceGroupName;
 
+    /**
+    * 实例所用的后端 instance 版本号
+    */
+    private String versionNumber;
+
     public Integer getCapacity() {
         return capacity;
     }
@@ -217,12 +222,21 @@ public class DescPfsResponse extends BaseBceResponse {
         return this;
     }
 
+    public String getVersionNumber() {
+        return versionNumber;
+    }
+
+    public DescPfsResponse setVersionNumber(String versionNumber) {
+        this.versionNumber = versionNumber;
+        return this;
+    }
+
     @Override
     public String toString() {
         return "DescPfsResponse{" + "capacity=" + capacity + "\n" + "createTime=" + createTime + "\n" + "description=" + description + "\n" + "endpoint=" + endpoint + "\n"
                 + "instanceId=" + instanceId + "\n" + "instanceStatus=" + instanceStatus + "\n" + "instanceType=" + instanceType + "\n" + "name=" + name + "\n" + "paymentTiming="
                 + paymentTiming + "\n" + "subnetModel=" + subnetModel + "\n" + "usage=" + usage + "\n" + "vpcId=" + vpcId + "\n" + "tags=" + tags + "\n" + "resourceGroupId="
-                + resourceGroupId + "\n" + "resourceGroupName=" + resourceGroupName + "\n" + "}";
+                + resourceGroupId + "\n" + "resourceGroupName=" + resourceGroupName + "\n" + "versionNumber=" + versionNumber + "\n" + "}";
     }
 
 }
