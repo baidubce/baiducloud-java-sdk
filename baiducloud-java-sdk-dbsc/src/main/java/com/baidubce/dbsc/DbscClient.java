@@ -52,6 +52,7 @@ import com.baidubce.dbsc.models.GetMysqlSlowLogTrendRequest;
 import com.baidubce.dbsc.models.GetMysqlSlowLogTrendResponse;
 import com.baidubce.dbsc.models.GetMysqlSpaceSummaryRequest;
 import com.baidubce.dbsc.models.GetMysqlSpaceSummaryResponse;
+import com.baidubce.dbsc.models.GetMysqlTableColumnsResponse;
 import com.baidubce.dbsc.models.GetMysqlTableIndexesResponse;
 import com.baidubce.dbsc.models.GetMysqlTableSpaceRequest;
 import com.baidubce.dbsc.models.GetMysqlTableSpaceResponse;
@@ -105,7 +106,6 @@ public class DbscClient extends AbstractBceClient {
     private static final String CONSTANT_LIST = "list";
     private static final String CONSTANT_V1 = "v1";
     private static final String CONSTANT_ACTION = "action";
-    private static final String CONSTANT_API = "api";
     private static final String CONSTANT_REDIS = "redis";
     private static final String CONSTANT_SLOWLOG = "slowlog";
     private static final String CONSTANT_TREND = "trend";
@@ -124,6 +124,7 @@ public class DbscClient extends AbstractBceClient {
     private static final String CONSTANT_TASK = "task";
     private static final String CONSTANT_TEMPLATE = "template";
     private static final String CONSTANT_DATABASE = "database";
+    private static final String CONSTANT_COLUMN = "column";
     private static final String CONSTANT_POSTGRESQL = "postgresql";
     private static final String CONSTANT_HISTORY = "history";
     private static final String CONSTANT_SUMMARY = "summary";
@@ -222,7 +223,6 @@ public class DbscClient extends AbstractBceClient {
                         new BaseBceRequest(),
                         HttpMethodName.GET,
                         VERSION_V1,
-                        CONSTANT_API,
                         CONSTANT_DIAGNOSIS,
                         CONSTANT_MONGODB,
                         CONSTANT_SCHEMA,
@@ -243,8 +243,7 @@ public class DbscClient extends AbstractBceClient {
      * @return GetMongodbCollectionSpaceResponse
      */
     public GetMongodbCollectionSpaceResponse getMongodbCollectionSpace(GetMongodbCollectionSpaceRequest request) {
-        InternalRequest internalRequest =
-                this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_API, CONSTANT_DIAGNOSIS, CONSTANT_MONGODB, CONSTANT_SPACE, CONSTANT_COLLECTION);
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_DIAGNOSIS, CONSTANT_MONGODB, CONSTANT_SPACE, CONSTANT_COLLECTION);
         internalRequest.addParameter("appId", "appId");
         if (request.getNodeId() != null) {
             internalRequest.addParameter("nodeId", request.getNodeId());
@@ -278,16 +277,7 @@ public class DbscClient extends AbstractBceClient {
      */
     public GetMongodbCollectionSpaceTrendResponse getMongodbCollectionSpaceTrend(GetMongodbCollectionSpaceTrendRequest request) {
         InternalRequest internalRequest =
-                this.createRequest(
-                        request,
-                        HttpMethodName.GET,
-                        VERSION_V1,
-                        CONSTANT_API,
-                        CONSTANT_DIAGNOSIS,
-                        CONSTANT_MONGODB,
-                        CONSTANT_SPACE,
-                        CONSTANT_COLLECTION,
-                        CONSTANT_TREND);
+                this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_DIAGNOSIS, CONSTANT_MONGODB, CONSTANT_SPACE, CONSTANT_COLLECTION, CONSTANT_TREND);
         internalRequest.addParameter("appId", "appId");
         if (request.getDatabase() != null) {
             internalRequest.addParameter("database", request.getDatabase());
@@ -323,8 +313,7 @@ public class DbscClient extends AbstractBceClient {
      * @return GetMongodbDatabaseSpaceResponse
      */
     public GetMongodbDatabaseSpaceResponse getMongodbDatabaseSpace(GetMongodbDatabaseSpaceRequest request) {
-        InternalRequest internalRequest =
-                this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_API, CONSTANT_DIAGNOSIS, CONSTANT_MONGODB, CONSTANT_SPACE, CONSTANT_DATABASE);
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_DIAGNOSIS, CONSTANT_MONGODB, CONSTANT_SPACE, CONSTANT_DATABASE);
         internalRequest.addParameter("appId", "appId");
         if (request.getNodeId() != null) {
             internalRequest.addParameter("nodeId", request.getNodeId());
@@ -355,7 +344,7 @@ public class DbscClient extends AbstractBceClient {
      */
     public GetMongodbDatabaseSpaceTrendResponse getMongodbDatabaseSpaceTrend(GetMongodbDatabaseSpaceTrendRequest request) {
         InternalRequest internalRequest =
-                this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_API, CONSTANT_DIAGNOSIS, CONSTANT_MONGODB, CONSTANT_SPACE, CONSTANT_DATABASE, CONSTANT_TREND);
+                this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_DIAGNOSIS, CONSTANT_MONGODB, CONSTANT_SPACE, CONSTANT_DATABASE, CONSTANT_TREND);
         internalRequest.addParameter("appId", "appId");
         if (request.getDatabase() != null) {
             internalRequest.addParameter("database", request.getDatabase());
@@ -488,8 +477,7 @@ public class DbscClient extends AbstractBceClient {
      * @return GetMongodbSpaceSummaryResponse
      */
     public GetMongodbSpaceSummaryResponse getMongodbSpaceSummary(GetMongodbSpaceSummaryRequest request) {
-        InternalRequest internalRequest =
-                this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_API, CONSTANT_DIAGNOSIS, CONSTANT_MONGODB, CONSTANT_SPACE, CONSTANT_SUMMARY);
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_DIAGNOSIS, CONSTANT_MONGODB, CONSTANT_SPACE, CONSTANT_SUMMARY);
         internalRequest.addParameter("appId", "appId");
         if (request.getNodeId() != null) {
             internalRequest.addParameter("nodeId", request.getNodeId());
@@ -517,8 +505,7 @@ public class DbscClient extends AbstractBceClient {
      * @return GetMysqlDatabaseSpaceResponse
      */
     public GetMysqlDatabaseSpaceResponse getMysqlDatabaseSpace(GetMysqlDatabaseSpaceRequest request) {
-        InternalRequest internalRequest =
-                this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_API, CONSTANT_DIAGNOSIS, CONSTANT_MYSQL, CONSTANT_SPACE, CONSTANT_DATABASE);
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_DIAGNOSIS, CONSTANT_MYSQL, CONSTANT_SPACE, CONSTANT_DATABASE);
         internalRequest.addParameter("appId", "appId");
         if (request.getNodeId() != null) {
             internalRequest.addParameter("nodeId", request.getNodeId());
@@ -690,13 +677,27 @@ public class DbscClient extends AbstractBceClient {
      * @return GetMysqlSpaceSummaryResponse
      */
     public GetMysqlSpaceSummaryResponse getMysqlSpaceSummary(GetMysqlSpaceSummaryRequest request) {
-        InternalRequest internalRequest =
-                this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_API, CONSTANT_DIAGNOSIS, CONSTANT_MYSQL, CONSTANT_SPACE, CONSTANT_SUMMARY);
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_DIAGNOSIS, CONSTANT_MYSQL, CONSTANT_SPACE, CONSTANT_SUMMARY);
         internalRequest.addParameter("appId", "appId");
         if (request.getNodeId() != null) {
             internalRequest.addParameter("nodeId", request.getNodeId());
         }
         return invokeHttpClient(internalRequest, GetMysqlSpaceSummaryResponse.class);
+    }
+
+    /**
+     * getMysqlTableColumns
+     * 
+     * @return GetMysqlTableColumnsResponse
+     */
+    public GetMysqlTableColumnsResponse getMysqlTableColumns() {
+        InternalRequest internalRequest =
+                this.createRequest(new BaseBceRequest(), HttpMethodName.GET, VERSION_V1, CONSTANT_DIAGNOSIS, CONSTANT_MYSQL, CONSTANT_SCHEMA, CONSTANT_TABLE, CONSTANT_COLUMN);
+        internalRequest.addParameter("product", "string");
+        internalRequest.addParameter("appId", "string");
+        internalRequest.addParameter("database", "string");
+        internalRequest.addParameter("table", "string");
+        return invokeHttpClient(internalRequest, GetMysqlTableColumnsResponse.class);
     }
 
     /**
@@ -706,16 +707,7 @@ public class DbscClient extends AbstractBceClient {
      */
     public GetMysqlTableIndexesResponse getMysqlTableIndexes() {
         InternalRequest internalRequest =
-                this.createRequest(
-                        new BaseBceRequest(),
-                        HttpMethodName.GET,
-                        VERSION_V1,
-                        CONSTANT_API,
-                        CONSTANT_DIAGNOSIS,
-                        CONSTANT_MYSQL,
-                        CONSTANT_SCHEMA,
-                        CONSTANT_TABLE,
-                        CONSTANT_INDEX);
+                this.createRequest(new BaseBceRequest(), HttpMethodName.GET, VERSION_V1, CONSTANT_DIAGNOSIS, CONSTANT_MYSQL, CONSTANT_SCHEMA, CONSTANT_TABLE, CONSTANT_INDEX);
         internalRequest.addParameter("product", "string");
         internalRequest.addParameter("appId", "string");
         internalRequest.addParameter("database", "string");
@@ -730,8 +722,7 @@ public class DbscClient extends AbstractBceClient {
      * @return GetMysqlTableSpaceResponse
      */
     public GetMysqlTableSpaceResponse getMysqlTableSpace(GetMysqlTableSpaceRequest request) {
-        InternalRequest internalRequest =
-                this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_API, CONSTANT_DIAGNOSIS, CONSTANT_MYSQL, CONSTANT_SPACE, CONSTANT_TABLE);
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_DIAGNOSIS, CONSTANT_MYSQL, CONSTANT_SPACE, CONSTANT_TABLE);
         internalRequest.addParameter("appId", "appId");
         if (request.getNodeId() != null) {
             internalRequest.addParameter("nodeId", request.getNodeId());
@@ -764,8 +755,7 @@ public class DbscClient extends AbstractBceClient {
      * @return GetPegadbSlowLogTemplateResponse
      */
     public GetPegadbSlowLogTemplateResponse getPegadbSlowLogTemplate(GetPegadbSlowLogTemplateRequest request) {
-        InternalRequest internalRequest =
-                this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_API, CONSTANT_DIAGNOSIS, CONSTANT_PEGA, CONSTANT_SLOWLOG, CONSTANT_SUMMARY);
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_DIAGNOSIS, CONSTANT_PEGA, CONSTANT_SLOWLOG, CONSTANT_SUMMARY);
         internalRequest.addParameter("appId", "string");
         if (request.getNodeId() != null) {
             internalRequest.addParameter("nodeId", request.getNodeId());
@@ -802,7 +792,7 @@ public class DbscClient extends AbstractBceClient {
      */
     public GetPegadbSlowLogTimeDistributionResponse getPegadbSlowLogTimeDistribution(GetPegadbSlowLogTimeDistributionRequest request) {
         InternalRequest internalRequest =
-                this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_API, CONSTANT_DIAGNOSIS, CONSTANT_PEGA, CONSTANT_SLOWLOG, CONSTANT_STATS, CONSTANT_DURATION);
+                this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_DIAGNOSIS, CONSTANT_PEGA, CONSTANT_SLOWLOG, CONSTANT_STATS, CONSTANT_DURATION);
         internalRequest.addParameter("appId", "string");
         if (request.getNodeId() != null) {
             internalRequest.addParameter("nodeId", request.getNodeId());
@@ -826,8 +816,7 @@ public class DbscClient extends AbstractBceClient {
      * @return GetPegadbSlowLogTrendResponse
      */
     public GetPegadbSlowLogTrendResponse getPegadbSlowLogTrend(GetPegadbSlowLogTrendRequest request) {
-        InternalRequest internalRequest =
-                this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_API, CONSTANT_DIAGNOSIS, CONSTANT_PEGA, CONSTANT_SLOWLOG, CONSTANT_TREND);
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_DIAGNOSIS, CONSTANT_PEGA, CONSTANT_SLOWLOG, CONSTANT_TREND);
         internalRequest.addParameter("appId", "string");
         if (request.getNodeId() != null) {
             internalRequest.addParameter("nodeId", request.getNodeId());
@@ -855,7 +844,7 @@ public class DbscClient extends AbstractBceClient {
      */
     public GetPostgresqlSlowLogTemplateResponse getPostgresqlSlowLogTemplate(GetPostgresqlSlowLogTemplateRequest request) {
         InternalRequest internalRequest =
-                this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_API, CONSTANT_DIAGNOSIS, CONSTANT_POSTGRESQL, CONSTANT_SLOWLOG, CONSTANT_TEMPLATE);
+                this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_DIAGNOSIS, CONSTANT_POSTGRESQL, CONSTANT_SLOWLOG, CONSTANT_TEMPLATE);
         internalRequest.addParameter("", null);
         internalRequest.addParameter("product", "string");
         internalRequest.addParameter("appId", "string");
@@ -889,16 +878,7 @@ public class DbscClient extends AbstractBceClient {
      */
     public GetPostgresqlSlowLogTimeDistributionResponse getPostgresqlSlowLogTimeDistribution(GetPostgresqlSlowLogTimeDistributionRequest request) {
         InternalRequest internalRequest =
-                this.createRequest(
-                        request,
-                        HttpMethodName.GET,
-                        VERSION_V1,
-                        CONSTANT_API,
-                        CONSTANT_DIAGNOSIS,
-                        CONSTANT_POSTGRESQL,
-                        CONSTANT_SLOWLOG,
-                        CONSTANT_STATS,
-                        CONSTANT_DURATION);
+                this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_DIAGNOSIS, CONSTANT_POSTGRESQL, CONSTANT_SLOWLOG, CONSTANT_STATS, CONSTANT_DURATION);
         internalRequest.addParameter("product", "string");
         if (request.getAppId() != null) {
             internalRequest.addParameter("appId", request.getAppId());
@@ -931,7 +911,7 @@ public class DbscClient extends AbstractBceClient {
      */
     public GetPostgresqlSlowLogTrendResponse getPostgresqlSlowLogTrend() {
         InternalRequest internalRequest =
-                this.createRequest(new BaseBceRequest(), HttpMethodName.GET, VERSION_V1, CONSTANT_API, CONSTANT_DIAGNOSIS, CONSTANT_POSTGRESQL, CONSTANT_SLOWLOG, CONSTANT_TREND);
+                this.createRequest(new BaseBceRequest(), HttpMethodName.GET, VERSION_V1, CONSTANT_DIAGNOSIS, CONSTANT_POSTGRESQL, CONSTANT_SLOWLOG, CONSTANT_TREND);
         internalRequest.addParameter("product", "string");
         internalRequest.addParameter("appId", "string");
         internalRequest.addParameter("nodeId", "string");
@@ -962,8 +942,7 @@ public class DbscClient extends AbstractBceClient {
      * @return GetRedisSlowLogTemplateResponse
      */
     public GetRedisSlowLogTemplateResponse getRedisSlowLogTemplate(GetRedisSlowLogTemplateRequest request) {
-        InternalRequest internalRequest =
-                this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_API, CONSTANT_DIAGNOSIS, CONSTANT_REDIS, CONSTANT_SLOWLOG, CONSTANT_SUMMARY);
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_DIAGNOSIS, CONSTANT_REDIS, CONSTANT_SLOWLOG, CONSTANT_SUMMARY);
         internalRequest.addParameter("appId", "string");
         if (request.getNodeId() != null) {
             internalRequest.addParameter("nodeId", request.getNodeId());
@@ -1000,7 +979,7 @@ public class DbscClient extends AbstractBceClient {
      */
     public GetRedisSlowLogTimeDistributionResponse getRedisSlowLogTimeDistribution(GetRedisSlowLogTimeDistributionRequest request) {
         InternalRequest internalRequest =
-                this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_API, CONSTANT_DIAGNOSIS, CONSTANT_REDIS, CONSTANT_SLOWLOG, CONSTANT_STATS, CONSTANT_DURATION);
+                this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_DIAGNOSIS, CONSTANT_REDIS, CONSTANT_SLOWLOG, CONSTANT_STATS, CONSTANT_DURATION);
         internalRequest.addParameter("appId", "string");
         if (request.getNodeId() != null) {
             internalRequest.addParameter("nodeId", request.getNodeId());
@@ -1024,8 +1003,7 @@ public class DbscClient extends AbstractBceClient {
      * @return GetRedisSlowLogTrendResponse
      */
     public GetRedisSlowLogTrendResponse getRedisSlowLogTrend(GetRedisSlowLogTrendRequest request) {
-        InternalRequest internalRequest =
-                this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_API, CONSTANT_DIAGNOSIS, CONSTANT_REDIS, CONSTANT_SLOWLOG, CONSTANT_TREND);
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_DIAGNOSIS, CONSTANT_REDIS, CONSTANT_SLOWLOG, CONSTANT_TREND);
         internalRequest.addParameter("appId", "string");
         if (request.getNodeId() != null) {
             internalRequest.addParameter("nodeId", request.getNodeId());
@@ -1170,8 +1148,7 @@ public class DbscClient extends AbstractBceClient {
      * @return ListPegadbSlowLogsResponse
      */
     public ListPegadbSlowLogsResponse listPegadbSlowLogs(ListPegadbSlowLogsRequest request) {
-        InternalRequest internalRequest =
-                this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_API, CONSTANT_DIAGNOSIS, CONSTANT_PEGA, CONSTANT_SLOWLOG, CONSTANT_LIST);
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_DIAGNOSIS, CONSTANT_PEGA, CONSTANT_SLOWLOG, CONSTANT_LIST);
         internalRequest.addParameter("appId", "string");
         if (request.getNodeId() != null) {
             internalRequest.addParameter("nodeId", request.getNodeId());
@@ -1207,8 +1184,7 @@ public class DbscClient extends AbstractBceClient {
      * @return ListPostgresqlSlowLogsResponse
      */
     public ListPostgresqlSlowLogsResponse listPostgresqlSlowLogs(ListPostgresqlSlowLogsRequest request) {
-        InternalRequest internalRequest =
-                this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_API, CONSTANT_DIAGNOSIS, CONSTANT_POSTGRESQL, CONSTANT_SLOWLOG, CONSTANT_LIST);
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_DIAGNOSIS, CONSTANT_POSTGRESQL, CONSTANT_SLOWLOG, CONSTANT_LIST);
         internalRequest.addParameter("product", "string");
         if (request.getAppId() != null) {
             internalRequest.addParameter("appId", request.getAppId());
@@ -1274,8 +1250,7 @@ public class DbscClient extends AbstractBceClient {
      * @return ListRedisSlowLogsResponse
      */
     public ListRedisSlowLogsResponse listRedisSlowLogs(ListRedisSlowLogsRequest request) {
-        InternalRequest internalRequest =
-                this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_API, CONSTANT_DIAGNOSIS, CONSTANT_REDIS, CONSTANT_SLOWLOG, CONSTANT_LIST);
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_DIAGNOSIS, CONSTANT_REDIS, CONSTANT_SLOWLOG, CONSTANT_LIST);
         internalRequest.addParameter("appId", "string");
         if (request.getNodeId() != null) {
             internalRequest.addParameter("nodeId", request.getNodeId());

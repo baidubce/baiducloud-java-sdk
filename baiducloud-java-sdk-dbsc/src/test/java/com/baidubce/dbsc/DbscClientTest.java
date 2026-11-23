@@ -36,6 +36,7 @@ import com.baidubce.dbsc.models.GetMysqlSlowLogTrendRequest;
 import com.baidubce.dbsc.models.GetMysqlSlowLogTrendResponse;
 import com.baidubce.dbsc.models.GetMysqlSpaceSummaryRequest;
 import com.baidubce.dbsc.models.GetMysqlSpaceSummaryResponse;
+import com.baidubce.dbsc.models.GetMysqlTableColumnsResponse;
 import com.baidubce.dbsc.models.GetMysqlTableIndexesResponse;
 import com.baidubce.dbsc.models.GetMysqlTableSpaceRequest;
 import com.baidubce.dbsc.models.GetMysqlTableSpaceResponse;
@@ -406,6 +407,15 @@ public class DbscClientTest {
         GetMysqlSpaceSummaryRequest getMysqlSpaceSummaryRequest = new GetMysqlSpaceSummaryRequest();
         getMysqlSpaceSummaryRequest.setNodeId("");
         GetMysqlSpaceSummaryResponse response = dbscClient.getMysqlSpaceSummary(getMysqlSpaceSummaryRequest);
+        System.out.println(response);
+    }
+    /**
+     * getMysqlTableColumns
+     *
+     */
+    @Test
+    public void getMysqlTableColumnsTest() {
+        GetMysqlTableColumnsResponse response = dbscClient.getMysqlTableColumns();
         System.out.println(response);
     }
     /**
