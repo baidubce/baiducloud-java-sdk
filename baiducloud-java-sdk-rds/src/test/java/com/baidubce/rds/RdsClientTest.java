@@ -3,8 +3,11 @@ package com.baidubce.rds;
 import com.baidubce.rds.models.AddAccountApiAtTableGranularityRequest;
 import com.baidubce.rds.models.BatchConfigurationOfInstancesRequest;
 import com.baidubce.rds.models.BatchConfigurationOfInstancesResponse;
+import com.baidubce.rds.models.BatchJoinTheHotActiveInstanceGroupRequest;
 import com.baidubce.rds.models.BindingTagsRequest;
 import com.baidubce.rds.models.ChangeAccountPasswordRequest;
+import com.baidubce.rds.models.ChangeOfMainRoleRequest;
+import com.baidubce.rds.models.ChangeTheNameOfTheHotActiveInstanceGroupRequest;
 import com.baidubce.rds.models.CheckTheWhitelistRequest;
 import com.baidubce.rds.models.CheckTheWhitelistResponse;
 import com.baidubce.rds.models.ClusterStatusCheckRequest;
@@ -16,9 +19,16 @@ import com.baidubce.rds.models.CreateAPrimaryInstanceResponse;
 import com.baidubce.rds.models.CreateAProxyInstanceRequest;
 import com.baidubce.rds.models.CreateAProxyInstanceResponse;
 import com.baidubce.rds.models.CreateAccountRequest;
+import com.baidubce.rds.models.CreateInstanceGroupRequest;
+import com.baidubce.rds.models.CreateInstanceGroupResponse;
+import com.baidubce.rds.models.CreateReadOnlyGroupRequest;
+import com.baidubce.rds.models.CreateReadOnlyGroupResponse;
 import com.baidubce.rds.models.CreateReadOnlyInstanceRequest;
 import com.baidubce.rds.models.CreateReadOnlyInstanceResponse;
+import com.baidubce.rds.models.DeleteASingleInstanceRequest;
 import com.baidubce.rds.models.DeleteAccountRequest;
+import com.baidubce.rds.models.DeleteHotActiveInstanceGroupRequest;
+import com.baidubce.rds.models.DeleteReadOnlyGroupRequest;
 import com.baidubce.rds.models.DeleteTheDatabaseRequest;
 import com.baidubce.rds.models.DeleteTheSpecifiedBackupSetRequest;
 import com.baidubce.rds.models.DialTestInterfaceRequest;
@@ -27,6 +37,15 @@ import com.baidubce.rds.models.DoesTheInstanceSupportEnablingAutomaticExpansionR
 import com.baidubce.rds.models.DoesTheInstanceSupportEnablingAutomaticExpansionResponse;
 import com.baidubce.rds.models.ErrorLogListRequest;
 import com.baidubce.rds.models.ErrorLogListResponse;
+import com.baidubce.rds.models.ExampleGroupListRequest;
+import com.baidubce.rds.models.ExampleGroupListResponse;
+import com.baidubce.rds.models.ExitTheHotActiveInstanceGroupRequest;
+import com.baidubce.rds.models.ForceSwitchingOfHotActiveInstanceGroupsRequest;
+import com.baidubce.rds.models.ForceSwitchingOfHotActiveInstanceGroupsResponse;
+import com.baidubce.rds.models.GetInstanceLargeVersionListApiRequest;
+import com.baidubce.rds.models.GetInstanceLargeVersionListApiResponse;
+import com.baidubce.rds.models.GetOrderStatusRequest;
+import com.baidubce.rds.models.GetOrderStatusResponse;
 import com.baidubce.rds.models.GetParameterTemplateDetailsRequest;
 import com.baidubce.rds.models.GetParameterTemplateDetailsResponse;
 import com.baidubce.rds.models.GetParameterTemplateListRequest;
@@ -35,12 +54,35 @@ import com.baidubce.rds.models.GetPgLogDetailsRequest;
 import com.baidubce.rds.models.GetPgLogDetailsResponse;
 import com.baidubce.rds.models.GetPgLogListRequest;
 import com.baidubce.rds.models.GetPgLogListResponse;
+import com.baidubce.rds.models.GetSubnetListRequest;
+import com.baidubce.rds.models.GetSubnetListResponse;
+import com.baidubce.rds.models.GetTheListOfAvailableZonesResponse;
+import com.baidubce.rds.models.HotActiveInstanceGroupStrongCuttingRequest;
+import com.baidubce.rds.models.HotActiveInstanceGroupStrongCuttingResponse;
+import com.baidubce.rds.models.InitiateAMajorVersionUpgradeApiRequest;
 import com.baidubce.rds.models.InstanceEnablesAutomaticRenewalRequest;
+import com.baidubce.rds.models.InstanceGroupDetailsRequest;
+import com.baidubce.rds.models.InstanceGroupDetailsResponse;
+import com.baidubce.rds.models.InstanceGroupPreCheckDataCheckRequest;
+import com.baidubce.rds.models.InstanceGroupPreCheckDataCheckResponse;
+import com.baidubce.rds.models.InstanceGroupPreCheckGtidCheckRequest;
+import com.baidubce.rds.models.InstanceGroupPreCheckGtidCheckResponse;
+import com.baidubce.rds.models.InstanceGroupPreCheckInstanceConnectivityCheckRequest;
+import com.baidubce.rds.models.InstanceGroupPreCheckInstanceConnectivityCheckResponse;
+import com.baidubce.rds.models.InstanceStartupRequest;
+import com.baidubce.rds.models.InstanceUpgradeMiniVersionRequest;
+import com.baidubce.rds.models.JoinAnInstanceGroupRequest;
+import com.baidubce.rds.models.JoinAnInstanceGroupResponse;
+import com.baidubce.rds.models.ListAssociatedReadOnlyGroupsRequest;
+import com.baidubce.rds.models.ListAssociatedReadOnlyGroupsResponse;
 import com.baidubce.rds.models.ManuallyInitiateFullPhysicalBackupRequest;
+import com.baidubce.rds.models.MinorVersionPreCheckRequest;
+import com.baidubce.rds.models.MinorVersionPreCheckResponse;
 import com.baidubce.rds.models.ModifyAccountNotesRequest;
 import com.baidubce.rds.models.ModifyAccountPermissionsRequest;
 import com.baidubce.rds.models.ModifyBackupStrategyRequest;
 import com.baidubce.rds.models.ModifyConfigurationParametersRequest;
+import com.baidubce.rds.models.ModifyConnectionInformationRequest;
 import com.baidubce.rds.models.ModifyDatabasePortRequest;
 import com.baidubce.rds.models.ModifyDescriptionInformationRequest;
 import com.baidubce.rds.models.ObtainBinlogInformationRequest;
@@ -48,6 +90,8 @@ import com.baidubce.rds.models.ObtainBinlogInformationResponse;
 import com.baidubce.rds.models.ObtainSslEncryptionCertificateResponse;
 import com.baidubce.rds.models.ObtainSslEncryptionInformationRequest;
 import com.baidubce.rds.models.ObtainSslEncryptionInformationResponse;
+import com.baidubce.rds.models.PreCheckApiForMajorVersionUpgradeRequest;
+import com.baidubce.rds.models.PreCheckApiForMajorVersionUpgradeResponse;
 import com.baidubce.rds.models.QueryAccountDetailsRequest;
 import com.baidubce.rds.models.QueryAccountDetailsResponse;
 import com.baidubce.rds.models.QueryAccountListRequest;
@@ -62,6 +106,8 @@ import com.baidubce.rds.models.QueryInstanceListRequest;
 import com.baidubce.rds.models.QueryInstanceListResponse;
 import com.baidubce.rds.models.QueryParameterListRequest;
 import com.baidubce.rds.models.QueryParameterListResponse;
+import com.baidubce.rds.models.QueryReadOnlyGroupDetailsRequest;
+import com.baidubce.rds.models.QueryReadOnlyGroupDetailsResponse;
 import com.baidubce.rds.models.QuerySubnetListRequest;
 import com.baidubce.rds.models.QuerySubnetListResponse;
 import com.baidubce.rds.models.QueryTaskListRequest;
@@ -69,6 +115,11 @@ import com.baidubce.rds.models.QueryTaskListResponse;
 import com.baidubce.rds.models.QueryTheDetailsOfTheSpecifiedInstanceRequest;
 import com.baidubce.rds.models.QueryTheDetailsOfTheSpecifiedInstanceResponse;
 import com.baidubce.rds.models.QueryTheListOfAvailableZonesResponse;
+import com.baidubce.rds.models.QueryTheListOfRecycleBinInstancesRequest;
+import com.baidubce.rds.models.QueryTheListOfRecycleBinInstancesResponse;
+import com.baidubce.rds.models.ReadOnlyGroupReLoadBalancingRequest;
+import com.baidubce.rds.models.ReadOnlyInstanceAddedToReadOnlyGroupRequest;
+import com.baidubce.rds.models.ReadOnlyInstanceLeavesReadOnlyGroupRequest;
 import com.baidubce.rds.models.ReleaseInstanceRequest;
 import com.baidubce.rds.models.ReleaseInstanceResponse;
 import com.baidubce.rds.models.RenewalExampleRequest;
@@ -94,6 +145,7 @@ import com.baidubce.rds.models.TargetRegionMappingListApiRequest;
 import com.baidubce.rds.models.TargetRegionMappingListApiResponse;
 import com.baidubce.rds.models.TransformationExampleRequest;
 import com.baidubce.rds.models.TransformationExampleResponse;
+import com.baidubce.rds.models.TurnOnOrOffThePublicNetworkRequest;
 import com.baidubce.rds.models.UpdateAutomaticStorageExpansionConfigurationRequest;
 import com.baidubce.rds.models.UpdateInstanceConnectionInformationRequest;
 import com.baidubce.rds.models.UpdateInstanceNameRequest;
@@ -101,6 +153,10 @@ import com.baidubce.rds.models.UpdateInstancePublicNetworkAccessStatusRequest;
 import com.baidubce.rds.models.UpdateInstanceSynchronizationModeRequest;
 import com.baidubce.rds.models.UpdateTimeWindowRequest;
 import com.baidubce.rds.models.UpdateWhitelistRequest;
+import com.baidubce.rds.models.VersionUpgradeMigrationEvaluationApiRequest;
+import com.baidubce.rds.models.VersionUpgradeMigrationEvaluationApiResponse;
+import com.baidubce.rds.models.ViewInstanceUpgradableMinorVersionsRequest;
+import com.baidubce.rds.models.ViewInstanceUpgradableMinorVersionsResponse;
 import org.junit.Test;
 import org.junit.Before;
 import com.baidubce.BceClientConfiguration;
@@ -134,6 +190,13 @@ public class RdsClientTest {
     public void addAccountApiAtTableGranularityTest() {
         AddAccountApiAtTableGranularityRequest addAccountApiAtTableGranularityRequest = new AddAccountApiAtTableGranularityRequest();
         addAccountApiAtTableGranularityRequest.setInstanceId("");
+        addAccountApiAtTableGranularityRequest.setUser("");
+        addAccountApiAtTableGranularityRequest.setHost("");
+        addAccountApiAtTableGranularityRequest.setPassword("");
+        addAccountApiAtTableGranularityRequest.setType("");
+        addAccountApiAtTableGranularityRequest.setSuperUserFlag("");
+        addAccountApiAtTableGranularityRequest.setRemark("");
+        addAccountApiAtTableGranularityRequest.setPrivilege(null);
         rdsClient.addAccountApiAtTableGranularity(addAccountApiAtTableGranularityRequest);
     }
     /**
@@ -163,6 +226,18 @@ public class RdsClientTest {
         System.out.println(response);
     }
     /**
+     * batchJoinTheHotActiveInstanceGroup
+     *
+     */
+    @Test
+    public void batchJoinTheHotActiveInstanceGroupTest() {
+        BatchJoinTheHotActiveInstanceGroupRequest batchJoinTheHotActiveInstanceGroupRequest = new BatchJoinTheHotActiveInstanceGroupRequest();
+        batchJoinTheHotActiveInstanceGroupRequest.setLeaderId("");
+        batchJoinTheHotActiveInstanceGroupRequest.setFollowerIds(new ArrayList<>());
+        batchJoinTheHotActiveInstanceGroupRequest.setName("");
+        rdsClient.batchJoinTheHotActiveInstanceGroup(batchJoinTheHotActiveInstanceGroupRequest);
+    }
+    /**
      * bindingTags
      *
      */
@@ -183,6 +258,28 @@ public class RdsClientTest {
         changeAccountPasswordRequest.setAccountName("");
         changeAccountPasswordRequest.setPassword("");
         rdsClient.changeAccountPassword(changeAccountPasswordRequest);
+    }
+    /**
+     * changeOfMainRole
+     *
+     */
+    @Test
+    public void changeOfMainRoleTest() {
+        ChangeOfMainRoleRequest changeOfMainRoleRequest = new ChangeOfMainRoleRequest();
+        changeOfMainRoleRequest.setGroupId("");
+        changeOfMainRoleRequest.setLeaderId("");
+        rdsClient.changeOfMainRole(changeOfMainRoleRequest);
+    }
+    /**
+     * changeTheNameOfTheHotActiveInstanceGroup
+     *
+     */
+    @Test
+    public void changeTheNameOfTheHotActiveInstanceGroupTest() {
+        ChangeTheNameOfTheHotActiveInstanceGroupRequest changeTheNameOfTheHotActiveInstanceGroupRequest = new ChangeTheNameOfTheHotActiveInstanceGroupRequest();
+        changeTheNameOfTheHotActiveInstanceGroupRequest.setGroupId("");
+        changeTheNameOfTheHotActiveInstanceGroupRequest.setName("");
+        rdsClient.changeTheNameOfTheHotActiveInstanceGroup(changeTheNameOfTheHotActiveInstanceGroupRequest);
     }
     /**
      * checkTheWhitelist
@@ -316,6 +413,40 @@ public class RdsClientTest {
         rdsClient.createAccount(createAccountRequest);
     }
     /**
+     * createInstanceGroup
+     *
+     */
+    @Test
+    public void createInstanceGroupTest() {
+        CreateInstanceGroupRequest createInstanceGroupRequest = new CreateInstanceGroupRequest();
+        createInstanceGroupRequest.setName("");
+        createInstanceGroupRequest.setLeaderId("");
+        CreateInstanceGroupResponse response = rdsClient.createInstanceGroup(createInstanceGroupRequest);
+        System.out.println(response);
+    }
+    /**
+     * createReadOnlyGroup
+     *
+     */
+    @Test
+    public void createReadOnlyGroupTest() {
+        CreateReadOnlyGroupRequest createReadOnlyGroupRequest = new CreateReadOnlyGroupRequest();
+        createReadOnlyGroupRequest.setSourceAppId("");
+        createReadOnlyGroupRequest.setVpcId("");
+        createReadOnlyGroupRequest.setSubnetId("");
+        createReadOnlyGroupRequest.setRoGroupName("");
+        createReadOnlyGroupRequest.setEnableDelayOff(false);
+        createReadOnlyGroupRequest.setLeastAppAmount(0);
+        createReadOnlyGroupRequest.setBalanceReload(false);
+        createReadOnlyGroupRequest.setBgwGroupExclusive(false);
+        createReadOnlyGroupRequest.setBgwGroupId("");
+        createReadOnlyGroupRequest.setEntryPort(0);
+        createReadOnlyGroupRequest.setVnetIp("");
+        createReadOnlyGroupRequest.setDelayThreshold(0);
+        CreateReadOnlyGroupResponse response = rdsClient.createReadOnlyGroup(createReadOnlyGroupRequest);
+        System.out.println(response);
+    }
+    /**
      * createReadOnlyInstance
      *
      */
@@ -348,6 +479,16 @@ public class RdsClientTest {
         System.out.println(response);
     }
     /**
+     * deleteASingleInstance
+     *
+     */
+    @Test
+    public void deleteASingleInstanceTest() {
+        DeleteASingleInstanceRequest deleteASingleInstanceRequest = new DeleteASingleInstanceRequest();
+        deleteASingleInstanceRequest.setInstanceId("");
+        rdsClient.deleteASingleInstance(deleteASingleInstanceRequest);
+    }
+    /**
      * deleteAccount
      *
      */
@@ -357,6 +498,27 @@ public class RdsClientTest {
         deleteAccountRequest.setInstanceId("");
         deleteAccountRequest.setAccountName("");
         rdsClient.deleteAccount(deleteAccountRequest);
+    }
+    /**
+     * deleteHotActiveInstanceGroup
+     *
+     */
+    @Test
+    public void deleteHotActiveInstanceGroupTest() {
+        DeleteHotActiveInstanceGroupRequest deleteHotActiveInstanceGroupRequest = new DeleteHotActiveInstanceGroupRequest();
+        deleteHotActiveInstanceGroupRequest.setGroupId("");
+        rdsClient.deleteHotActiveInstanceGroup(deleteHotActiveInstanceGroupRequest);
+    }
+    /**
+     * deleteReadOnlyGroup
+     *
+     */
+    @Test
+    public void deleteReadOnlyGroupTest() {
+        DeleteReadOnlyGroupRequest deleteReadOnlyGroupRequest = new DeleteReadOnlyGroupRequest();
+        deleteReadOnlyGroupRequest.setSourceAppId("");
+        deleteReadOnlyGroupRequest.setRoGroupId("");
+        rdsClient.deleteReadOnlyGroup(deleteReadOnlyGroupRequest);
     }
     /**
      * deleteTheDatabase
@@ -417,6 +579,70 @@ public class RdsClientTest {
         System.out.println(response);
     }
     /**
+     * exampleGroupList
+     *
+     */
+    @Test
+    public void exampleGroupListTest() {
+        ExampleGroupListRequest exampleGroupListRequest = new ExampleGroupListRequest();
+        exampleGroupListRequest.setManner("");
+        exampleGroupListRequest.setOrder("");
+        exampleGroupListRequest.setOrderBy("");
+        exampleGroupListRequest.setPageNo(0);
+        exampleGroupListRequest.setPageSize(0);
+        exampleGroupListRequest.setFilterMapStr("");
+        exampleGroupListRequest.setDaysToExpiration("");
+        ExampleGroupListResponse response = rdsClient.exampleGroupList(exampleGroupListRequest);
+        System.out.println(response);
+    }
+    /**
+     * exitTheHotActiveInstanceGroup
+     *
+     */
+    @Test
+    public void exitTheHotActiveInstanceGroupTest() {
+        ExitTheHotActiveInstanceGroupRequest exitTheHotActiveInstanceGroupRequest = new ExitTheHotActiveInstanceGroupRequest();
+        exitTheHotActiveInstanceGroupRequest.setGroupId("");
+        exitTheHotActiveInstanceGroupRequest.setInstanceId("");
+        rdsClient.exitTheHotActiveInstanceGroup(exitTheHotActiveInstanceGroupRequest);
+    }
+    /**
+     * forceSwitchingOfHotActiveInstanceGroups
+     *
+     */
+    @Test
+    public void forceSwitchingOfHotActiveInstanceGroupsTest() {
+        ForceSwitchingOfHotActiveInstanceGroupsRequest forceSwitchingOfHotActiveInstanceGroupsRequest = new ForceSwitchingOfHotActiveInstanceGroupsRequest();
+        forceSwitchingOfHotActiveInstanceGroupsRequest.setGroupId("");
+        forceSwitchingOfHotActiveInstanceGroupsRequest.setLeaderId("");
+        forceSwitchingOfHotActiveInstanceGroupsRequest.setForce(0);
+        forceSwitchingOfHotActiveInstanceGroupsRequest.setMaxBehind(0);
+        ForceSwitchingOfHotActiveInstanceGroupsResponse response = rdsClient.forceSwitchingOfHotActiveInstanceGroups(forceSwitchingOfHotActiveInstanceGroupsRequest);
+        System.out.println(response);
+    }
+    /**
+     * getInstanceLargeVersionListApi
+     *
+     */
+    @Test
+    public void getInstanceLargeVersionListApiTest() {
+        GetInstanceLargeVersionListApiRequest getInstanceLargeVersionListApiRequest = new GetInstanceLargeVersionListApiRequest();
+        getInstanceLargeVersionListApiRequest.setInstanceId("");
+        GetInstanceLargeVersionListApiResponse response = rdsClient.getInstanceLargeVersionListApi(getInstanceLargeVersionListApiRequest);
+        System.out.println(response);
+    }
+    /**
+     * getOrderStatus
+     *
+     */
+    @Test
+    public void getOrderStatusTest() {
+        GetOrderStatusRequest getOrderStatusRequest = new GetOrderStatusRequest();
+        getOrderStatusRequest.setOrderId("");
+        GetOrderStatusResponse response = rdsClient.getOrderStatus(getOrderStatusRequest);
+        System.out.println(response);
+    }
+    /**
      * getParameterTemplateDetails
      *
      */
@@ -434,6 +660,9 @@ public class RdsClientTest {
     @Test
     public void getParameterTemplateListTest() {
         GetParameterTemplateListRequest getParameterTemplateListRequest = new GetParameterTemplateListRequest();
+        getParameterTemplateListRequest.setPageNo(0);
+        getParameterTemplateListRequest.setPageSize(0);
+        getParameterTemplateListRequest.setType("");
         getParameterTemplateListRequest.setDbType("");
         getParameterTemplateListRequest.setDbVersion("");
         GetParameterTemplateListResponse response = rdsClient.getParameterTemplateList(getParameterTemplateListRequest);
@@ -465,6 +694,53 @@ public class RdsClientTest {
         System.out.println(response);
     }
     /**
+     * getSubnetList
+     *
+     */
+    @Test
+    public void getSubnetListTest() {
+        GetSubnetListRequest getSubnetListRequest = new GetSubnetListRequest();
+        getSubnetListRequest.setVpcId("");
+        getSubnetListRequest.setZoneName("");
+        GetSubnetListResponse response = rdsClient.getSubnetList(getSubnetListRequest);
+        System.out.println(response);
+    }
+    /**
+     * getTheListOfAvailableZones
+     *
+     */
+    @Test
+    public void getTheListOfAvailableZonesTest() {
+        GetTheListOfAvailableZonesResponse response = rdsClient.getTheListOfAvailableZones();
+        System.out.println(response);
+    }
+    /**
+     * hotActiveInstanceGroupStrongCutting
+     *
+     */
+    @Test
+    public void hotActiveInstanceGroupStrongCuttingTest() {
+        HotActiveInstanceGroupStrongCuttingRequest hotActiveInstanceGroupStrongCuttingRequest = new HotActiveInstanceGroupStrongCuttingRequest();
+        hotActiveInstanceGroupStrongCuttingRequest.setGroupId("");
+        hotActiveInstanceGroupStrongCuttingRequest.setLeaderId("");
+        hotActiveInstanceGroupStrongCuttingRequest.setForce(0);
+        hotActiveInstanceGroupStrongCuttingRequest.setMaxBehind(0);
+        HotActiveInstanceGroupStrongCuttingResponse response = rdsClient.hotActiveInstanceGroupStrongCutting(hotActiveInstanceGroupStrongCuttingRequest);
+        System.out.println(response);
+    }
+    /**
+     * initiateAMajorVersionUpgradeApi
+     *
+     */
+    @Test
+    public void initiateAMajorVersionUpgradeApiTest() {
+        InitiateAMajorVersionUpgradeApiRequest initiateAMajorVersionUpgradeApiRequest = new InitiateAMajorVersionUpgradeApiRequest();
+        initiateAMajorVersionUpgradeApiRequest.setInstanceId("");
+        initiateAMajorVersionUpgradeApiRequest.setTargetMajorVersion("");
+        initiateAMajorVersionUpgradeApiRequest.setEffectiveTime("");
+        rdsClient.initiateAMajorVersionUpgradeApi(initiateAMajorVersionUpgradeApiRequest);
+    }
+    /**
      * instanceEnablesAutomaticRenewal
      *
      */
@@ -477,6 +753,97 @@ public class RdsClientTest {
         rdsClient.instanceEnablesAutomaticRenewal(instanceEnablesAutomaticRenewalRequest);
     }
     /**
+     * instanceGroupDetails
+     *
+     */
+    @Test
+    public void instanceGroupDetailsTest() {
+        InstanceGroupDetailsRequest instanceGroupDetailsRequest = new InstanceGroupDetailsRequest();
+        instanceGroupDetailsRequest.setGroupId("");
+        InstanceGroupDetailsResponse response = rdsClient.instanceGroupDetails(instanceGroupDetailsRequest);
+        System.out.println(response);
+    }
+    /**
+     * instanceGroupPreCheckDataCheck
+     *
+     */
+    @Test
+    public void instanceGroupPreCheckDataCheckTest() {
+        InstanceGroupPreCheckDataCheckRequest instanceGroupPreCheckDataCheckRequest = new InstanceGroupPreCheckDataCheckRequest();
+        instanceGroupPreCheckDataCheckRequest.setInstanceId("");
+        InstanceGroupPreCheckDataCheckResponse response = rdsClient.instanceGroupPreCheckDataCheck(instanceGroupPreCheckDataCheckRequest);
+        System.out.println(response);
+    }
+    /**
+     * instanceGroupPreCheckGtidCheck
+     *
+     */
+    @Test
+    public void instanceGroupPreCheckGtidCheckTest() {
+        InstanceGroupPreCheckGtidCheckRequest instanceGroupPreCheckGtidCheckRequest = new InstanceGroupPreCheckGtidCheckRequest();
+        instanceGroupPreCheckGtidCheckRequest.setInstanceId("");
+        InstanceGroupPreCheckGtidCheckResponse response = rdsClient.instanceGroupPreCheckGtidCheck(instanceGroupPreCheckGtidCheckRequest);
+        System.out.println(response);
+    }
+    /**
+     * instanceGroupPreCheckInstanceConnectivityCheck
+     *
+     */
+    @Test
+    public void instanceGroupPreCheckInstanceConnectivityCheckTest() {
+        InstanceGroupPreCheckInstanceConnectivityCheckRequest instanceGroupPreCheckInstanceConnectivityCheckRequest = new InstanceGroupPreCheckInstanceConnectivityCheckRequest();
+        instanceGroupPreCheckInstanceConnectivityCheckRequest.setSourceId("");
+        instanceGroupPreCheckInstanceConnectivityCheckRequest.setTargetId("");
+        InstanceGroupPreCheckInstanceConnectivityCheckResponse response =
+                rdsClient.instanceGroupPreCheckInstanceConnectivityCheck(instanceGroupPreCheckInstanceConnectivityCheckRequest);
+        System.out.println(response);
+    }
+    /**
+     * instanceStartup
+     *
+     */
+    @Test
+    public void instanceStartupTest() {
+        InstanceStartupRequest instanceStartupRequest = new InstanceStartupRequest();
+        instanceStartupRequest.setInstanceIds(new ArrayList<>());
+        rdsClient.instanceStartup(instanceStartupRequest);
+    }
+    /**
+     * instanceUpgradeMiniVersion
+     *
+     */
+    @Test
+    public void instanceUpgradeMiniVersionTest() {
+        InstanceUpgradeMiniVersionRequest instanceUpgradeMiniVersionRequest = new InstanceUpgradeMiniVersionRequest();
+        instanceUpgradeMiniVersionRequest.setInstanceId("");
+        instanceUpgradeMiniVersionRequest.setTargetMinorVersion("");
+        instanceUpgradeMiniVersionRequest.setEffectiveTime("");
+        rdsClient.instanceUpgradeMiniVersion(instanceUpgradeMiniVersionRequest);
+    }
+    /**
+     * joinAnInstanceGroup
+     *
+     */
+    @Test
+    public void joinAnInstanceGroupTest() {
+        JoinAnInstanceGroupRequest joinAnInstanceGroupRequest = new JoinAnInstanceGroupRequest();
+        joinAnInstanceGroupRequest.setGroupId("");
+        joinAnInstanceGroupRequest.setFollowerId("");
+        JoinAnInstanceGroupResponse response = rdsClient.joinAnInstanceGroup(joinAnInstanceGroupRequest);
+        System.out.println(response);
+    }
+    /**
+     * listAssociatedReadOnlyGroups
+     *
+     */
+    @Test
+    public void listAssociatedReadOnlyGroupsTest() {
+        ListAssociatedReadOnlyGroupsRequest listAssociatedReadOnlyGroupsRequest = new ListAssociatedReadOnlyGroupsRequest();
+        listAssociatedReadOnlyGroupsRequest.setSourceAppId("");
+        ListAssociatedReadOnlyGroupsResponse response = rdsClient.listAssociatedReadOnlyGroups(listAssociatedReadOnlyGroupsRequest);
+        System.out.println(response);
+    }
+    /**
      * manuallyInitiateFullPhysicalBackup
      *
      */
@@ -487,6 +854,18 @@ public class RdsClientTest {
         manuallyInitiateFullPhysicalBackupRequest.setEffectiveTime("");
         manuallyInitiateFullPhysicalBackupRequest.setDataBackupType("");
         rdsClient.manuallyInitiateFullPhysicalBackup(manuallyInitiateFullPhysicalBackupRequest);
+    }
+    /**
+     * minorVersionPreCheck
+     *
+     */
+    @Test
+    public void minorVersionPreCheckTest() {
+        MinorVersionPreCheckRequest minorVersionPreCheckRequest = new MinorVersionPreCheckRequest();
+        minorVersionPreCheckRequest.setLeaderId("");
+        minorVersionPreCheckRequest.setFollowerId("");
+        MinorVersionPreCheckResponse response = rdsClient.minorVersionPreCheck(minorVersionPreCheckRequest);
+        System.out.println(response);
     }
     /**
      * modifyAccountNotes
@@ -549,6 +928,25 @@ public class RdsClientTest {
         rdsClient.modifyConfigurationParameters(modifyConfigurationParametersRequest);
     }
     /**
+     * modifyConnectionInformation
+     *
+     */
+    @Test
+    public void modifyConnectionInformationTest() {
+        ModifyConnectionInformationRequest modifyConnectionInformationRequest = new ModifyConnectionInformationRequest();
+        modifyConnectionInformationRequest.setSourceAppId("");
+        modifyConnectionInformationRequest.setRoGroupId("");
+        modifyConnectionInformationRequest.setRoGroupName("");
+        modifyConnectionInformationRequest.setEndpoint(null);
+        modifyConnectionInformationRequest.setLeastAppAmount(0);
+        modifyConnectionInformationRequest.setDelayThreshold(0);
+        modifyConnectionInformationRequest.setPort(0);
+        modifyConnectionInformationRequest.setVnetIp("");
+        modifyConnectionInformationRequest.setInetIp("");
+        modifyConnectionInformationRequest.setAddress("");
+        rdsClient.modifyConnectionInformation(modifyConnectionInformationRequest);
+    }
+    /**
      * modifyDatabasePort
      *
      */
@@ -602,6 +1000,18 @@ public class RdsClientTest {
         ObtainSslEncryptionInformationRequest obtainSslEncryptionInformationRequest = new ObtainSslEncryptionInformationRequest();
         obtainSslEncryptionInformationRequest.setInstanceId("");
         ObtainSslEncryptionInformationResponse response = rdsClient.obtainSslEncryptionInformation(obtainSslEncryptionInformationRequest);
+        System.out.println(response);
+    }
+    /**
+     * preCheckApiForMajorVersionUpgrade
+     *
+     */
+    @Test
+    public void preCheckApiForMajorVersionUpgradeTest() {
+        PreCheckApiForMajorVersionUpgradeRequest preCheckApiForMajorVersionUpgradeRequest = new PreCheckApiForMajorVersionUpgradeRequest();
+        preCheckApiForMajorVersionUpgradeRequest.setInstanceId("");
+        preCheckApiForMajorVersionUpgradeRequest.setCheckType("");
+        PreCheckApiForMajorVersionUpgradeResponse response = rdsClient.preCheckApiForMajorVersionUpgrade(preCheckApiForMajorVersionUpgradeRequest);
         System.out.println(response);
     }
     /**
@@ -684,7 +1094,20 @@ public class RdsClientTest {
     public void queryParameterListTest() {
         QueryParameterListRequest queryParameterListRequest = new QueryParameterListRequest();
         queryParameterListRequest.setInstanceId("");
+        queryParameterListRequest.setKeyword("");
         QueryParameterListResponse response = rdsClient.queryParameterList(queryParameterListRequest);
+        System.out.println(response);
+    }
+    /**
+     * queryReadOnlyGroupDetails
+     *
+     */
+    @Test
+    public void queryReadOnlyGroupDetailsTest() {
+        QueryReadOnlyGroupDetailsRequest queryReadOnlyGroupDetailsRequest = new QueryReadOnlyGroupDetailsRequest();
+        queryReadOnlyGroupDetailsRequest.setSourceAppId("");
+        queryReadOnlyGroupDetailsRequest.setRoGroupId("");
+        QueryReadOnlyGroupDetailsResponse response = rdsClient.queryReadOnlyGroupDetails(queryReadOnlyGroupDetailsRequest);
         System.out.println(response);
     }
     /**
@@ -737,6 +1160,53 @@ public class RdsClientTest {
     public void queryTheListOfAvailableZonesTest() {
         QueryTheListOfAvailableZonesResponse response = rdsClient.queryTheListOfAvailableZones();
         System.out.println(response);
+    }
+    /**
+     * queryTheListOfRecycleBinInstances
+     *
+     */
+    @Test
+    public void queryTheListOfRecycleBinInstancesTest() {
+        QueryTheListOfRecycleBinInstancesRequest queryTheListOfRecycleBinInstancesRequest = new QueryTheListOfRecycleBinInstancesRequest();
+        queryTheListOfRecycleBinInstancesRequest.setMarker("");
+        queryTheListOfRecycleBinInstancesRequest.setMaxKeys(0);
+        QueryTheListOfRecycleBinInstancesResponse response = rdsClient.queryTheListOfRecycleBinInstances(queryTheListOfRecycleBinInstancesRequest);
+        System.out.println(response);
+    }
+    /**
+     * readOnlyGroupReLoadBalancing
+     *
+     */
+    @Test
+    public void readOnlyGroupReLoadBalancingTest() {
+        ReadOnlyGroupReLoadBalancingRequest readOnlyGroupReLoadBalancingRequest = new ReadOnlyGroupReLoadBalancingRequest();
+        readOnlyGroupReLoadBalancingRequest.setSourceAppId("");
+        readOnlyGroupReLoadBalancingRequest.setRoGroupId("");
+        rdsClient.readOnlyGroupReLoadBalancing(readOnlyGroupReLoadBalancingRequest);
+    }
+    /**
+     * readOnlyInstanceAddedToReadOnlyGroup
+     *
+     */
+    @Test
+    public void readOnlyInstanceAddedToReadOnlyGroupTest() {
+        ReadOnlyInstanceAddedToReadOnlyGroupRequest readOnlyInstanceAddedToReadOnlyGroupRequest = new ReadOnlyInstanceAddedToReadOnlyGroupRequest();
+        readOnlyInstanceAddedToReadOnlyGroupRequest.setSourceAppId("");
+        readOnlyInstanceAddedToReadOnlyGroupRequest.setRoGroupId("");
+        readOnlyInstanceAddedToReadOnlyGroupRequest.setReadReplicaList(new ArrayList<>());
+        rdsClient.readOnlyInstanceAddedToReadOnlyGroup(readOnlyInstanceAddedToReadOnlyGroupRequest);
+    }
+    /**
+     * readOnlyInstanceLeavesReadOnlyGroup
+     *
+     */
+    @Test
+    public void readOnlyInstanceLeavesReadOnlyGroupTest() {
+        ReadOnlyInstanceLeavesReadOnlyGroupRequest readOnlyInstanceLeavesReadOnlyGroupRequest = new ReadOnlyInstanceLeavesReadOnlyGroupRequest();
+        readOnlyInstanceLeavesReadOnlyGroupRequest.setSourceAppId("");
+        readOnlyInstanceLeavesReadOnlyGroupRequest.setRoGroupId("");
+        readOnlyInstanceLeavesReadOnlyGroupRequest.setReadReplicaList(new ArrayList<>());
+        rdsClient.readOnlyInstanceLeavesReadOnlyGroup(readOnlyInstanceLeavesReadOnlyGroupRequest);
     }
     /**
      * releaseInstance
@@ -854,7 +1324,7 @@ public class RdsClientTest {
     public void setEncryptionPolicyApiTest() {
         SetEncryptionPolicyApiRequest setEncryptionPolicyApiRequest = new SetEncryptionPolicyApiRequest();
         setEncryptionPolicyApiRequest.setInstanceId("");
-        setEncryptionPolicyApiRequest.setBackupPolicy(new ArrayList<>());
+        setEncryptionPolicyApiRequest.setBackupPolicy(null);
         rdsClient.setEncryptionPolicyApi(setEncryptionPolicyApiRequest);
     }
     /**
@@ -943,6 +1413,18 @@ public class RdsClientTest {
         System.out.println(response);
     }
     /**
+     * turnOnOrOffThePublicNetwork
+     *
+     */
+    @Test
+    public void turnOnOrOffThePublicNetworkTest() {
+        TurnOnOrOffThePublicNetworkRequest turnOnOrOffThePublicNetworkRequest = new TurnOnOrOffThePublicNetworkRequest();
+        turnOnOrOffThePublicNetworkRequest.setSourceAppId("");
+        turnOnOrOffThePublicNetworkRequest.setRoGroupId("");
+        turnOnOrOffThePublicNetworkRequest.setPubliclyAccessible(false);
+        rdsClient.turnOnOrOffThePublicNetwork(turnOnOrOffThePublicNetworkRequest);
+    }
+    /**
      * updateAutomaticStorageExpansionConfiguration
      *
      */
@@ -1023,5 +1505,28 @@ public class RdsClientTest {
         updateWhitelistRequest.setSecurityIps(new ArrayList<>());
         updateWhitelistRequest.setTag("");
         rdsClient.updateWhitelist(updateWhitelistRequest);
+    }
+    /**
+     * versionUpgradeMigrationEvaluationApi
+     *
+     */
+    @Test
+    public void versionUpgradeMigrationEvaluationApiTest() {
+        VersionUpgradeMigrationEvaluationApiRequest versionUpgradeMigrationEvaluationApiRequest = new VersionUpgradeMigrationEvaluationApiRequest();
+        versionUpgradeMigrationEvaluationApiRequest.setInstanceId("");
+        VersionUpgradeMigrationEvaluationApiResponse response = rdsClient.versionUpgradeMigrationEvaluationApi(versionUpgradeMigrationEvaluationApiRequest);
+        System.out.println(response);
+    }
+    /**
+     * viewInstanceUpgradableMinorVersions
+     *
+     */
+    @Test
+    public void viewInstanceUpgradableMinorVersionsTest() {
+        ViewInstanceUpgradableMinorVersionsRequest viewInstanceUpgradableMinorVersionsRequest = new ViewInstanceUpgradableMinorVersionsRequest();
+        viewInstanceUpgradableMinorVersionsRequest.setInstanceId("");
+        viewInstanceUpgradableMinorVersionsRequest.setLocale("");
+        ViewInstanceUpgradableMinorVersionsResponse response = rdsClient.viewInstanceUpgradableMinorVersions(viewInstanceUpgradableMinorVersionsRequest);
+        System.out.println(response);
     }
 }

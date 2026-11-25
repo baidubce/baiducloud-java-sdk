@@ -21,6 +21,7 @@ public class ExampleQueryParameterList {
         RdsClient client = new RdsClient(bceClientConfig);
         QueryParameterListRequest queryParameterListRequest = new QueryParameterListRequest();
         queryParameterListRequest.setInstanceId("");
+        queryParameterListRequest.setKeyword("");
         try {
             QueryParameterListResponse response = client.queryParameterList(queryParameterListRequest);
             System.out.println(response.toJsonString());

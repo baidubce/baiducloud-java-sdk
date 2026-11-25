@@ -5,7 +5,8 @@ import com.baidubce.BceClientException;
 import com.baidubce.auth.DefaultBceCredentials;
 import com.baidubce.rds.RdsClient;
 import com.baidubce.rds.models.SetEncryptionPolicyApiRequest;
-import java.util.ArrayList;
+import com.baidubce.rds.models.UpdateEncryptPolicyRequest;
+import com.baidubce.rds.models.EncryptPolicyRequest;
 
 public class ExampleSetEncryptionPolicyApi {
     public static void main(String[] args) {
@@ -19,9 +20,18 @@ public class ExampleSetEncryptionPolicyApi {
         bceClientConfig.setCredentials(new DefaultBceCredentials(ak, sk));
 
         RdsClient client = new RdsClient(bceClientConfig);
+        UpdateEncryptPolicyRequest backupPolicy = new UpdateEncryptPolicyRequest();
+        EncryptPolicyRequest encryptStrategy = new EncryptPolicyRequest();
+        encryptStrategy.setEncryptEnable(false);
+        encryptStrategy.setKeyManagementType("");
+        encryptStrategy.setKeyManagementServiceName("");
+        encryptStrategy.setSecretKeyID("");
+
+        backupPolicy.setEncryptStrategy(encryptStrategy);
+
         SetEncryptionPolicyApiRequest setEncryptionPolicyApiRequest = new SetEncryptionPolicyApiRequest();
         setEncryptionPolicyApiRequest.setInstanceId("");
-        setEncryptionPolicyApiRequest.setBackupPolicy(new ArrayList<>());
+        setEncryptionPolicyApiRequest.setBackupPolicy(backupPolicy);
         try {
             client.setEncryptionPolicyApi(setEncryptionPolicyApiRequest);
         } catch (BceClientException e) {

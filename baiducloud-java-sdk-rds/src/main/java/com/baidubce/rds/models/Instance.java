@@ -128,7 +128,7 @@ public class Instance {
     private String instanceStatus;
 
     /**
-     * 实例锁定状态：   unlock：解锁   lockExpiration：锁过期   lockDiskQuota：锁定磁盘配额
+     * 锁定模式
      */
     private String lockMode;
 
@@ -203,7 +203,7 @@ public class Instance {
     private Topology topology;
 
     /**
-     * 实例的逻辑可用区名字 ,多个逗号分隔。如：zoneD,zoneE
+     * 可用区
      */
     private String azone;
 
@@ -223,7 +223,7 @@ public class Instance {
     private Map<String, String> physicalZone;
 
     /**
-     * 该实例的地域首字母。如bj
+     * 地域
      */
     private String region;
 
@@ -543,7 +543,7 @@ public class Instance {
     private String category;
 
     /**
-     * 实例名称，只给iam的实例列表接口使用，其他接口不要用
+     * 实例名称
      */
     private String name;
 
@@ -571,6 +571,16 @@ public class Instance {
      * 是否单机实例（内部字段）
      */
     private Boolean single;
+
+    /**
+     * 实例Id
+     */
+    private String instanceIdShort;
+
+    /**
+     * 实例状态
+     */
+    private String status;
 
     public Instance setInstanceId(String instanceId) {
         this.instanceId = instanceId;
@@ -1589,6 +1599,24 @@ public class Instance {
         return this.single;
     }
 
+    public Instance setInstanceIdShort(String instanceIdShort) {
+        this.instanceIdShort = instanceIdShort;
+        return this;
+    }
+
+    public String getInstanceIdShort() {
+        return this.instanceIdShort;
+    }
+
+    public Instance setStatus(String status) {
+        this.status = status;
+        return this;
+    }
+
+    public String getStatus() {
+        return this.status;
+    }
+
     @Override
     public String toString() {
         return "Instance{" + "instanceId=" + instanceId + "\n" + "instanceShortId=" + instanceShortId + "\n" + "instanceName=" + instanceName + "\n" + "engine=" + engine + "\n"
@@ -1619,7 +1647,7 @@ public class Instance {
                 + "vpcName=" + vpcName + "\n" + "resourceUuid=" + resourceUuid + "\n" + "tags=" + tags + "\n" + "task=" + task + "\n" + "orderStatus=" + orderStatus + "\n"
                 + "vpcCidr=" + vpcCidr + "\n" + "zoneNames=" + zoneNames + "\n" + "dccHosts=" + dccHosts + "\n" + "category=" + category + "\n" + "name=" + name + "\n"
                 + "resourceGroup=" + resourceGroup + "\n" + "resourceGroupId=" + resourceGroupId + "\n" + "resourceGroupName=" + resourceGroupName + "\n" + "isChargeProxy="
-                + isChargeProxy + "\n" + "single=" + single + "\n" + "}";
+                + isChargeProxy + "\n" + "single=" + single + "\n" + "instanceIdShort=" + instanceIdShort + "\n" + "status=" + status + "\n" + "}";
     }
 
 }

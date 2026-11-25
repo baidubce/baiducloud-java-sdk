@@ -19,8 +19,11 @@ import com.baidubce.common.BaseBceResponse;
 import com.baidubce.rds.models.AddAccountApiAtTableGranularityRequest;
 import com.baidubce.rds.models.BatchConfigurationOfInstancesRequest;
 import com.baidubce.rds.models.BatchConfigurationOfInstancesResponse;
+import com.baidubce.rds.models.BatchJoinTheHotActiveInstanceGroupRequest;
 import com.baidubce.rds.models.BindingTagsRequest;
 import com.baidubce.rds.models.ChangeAccountPasswordRequest;
+import com.baidubce.rds.models.ChangeOfMainRoleRequest;
+import com.baidubce.rds.models.ChangeTheNameOfTheHotActiveInstanceGroupRequest;
 import com.baidubce.rds.models.CheckTheWhitelistRequest;
 import com.baidubce.rds.models.CheckTheWhitelistResponse;
 import com.baidubce.rds.models.ClusterStatusCheckRequest;
@@ -32,9 +35,16 @@ import com.baidubce.rds.models.CreateAPrimaryInstanceResponse;
 import com.baidubce.rds.models.CreateAProxyInstanceRequest;
 import com.baidubce.rds.models.CreateAProxyInstanceResponse;
 import com.baidubce.rds.models.CreateAccountRequest;
+import com.baidubce.rds.models.CreateInstanceGroupRequest;
+import com.baidubce.rds.models.CreateInstanceGroupResponse;
+import com.baidubce.rds.models.CreateReadOnlyGroupRequest;
+import com.baidubce.rds.models.CreateReadOnlyGroupResponse;
 import com.baidubce.rds.models.CreateReadOnlyInstanceRequest;
 import com.baidubce.rds.models.CreateReadOnlyInstanceResponse;
+import com.baidubce.rds.models.DeleteASingleInstanceRequest;
 import com.baidubce.rds.models.DeleteAccountRequest;
+import com.baidubce.rds.models.DeleteHotActiveInstanceGroupRequest;
+import com.baidubce.rds.models.DeleteReadOnlyGroupRequest;
 import com.baidubce.rds.models.DeleteTheDatabaseRequest;
 import com.baidubce.rds.models.DeleteTheSpecifiedBackupSetRequest;
 import com.baidubce.rds.models.DialTestInterfaceRequest;
@@ -43,6 +53,15 @@ import com.baidubce.rds.models.DoesTheInstanceSupportEnablingAutomaticExpansionR
 import com.baidubce.rds.models.DoesTheInstanceSupportEnablingAutomaticExpansionResponse;
 import com.baidubce.rds.models.ErrorLogListRequest;
 import com.baidubce.rds.models.ErrorLogListResponse;
+import com.baidubce.rds.models.ExampleGroupListRequest;
+import com.baidubce.rds.models.ExampleGroupListResponse;
+import com.baidubce.rds.models.ExitTheHotActiveInstanceGroupRequest;
+import com.baidubce.rds.models.ForceSwitchingOfHotActiveInstanceGroupsRequest;
+import com.baidubce.rds.models.ForceSwitchingOfHotActiveInstanceGroupsResponse;
+import com.baidubce.rds.models.GetInstanceLargeVersionListApiRequest;
+import com.baidubce.rds.models.GetInstanceLargeVersionListApiResponse;
+import com.baidubce.rds.models.GetOrderStatusRequest;
+import com.baidubce.rds.models.GetOrderStatusResponse;
 import com.baidubce.rds.models.GetParameterTemplateDetailsRequest;
 import com.baidubce.rds.models.GetParameterTemplateDetailsResponse;
 import com.baidubce.rds.models.GetParameterTemplateListRequest;
@@ -51,12 +70,35 @@ import com.baidubce.rds.models.GetPgLogDetailsRequest;
 import com.baidubce.rds.models.GetPgLogDetailsResponse;
 import com.baidubce.rds.models.GetPgLogListRequest;
 import com.baidubce.rds.models.GetPgLogListResponse;
+import com.baidubce.rds.models.GetSubnetListRequest;
+import com.baidubce.rds.models.GetSubnetListResponse;
+import com.baidubce.rds.models.GetTheListOfAvailableZonesResponse;
+import com.baidubce.rds.models.HotActiveInstanceGroupStrongCuttingRequest;
+import com.baidubce.rds.models.HotActiveInstanceGroupStrongCuttingResponse;
+import com.baidubce.rds.models.InitiateAMajorVersionUpgradeApiRequest;
 import com.baidubce.rds.models.InstanceEnablesAutomaticRenewalRequest;
+import com.baidubce.rds.models.InstanceGroupDetailsRequest;
+import com.baidubce.rds.models.InstanceGroupDetailsResponse;
+import com.baidubce.rds.models.InstanceGroupPreCheckDataCheckRequest;
+import com.baidubce.rds.models.InstanceGroupPreCheckDataCheckResponse;
+import com.baidubce.rds.models.InstanceGroupPreCheckGtidCheckRequest;
+import com.baidubce.rds.models.InstanceGroupPreCheckGtidCheckResponse;
+import com.baidubce.rds.models.InstanceGroupPreCheckInstanceConnectivityCheckRequest;
+import com.baidubce.rds.models.InstanceGroupPreCheckInstanceConnectivityCheckResponse;
+import com.baidubce.rds.models.InstanceStartupRequest;
+import com.baidubce.rds.models.InstanceUpgradeMiniVersionRequest;
+import com.baidubce.rds.models.JoinAnInstanceGroupRequest;
+import com.baidubce.rds.models.JoinAnInstanceGroupResponse;
+import com.baidubce.rds.models.ListAssociatedReadOnlyGroupsRequest;
+import com.baidubce.rds.models.ListAssociatedReadOnlyGroupsResponse;
 import com.baidubce.rds.models.ManuallyInitiateFullPhysicalBackupRequest;
+import com.baidubce.rds.models.MinorVersionPreCheckRequest;
+import com.baidubce.rds.models.MinorVersionPreCheckResponse;
 import com.baidubce.rds.models.ModifyAccountNotesRequest;
 import com.baidubce.rds.models.ModifyAccountPermissionsRequest;
 import com.baidubce.rds.models.ModifyBackupStrategyRequest;
 import com.baidubce.rds.models.ModifyConfigurationParametersRequest;
+import com.baidubce.rds.models.ModifyConnectionInformationRequest;
 import com.baidubce.rds.models.ModifyDatabasePortRequest;
 import com.baidubce.rds.models.ModifyDescriptionInformationRequest;
 import com.baidubce.rds.models.ObtainBinlogInformationRequest;
@@ -64,6 +106,8 @@ import com.baidubce.rds.models.ObtainBinlogInformationResponse;
 import com.baidubce.rds.models.ObtainSslEncryptionCertificateResponse;
 import com.baidubce.rds.models.ObtainSslEncryptionInformationRequest;
 import com.baidubce.rds.models.ObtainSslEncryptionInformationResponse;
+import com.baidubce.rds.models.PreCheckApiForMajorVersionUpgradeRequest;
+import com.baidubce.rds.models.PreCheckApiForMajorVersionUpgradeResponse;
 import com.baidubce.rds.models.QueryAccountDetailsRequest;
 import com.baidubce.rds.models.QueryAccountDetailsResponse;
 import com.baidubce.rds.models.QueryAccountListRequest;
@@ -78,6 +122,8 @@ import com.baidubce.rds.models.QueryInstanceListRequest;
 import com.baidubce.rds.models.QueryInstanceListResponse;
 import com.baidubce.rds.models.QueryParameterListRequest;
 import com.baidubce.rds.models.QueryParameterListResponse;
+import com.baidubce.rds.models.QueryReadOnlyGroupDetailsRequest;
+import com.baidubce.rds.models.QueryReadOnlyGroupDetailsResponse;
 import com.baidubce.rds.models.QuerySubnetListRequest;
 import com.baidubce.rds.models.QuerySubnetListResponse;
 import com.baidubce.rds.models.QueryTaskListRequest;
@@ -85,6 +131,11 @@ import com.baidubce.rds.models.QueryTaskListResponse;
 import com.baidubce.rds.models.QueryTheDetailsOfTheSpecifiedInstanceRequest;
 import com.baidubce.rds.models.QueryTheDetailsOfTheSpecifiedInstanceResponse;
 import com.baidubce.rds.models.QueryTheListOfAvailableZonesResponse;
+import com.baidubce.rds.models.QueryTheListOfRecycleBinInstancesRequest;
+import com.baidubce.rds.models.QueryTheListOfRecycleBinInstancesResponse;
+import com.baidubce.rds.models.ReadOnlyGroupReLoadBalancingRequest;
+import com.baidubce.rds.models.ReadOnlyInstanceAddedToReadOnlyGroupRequest;
+import com.baidubce.rds.models.ReadOnlyInstanceLeavesReadOnlyGroupRequest;
 import com.baidubce.rds.models.ReleaseInstanceRequest;
 import com.baidubce.rds.models.ReleaseInstanceResponse;
 import com.baidubce.rds.models.RenewalExampleRequest;
@@ -110,6 +161,7 @@ import com.baidubce.rds.models.TargetRegionMappingListApiRequest;
 import com.baidubce.rds.models.TargetRegionMappingListApiResponse;
 import com.baidubce.rds.models.TransformationExampleRequest;
 import com.baidubce.rds.models.TransformationExampleResponse;
+import com.baidubce.rds.models.TurnOnOrOffThePublicNetworkRequest;
 import com.baidubce.rds.models.UpdateAutomaticStorageExpansionConfigurationRequest;
 import com.baidubce.rds.models.UpdateInstanceConnectionInformationRequest;
 import com.baidubce.rds.models.UpdateInstanceNameRequest;
@@ -117,6 +169,10 @@ import com.baidubce.rds.models.UpdateInstancePublicNetworkAccessStatusRequest;
 import com.baidubce.rds.models.UpdateInstanceSynchronizationModeRequest;
 import com.baidubce.rds.models.UpdateTimeWindowRequest;
 import com.baidubce.rds.models.UpdateWhitelistRequest;
+import com.baidubce.rds.models.VersionUpgradeMigrationEvaluationApiRequest;
+import com.baidubce.rds.models.VersionUpgradeMigrationEvaluationApiResponse;
+import com.baidubce.rds.models.ViewInstanceUpgradableMinorVersionsRequest;
+import com.baidubce.rds.models.ViewInstanceUpgradableMinorVersionsResponse;
 
 public class RdsClient extends AbstractBceClient {
 
@@ -125,51 +181,74 @@ public class RdsClient extends AbstractBceClient {
     private static final String VERSION_V1 = "v1";
     private static final String CONSTANT_INSTANCE = "instance";
     private static final String CONSTANT_ACCOUNT = "account";
-    private static final String CONSTANT_V2 = "v2";
-    private static final String CONSTANT_TABLE_LEVEL = "tableLevel";
-    private static final String CONSTANT_UPDATE_DESC = "update_desc";
-    private static final String CONSTANT_STATUS = "status";
+    private static final String CONSTANT_RDS = "rds";
+    private static final String CONSTANT_GROUP = "group";
     private static final String CONSTANT_BACKUP = "backup";
-    private static final String CONSTANT_BINLOGS = "binlogs";
-    private static final String CONSTANT_PARA_TEMPLATE = "paraTemplate";
-    private static final String CONSTANT_TEMPLATE = "template";
-    private static final String CONSTANT_DETAIL = "detail";
     private static final String CONSTANT_PORT = "port";
-    private static final String CONSTANT_SLOWLOGS = "slowlogs";
+    private static final String CONSTANT_SUBNET = "subnet";
     private static final String CONSTANT_V1 = "v1";
     private static final String CONSTANT_TASK = "task";
-    private static final String CONSTANT_DESC = "desc";
-    private static final String CONSTANT_RENEW = "renew";
-    private static final String CONSTANT_PASSWORD = "password";
+    private static final String CONSTANT_PARA_TEMPLATE = "paraTemplate";
+    private static final String CONSTANT_ROGROUP = "rogroup";
+    private static final String CONSTANT_JOIN = "join";
     private static final String CONSTANT_SSL = "ssl";
     private static final String CONSTANT_STATIC = "static";
     private static final String CONSTANT_CA = "ca";
     private static final String CONSTANT_AUTO_RESIZE_CONFIG = "autoResizeConfig";
     private static final String CONSTANT_ZONE = "zone";
-    private static final String CONSTANT_DATABASES = "databases";
+    private static final String CONSTANT_LEAVE = "leave";
     private static final String CONSTANT_PARAMETER = "parameter";
     private static final String CONSTANT_HISTORY = "history";
-    private static final String CONSTANT_SUBNET = "subnet";
+    private static final String CONSTANT_CHECK_VERSION = "checkVersion";
     private static final String CONSTANT_SECURITY_IP = "securityIp";
-    private static final String CONSTANT_ERRORLOGS = "errorlogs";
-    private static final String CONSTANT_DUPLICATE = "duplicate";
+    private static final String CONSTANT_BATCHJOIN = "batchjoin";
     private static final String CONSTANT_MAINTAINTIME = "maintaintime";
-    private static final String CONSTANT_TAGS = "tags";
-    private static final String CONSTANT_RECOVERY_TO_SOURCE_INSTANCE_BY_SNAPSHOT = "recoveryToSourceInstanceBySnapshot";
+    private static final String CONSTANT_RECYCLER = "recycler";
+    private static final String CONSTANT_LIST = "list";
+    private static final String CONSTANT_FORCE_CHANGE = "forceChange";
+    private static final String CONSTANT_V2 = "v2";
+    private static final String CONSTANT_TABLE_LEVEL = "tableLevel";
+    private static final String CONSTANT_CREATE = "create";
     private static final String CONSTANT_DISK_AUTO_RESIZE = "diskAutoResize";
     private static final String CONSTANT_CONFIG = "config";
-    private static final String CONSTANT_CREATE = "create";
+    private static final String CONSTANT_ORDER = "order";
     private static final String CONSTANT_PROBE = "probe";
-    private static final String CONSTANT_LIST = "list";
-    private static final String CONSTANT_PG = "pg";
+    private static final String CONSTANT_CHECK_PING = "checkPing";
+    private static final String CONSTANT_SLOWLOGS = "slowlogs";
     private static final String CONSTANT_LOG_LIST = "logList";
+    private static final String CONSTANT_RECOVER = "recover";
+    private static final String CONSTANT_NAME = "name";
+    private static final String CONSTANT_UPDATE_PUBLICLY_ACCESSIBLE = "updatePubliclyAccessible";
+    private static final String CONSTANT_DTS_SOURCE_CHECK = "dtsSourceCheck";
+    private static final String CONSTANT_CHECK_DATA = "checkData";
+    private static final String CONSTANT_DATABASES = "databases";
+    private static final String CONSTANT_AUTO_EXPANSION = "autoExpansion";
+    private static final String CONSTANT_CHECK_GTID = "checkGtid";
+    private static final String CONSTANT_UPDATE_DESC = "update_desc";
+    private static final String CONSTANT_STATUS = "status";
+    private static final String CONSTANT_BINLOGS = "binlogs";
+    private static final String CONSTANT_TEMPLATE = "template";
+    private static final String CONSTANT_DETAIL = "detail";
+    private static final String CONSTANT_DESC = "desc";
+    private static final String CONSTANT_RENEW = "renew";
+    private static final String CONSTANT_PASSWORD = "password";
+    private static final String CONSTANT_DUPLICATE = "duplicate";
+    private static final String CONSTANT_TAGS = "tags";
+    private static final String CONSTANT_RELOAD = "reload";
+    private static final String CONSTANT_RECOVERY_TO_SOURCE_INSTANCE_BY_SNAPSHOT = "recoveryToSourceInstanceBySnapshot";
+    private static final String CONSTANT_MAJOR_VERSION = "majorVersion";
+    private static final String CONSTANT_PRE_CHECK = "preCheck";
+    private static final String CONSTANT_UPDATE_ENDPOINT = "updateEndpoint";
+    private static final String CONSTANT_PG = "pg";
     private static final String CONSTANT_PRIVILEGES = "privileges";
     private static final String CONSTANT_RECOVERY_TO_SOURCE_INSTANCE_BY_DATETIME = "recoveryToSourceInstanceByDatetime";
+    private static final String CONSTANT_UPGRADE_MINOR_VERSION_LIST = "upgradeMinorVersionList";
     private static final String CONSTANT_TARGET = "target";
     private static final String CONSTANT_REGION = "region";
     private static final String CONSTANT_REMARK = "remark";
     private static final String CONSTANT_DOWNLOAD = "download";
-    private static final String CONSTANT_AUTO_EXPANSION = "autoExpansion";
+    private static final String CONSTANT_MAJOR_VERSION_LIST = "majorVersionList";
+    private static final String CONSTANT_ERRORLOGS = "errorlogs";
 
     /**
     * Responsible for handling httpResponses from all service calls.
@@ -198,6 +277,7 @@ public class RdsClient extends AbstractBceClient {
     public void addAccountApiAtTableGranularity(AddAccountApiAtTableGranularityRequest request) {
         InternalRequest internalRequest =
                 this.createRequest(request, HttpMethodName.POST, CONSTANT_V2, CONSTANT_INSTANCE, request.getInstanceId(), CONSTANT_ACCOUNT, CONSTANT_TABLE_LEVEL, CONSTANT_CREATE);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
         invokeHttpClient(internalRequest, BaseBceResponse.class);
     }
 
@@ -212,6 +292,17 @@ public class RdsClient extends AbstractBceClient {
         internalRequest.addParameter("resize", null);
         RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
         return invokeHttpClient(internalRequest, BatchConfigurationOfInstancesResponse.class);
+    }
+
+    /**
+     * batchJoinTheHotActiveInstanceGroup
+     * 
+     * @param request 入参结构体
+     */
+    public void batchJoinTheHotActiveInstanceGroup(BatchJoinTheHotActiveInstanceGroupRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_V1, CONSTANT_INSTANCE, CONSTANT_GROUP, CONSTANT_BATCHJOIN);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        invokeHttpClient(internalRequest, BaseBceResponse.class);
     }
 
     /**
@@ -241,6 +332,28 @@ public class RdsClient extends AbstractBceClient {
                         CONSTANT_ACCOUNT,
                         request.getAccountName(),
                         CONSTANT_PASSWORD);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        invokeHttpClient(internalRequest, BaseBceResponse.class);
+    }
+
+    /**
+     * changeOfMainRole
+     * 
+     * @param request 入参结构体
+     */
+    public void changeOfMainRole(ChangeOfMainRoleRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.PUT, VERSION_V1, CONSTANT_INSTANCE, CONSTANT_GROUP, request.getGroupId(), CONSTANT_INSTANCE);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        invokeHttpClient(internalRequest, BaseBceResponse.class);
+    }
+
+    /**
+     * changeTheNameOfTheHotActiveInstanceGroup
+     * 
+     * @param request 入参结构体
+     */
+    public void changeTheNameOfTheHotActiveInstanceGroup(ChangeTheNameOfTheHotActiveInstanceGroupRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, VERSION_V1, CONSTANT_INSTANCE, CONSTANT_GROUP, request.getGroupId(), CONSTANT_NAME);
         RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
         invokeHttpClient(internalRequest, BaseBceResponse.class);
     }
@@ -333,6 +446,30 @@ public class RdsClient extends AbstractBceClient {
     }
 
     /**
+     * createInstanceGroup
+     * 
+     * @param request 入参结构体
+     * @return CreateInstanceGroupResponse
+     */
+    public CreateInstanceGroupResponse createInstanceGroup(CreateInstanceGroupRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, VERSION_V1, CONSTANT_INSTANCE, CONSTANT_GROUP);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, CreateInstanceGroupResponse.class);
+    }
+
+    /**
+     * createReadOnlyGroup
+     * 
+     * @param request 入参结构体
+     * @return CreateReadOnlyGroupResponse
+     */
+    public CreateReadOnlyGroupResponse createReadOnlyGroup(CreateReadOnlyGroupRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, VERSION_V1, CONSTANT_RDS, request.getSourceAppId(), CONSTANT_ROGROUP);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, CreateReadOnlyGroupResponse.class);
+    }
+
+    /**
      * createReadOnlyInstance
      * 
      * @param request 入参结构体
@@ -349,6 +486,16 @@ public class RdsClient extends AbstractBceClient {
     }
 
     /**
+     * deleteASingleInstance
+     * 
+     * @param request 入参结构体
+     */
+    public void deleteASingleInstance(DeleteASingleInstanceRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.DELETE, VERSION_V1, CONSTANT_INSTANCE, CONSTANT_RECYCLER, request.getInstanceId());
+        invokeHttpClient(internalRequest, BaseBceResponse.class);
+    }
+
+    /**
      * deleteAccount
      * 
      * @param request 入参结构体
@@ -356,6 +503,27 @@ public class RdsClient extends AbstractBceClient {
     public void deleteAccount(DeleteAccountRequest request) {
         InternalRequest internalRequest =
                 this.createRequest(request, HttpMethodName.DELETE, VERSION_V1, CONSTANT_INSTANCE, request.getInstanceId(), CONSTANT_ACCOUNT, request.getAccountName());
+        invokeHttpClient(internalRequest, BaseBceResponse.class);
+    }
+
+    /**
+     * deleteHotActiveInstanceGroup
+     * 
+     * @param request 入参结构体
+     */
+    public void deleteHotActiveInstanceGroup(DeleteHotActiveInstanceGroupRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.DELETE, VERSION_V1, CONSTANT_INSTANCE, CONSTANT_GROUP, request.getGroupId());
+        invokeHttpClient(internalRequest, BaseBceResponse.class);
+    }
+
+    /**
+     * deleteReadOnlyGroup
+     * 
+     * @param request 入参结构体
+     */
+    public void deleteReadOnlyGroup(DeleteReadOnlyGroupRequest request) {
+        InternalRequest internalRequest =
+                this.createRequest(request, HttpMethodName.DELETE, VERSION_V1, CONSTANT_RDS, request.getSourceAppId(), CONSTANT_ROGROUP, request.getRoGroupId());
         invokeHttpClient(internalRequest, BaseBceResponse.class);
     }
 
@@ -425,6 +593,93 @@ public class RdsClient extends AbstractBceClient {
     }
 
     /**
+     * exampleGroupList
+     * 
+     * @param request 入参结构体
+     * @return ExampleGroupListResponse
+     */
+    public ExampleGroupListResponse exampleGroupList(ExampleGroupListRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_INSTANCE, CONSTANT_GROUP);
+        if (request.getManner() != null) {
+            internalRequest.addParameter("manner", request.getManner());
+        }
+        if (request.getOrder() != null) {
+            internalRequest.addParameter("order", request.getOrder());
+        }
+        if (request.getOrderBy() != null) {
+            internalRequest.addParameter("orderBy", request.getOrderBy());
+        }
+        if (request.getPageNo() != null) {
+            internalRequest.addParameter("pageNo", String.valueOf(request.getPageNo()));
+        }
+        if (request.getPageSize() != null) {
+            internalRequest.addParameter("pageSize", String.valueOf(request.getPageSize()));
+        }
+        if (request.getFilterMapStr() != null) {
+            internalRequest.addParameter("filterMapStr", request.getFilterMapStr());
+        }
+        if (request.getDaysToExpiration() != null) {
+            internalRequest.addParameter("daysToExpiration", request.getDaysToExpiration());
+        }
+        return invokeHttpClient(internalRequest, ExampleGroupListResponse.class);
+    }
+
+    /**
+     * exitTheHotActiveInstanceGroup
+     * 
+     * @param request 入参结构体
+     */
+    public void exitTheHotActiveInstanceGroup(ExitTheHotActiveInstanceGroupRequest request) {
+        InternalRequest internalRequest =
+                this.createRequest(
+                        request,
+                        HttpMethodName.DELETE,
+                        VERSION_V1,
+                        CONSTANT_INSTANCE,
+                        CONSTANT_GROUP,
+                        request.getGroupId(),
+                        CONSTANT_INSTANCE,
+                        request.getInstanceId());
+        invokeHttpClient(internalRequest, BaseBceResponse.class);
+    }
+
+    /**
+     * forceSwitchingOfHotActiveInstanceGroups
+     * 
+     * @param request 入参结构体
+     * @return ForceSwitchingOfHotActiveInstanceGroupsResponse
+     */
+    public ForceSwitchingOfHotActiveInstanceGroupsResponse forceSwitchingOfHotActiveInstanceGroups(ForceSwitchingOfHotActiveInstanceGroupsRequest request) {
+        InternalRequest internalRequest =
+                this.createRequest(request, HttpMethodName.PUT, VERSION_V1, CONSTANT_INSTANCE, CONSTANT_GROUP, request.getGroupId(), CONSTANT_FORCE_CHANGE);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, ForceSwitchingOfHotActiveInstanceGroupsResponse.class);
+    }
+
+    /**
+     * getInstanceLargeVersionListApi
+     * 
+     * @param request 入参结构体
+     * @return GetInstanceLargeVersionListApiResponse
+     */
+    public GetInstanceLargeVersionListApiResponse getInstanceLargeVersionListApi(GetInstanceLargeVersionListApiRequest request) {
+        InternalRequest internalRequest =
+                this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_RDS, CONSTANT_INSTANCE, request.getInstanceId(), CONSTANT_MAJOR_VERSION_LIST);
+        return invokeHttpClient(internalRequest, GetInstanceLargeVersionListApiResponse.class);
+    }
+
+    /**
+     * getOrderStatus
+     * 
+     * @param request 入参结构体
+     * @return GetOrderStatusResponse
+     */
+    public GetOrderStatusResponse getOrderStatus(GetOrderStatusRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_INSTANCE, CONSTANT_ORDER, request.getOrderId());
+        return invokeHttpClient(internalRequest, GetOrderStatusResponse.class);
+    }
+
+    /**
      * getParameterTemplateDetails
      * 
      * @param request 入参结构体
@@ -452,9 +707,15 @@ public class RdsClient extends AbstractBceClient {
      */
     public GetParameterTemplateListResponse getParameterTemplateList(GetParameterTemplateListRequest request) {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_INSTANCE, CONSTANT_PARA_TEMPLATE);
-        internalRequest.addParameter("pageNo", "1");
-        internalRequest.addParameter("pageSize", "10");
-        internalRequest.addParameter("type", "system");
+        if (request.getPageNo() != null) {
+            internalRequest.addParameter("pageNo", String.valueOf(request.getPageNo()));
+        }
+        if (request.getPageSize() != null) {
+            internalRequest.addParameter("pageSize", String.valueOf(request.getPageSize()));
+        }
+        if (request.getType() != null) {
+            internalRequest.addParameter("type", request.getType());
+        }
         if (request.getDbType() != null) {
             internalRequest.addParameter("dbType", request.getDbType());
         }
@@ -496,6 +757,58 @@ public class RdsClient extends AbstractBceClient {
     }
 
     /**
+     * getSubnetList
+     * 
+     * @param request 入参结构体
+     * @return GetSubnetListResponse
+     */
+    public GetSubnetListResponse getSubnetList(GetSubnetListRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_SUBNET);
+        if (request.getVpcId() != null) {
+            internalRequest.addParameter("vpcId", request.getVpcId());
+        }
+        if (request.getZoneName() != null) {
+            internalRequest.addParameter("zoneName", request.getZoneName());
+        }
+        return invokeHttpClient(internalRequest, GetSubnetListResponse.class);
+    }
+
+    /**
+     * getTheListOfAvailableZones
+     * 
+     * @return GetTheListOfAvailableZonesResponse
+     */
+    public GetTheListOfAvailableZonesResponse getTheListOfAvailableZones() {
+        InternalRequest internalRequest = this.createRequest(new BaseBceRequest(), HttpMethodName.GET, VERSION_V1, CONSTANT_ZONE);
+        return invokeHttpClient(internalRequest, GetTheListOfAvailableZonesResponse.class);
+    }
+
+    /**
+     * hotActiveInstanceGroupStrongCutting
+     * 
+     * @param request 入参结构体
+     * @return HotActiveInstanceGroupStrongCuttingResponse
+     */
+    public HotActiveInstanceGroupStrongCuttingResponse hotActiveInstanceGroupStrongCutting(HotActiveInstanceGroupStrongCuttingRequest request) {
+        InternalRequest internalRequest =
+                this.createRequest(request, HttpMethodName.PUT, VERSION_V1, CONSTANT_INSTANCE, CONSTANT_GROUP, request.getGroupId(), CONSTANT_FORCE_CHANGE);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, HotActiveInstanceGroupStrongCuttingResponse.class);
+    }
+
+    /**
+     * initiateAMajorVersionUpgradeApi
+     * 
+     * @param request 入参结构体
+     */
+    public void initiateAMajorVersionUpgradeApi(InitiateAMajorVersionUpgradeApiRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.PUT, VERSION_V1, CONSTANT_RDS, CONSTANT_INSTANCE, request.getInstanceId());
+        internalRequest.addParameter("upgradeMajorVersion", null);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        invokeHttpClient(internalRequest, BaseBceResponse.class);
+    }
+
+    /**
      * instanceEnablesAutomaticRenewal
      * 
      * @param request 入参结构体
@@ -508,6 +821,99 @@ public class RdsClient extends AbstractBceClient {
     }
 
     /**
+     * instanceGroupDetails
+     * 
+     * @param request 入参结构体
+     * @return InstanceGroupDetailsResponse
+     */
+    public InstanceGroupDetailsResponse instanceGroupDetails(InstanceGroupDetailsRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_INSTANCE, CONSTANT_GROUP, request.getGroupId());
+        return invokeHttpClient(internalRequest, InstanceGroupDetailsResponse.class);
+    }
+
+    /**
+     * instanceGroupPreCheckDataCheck
+     * 
+     * @param request 入参结构体
+     * @return InstanceGroupPreCheckDataCheckResponse
+     */
+    public InstanceGroupPreCheckDataCheckResponse instanceGroupPreCheckDataCheck(InstanceGroupPreCheckDataCheckRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, VERSION_V1, CONSTANT_INSTANCE, CONSTANT_GROUP, CONSTANT_CHECK_DATA);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, InstanceGroupPreCheckDataCheckResponse.class);
+    }
+
+    /**
+     * instanceGroupPreCheckGtidCheck
+     * 
+     * @param request 入参结构体
+     * @return InstanceGroupPreCheckGtidCheckResponse
+     */
+    public InstanceGroupPreCheckGtidCheckResponse instanceGroupPreCheckGtidCheck(InstanceGroupPreCheckGtidCheckRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, VERSION_V1, CONSTANT_INSTANCE, CONSTANT_GROUP, CONSTANT_CHECK_GTID);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, InstanceGroupPreCheckGtidCheckResponse.class);
+    }
+
+    /**
+     * instanceGroupPreCheckInstanceConnectivityCheck
+     * 
+     * @param request 入参结构体
+     * @return InstanceGroupPreCheckInstanceConnectivityCheckResponse
+     */
+    public InstanceGroupPreCheckInstanceConnectivityCheckResponse instanceGroupPreCheckInstanceConnectivityCheck(InstanceGroupPreCheckInstanceConnectivityCheckRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, VERSION_V1, CONSTANT_INSTANCE, CONSTANT_GROUP, CONSTANT_CHECK_PING);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, InstanceGroupPreCheckInstanceConnectivityCheckResponse.class);
+    }
+
+    /**
+     * instanceStartup
+     * 
+     * @param request 入参结构体
+     */
+    public void instanceStartup(InstanceStartupRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.PUT, VERSION_V1, CONSTANT_INSTANCE, CONSTANT_RECYCLER, CONSTANT_RECOVER);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        invokeHttpClient(internalRequest, BaseBceResponse.class);
+    }
+
+    /**
+     * instanceUpgradeMiniVersion
+     * 
+     * @param request 入参结构体
+     */
+    public void instanceUpgradeMiniVersion(InstanceUpgradeMiniVersionRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.PUT, VERSION_V1, CONSTANT_RDS, CONSTANT_INSTANCE, request.getInstanceId());
+        internalRequest.addParameter("upgradeMinorVersion", null);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        invokeHttpClient(internalRequest, BaseBceResponse.class);
+    }
+
+    /**
+     * joinAnInstanceGroup
+     * 
+     * @param request 入参结构体
+     * @return JoinAnInstanceGroupResponse
+     */
+    public JoinAnInstanceGroupResponse joinAnInstanceGroup(JoinAnInstanceGroupRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, VERSION_V1, CONSTANT_INSTANCE, CONSTANT_GROUP, request.getGroupId(), CONSTANT_INSTANCE);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, JoinAnInstanceGroupResponse.class);
+    }
+
+    /**
+     * listAssociatedReadOnlyGroups
+     * 
+     * @param request 入参结构体
+     * @return ListAssociatedReadOnlyGroupsResponse
+     */
+    public ListAssociatedReadOnlyGroupsResponse listAssociatedReadOnlyGroups(ListAssociatedReadOnlyGroupsRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_RDS, request.getSourceAppId(), CONSTANT_ROGROUP, CONSTANT_LIST);
+        return invokeHttpClient(internalRequest, ListAssociatedReadOnlyGroupsResponse.class);
+    }
+
+    /**
      * manuallyInitiateFullPhysicalBackup
      * 
      * @param request 入参结构体
@@ -516,6 +922,18 @@ public class RdsClient extends AbstractBceClient {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, VERSION_V1, CONSTANT_INSTANCE, request.getInstanceId(), CONSTANT_BACKUP);
         RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
         invokeHttpClient(internalRequest, BaseBceResponse.class);
+    }
+
+    /**
+     * minorVersionPreCheck
+     * 
+     * @param request 入参结构体
+     * @return MinorVersionPreCheckResponse
+     */
+    public MinorVersionPreCheckResponse minorVersionPreCheck(MinorVersionPreCheckRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, VERSION_V1, CONSTANT_INSTANCE, CONSTANT_GROUP, CONSTANT_CHECK_VERSION);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, MinorVersionPreCheckResponse.class);
     }
 
     /**
@@ -569,6 +987,26 @@ public class RdsClient extends AbstractBceClient {
      */
     public void modifyConfigurationParameters(ModifyConfigurationParametersRequest request) {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.PUT, VERSION_V1, CONSTANT_INSTANCE, request.getInstanceId(), CONSTANT_PARAMETER);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        invokeHttpClient(internalRequest, BaseBceResponse.class);
+    }
+
+    /**
+     * modifyConnectionInformation
+     * 
+     * @param request 入参结构体
+     */
+    public void modifyConnectionInformation(ModifyConnectionInformationRequest request) {
+        InternalRequest internalRequest =
+                this.createRequest(
+                        request,
+                        HttpMethodName.PUT,
+                        VERSION_V1,
+                        CONSTANT_RDS,
+                        request.getSourceAppId(),
+                        CONSTANT_ROGROUP,
+                        request.getRoGroupId(),
+                        CONSTANT_UPDATE_ENDPOINT);
         RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
         invokeHttpClient(internalRequest, BaseBceResponse.class);
     }
@@ -635,6 +1073,21 @@ public class RdsClient extends AbstractBceClient {
     public ObtainSslEncryptionInformationResponse obtainSslEncryptionInformation(ObtainSslEncryptionInformationRequest request) {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_INSTANCE, CONSTANT_SSL, request.getInstanceId());
         return invokeHttpClient(internalRequest, ObtainSslEncryptionInformationResponse.class);
+    }
+
+    /**
+     * preCheckApiForMajorVersionUpgrade
+     * 
+     * @param request 入参结构体
+     * @return PreCheckApiForMajorVersionUpgradeResponse
+     */
+    public PreCheckApiForMajorVersionUpgradeResponse preCheckApiForMajorVersionUpgrade(PreCheckApiForMajorVersionUpgradeRequest request) {
+        InternalRequest internalRequest =
+                this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_RDS, CONSTANT_INSTANCE, request.getInstanceId(), CONSTANT_MAJOR_VERSION, CONSTANT_PRE_CHECK);
+        if (request.getCheckType() != null) {
+            internalRequest.addParameter("checkType", request.getCheckType());
+        }
+        return invokeHttpClient(internalRequest, PreCheckApiForMajorVersionUpgradeResponse.class);
     }
 
     /**
@@ -729,8 +1182,22 @@ public class RdsClient extends AbstractBceClient {
      */
     public QueryParameterListResponse queryParameterList(QueryParameterListRequest request) {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_INSTANCE, request.getInstanceId(), CONSTANT_PARAMETER);
-        internalRequest.addParameter("keyword", "keyword");
+        if (request.getKeyword() != null) {
+            internalRequest.addParameter("keyword", request.getKeyword());
+        }
         return invokeHttpClient(internalRequest, QueryParameterListResponse.class);
+    }
+
+    /**
+     * queryReadOnlyGroupDetails
+     * 
+     * @param request 入参结构体
+     * @return QueryReadOnlyGroupDetailsResponse
+     */
+    public QueryReadOnlyGroupDetailsResponse queryReadOnlyGroupDetails(QueryReadOnlyGroupDetailsRequest request) {
+        InternalRequest internalRequest =
+                this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_RDS, request.getSourceAppId(), CONSTANT_ROGROUP, CONSTANT_DETAIL, request.getRoGroupId());
+        return invokeHttpClient(internalRequest, QueryReadOnlyGroupDetailsResponse.class);
     }
 
     /**
@@ -781,6 +1248,58 @@ public class RdsClient extends AbstractBceClient {
     public QueryTheListOfAvailableZonesResponse queryTheListOfAvailableZones() {
         InternalRequest internalRequest = this.createRequest(new BaseBceRequest(), HttpMethodName.GET, VERSION_V1, CONSTANT_ZONE);
         return invokeHttpClient(internalRequest, QueryTheListOfAvailableZonesResponse.class);
+    }
+
+    /**
+     * queryTheListOfRecycleBinInstances
+     * 
+     * @param request 入参结构体
+     * @return QueryTheListOfRecycleBinInstancesResponse
+     */
+    public QueryTheListOfRecycleBinInstancesResponse queryTheListOfRecycleBinInstances(QueryTheListOfRecycleBinInstancesRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_INSTANCE, CONSTANT_RECYCLER, CONSTANT_LIST);
+        if (request.getMarker() != null) {
+            internalRequest.addParameter("marker", request.getMarker());
+        }
+        if (request.getMaxKeys() != null) {
+            internalRequest.addParameter("maxKeys", String.valueOf(request.getMaxKeys()));
+        }
+        return invokeHttpClient(internalRequest, QueryTheListOfRecycleBinInstancesResponse.class);
+    }
+
+    /**
+     * readOnlyGroupReLoadBalancing
+     * 
+     * @param request 入参结构体
+     */
+    public void readOnlyGroupReLoadBalancing(ReadOnlyGroupReLoadBalancingRequest request) {
+        InternalRequest internalRequest =
+                this.createRequest(request, HttpMethodName.PUT, VERSION_V1, CONSTANT_RDS, request.getSourceAppId(), CONSTANT_ROGROUP, request.getRoGroupId(), CONSTANT_RELOAD);
+        invokeHttpClient(internalRequest, BaseBceResponse.class);
+    }
+
+    /**
+     * readOnlyInstanceAddedToReadOnlyGroup
+     * 
+     * @param request 入参结构体
+     */
+    public void readOnlyInstanceAddedToReadOnlyGroup(ReadOnlyInstanceAddedToReadOnlyGroupRequest request) {
+        InternalRequest internalRequest =
+                this.createRequest(request, HttpMethodName.PUT, VERSION_V1, CONSTANT_RDS, request.getSourceAppId(), CONSTANT_ROGROUP, request.getRoGroupId(), CONSTANT_JOIN);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        invokeHttpClient(internalRequest, BaseBceResponse.class);
+    }
+
+    /**
+     * readOnlyInstanceLeavesReadOnlyGroup
+     * 
+     * @param request 入参结构体
+     */
+    public void readOnlyInstanceLeavesReadOnlyGroup(ReadOnlyInstanceLeavesReadOnlyGroupRequest request) {
+        InternalRequest internalRequest =
+                this.createRequest(request, HttpMethodName.PUT, VERSION_V1, CONSTANT_RDS, request.getSourceAppId(), CONSTANT_ROGROUP, request.getRoGroupId(), CONSTANT_LEAVE);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        invokeHttpClient(internalRequest, BaseBceResponse.class);
     }
 
     /**
@@ -974,6 +1493,26 @@ public class RdsClient extends AbstractBceClient {
     }
 
     /**
+     * turnOnOrOffThePublicNetwork
+     * 
+     * @param request 入参结构体
+     */
+    public void turnOnOrOffThePublicNetwork(TurnOnOrOffThePublicNetworkRequest request) {
+        InternalRequest internalRequest =
+                this.createRequest(
+                        request,
+                        HttpMethodName.PUT,
+                        VERSION_V1,
+                        CONSTANT_RDS,
+                        request.getSourceAppId(),
+                        CONSTANT_ROGROUP,
+                        request.getRoGroupId(),
+                        CONSTANT_UPDATE_PUBLICLY_ACCESSIBLE);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        invokeHttpClient(internalRequest, BaseBceResponse.class);
+    }
+
+    /**
      * updateAutomaticStorageExpansionConfiguration
      * 
      * @param request 入参结构体
@@ -1064,6 +1603,31 @@ public class RdsClient extends AbstractBceClient {
         }
         RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
         invokeHttpClient(internalRequest, BaseBceResponse.class);
+    }
+
+    /**
+     * versionUpgradeMigrationEvaluationApi
+     * 
+     * @param request 入参结构体
+     * @return VersionUpgradeMigrationEvaluationApiResponse
+     */
+    public VersionUpgradeMigrationEvaluationApiResponse versionUpgradeMigrationEvaluationApi(VersionUpgradeMigrationEvaluationApiRequest request) {
+        InternalRequest internalRequest =
+                this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_RDS, CONSTANT_INSTANCE, request.getInstanceId(), CONSTANT_DTS_SOURCE_CHECK);
+        return invokeHttpClient(internalRequest, VersionUpgradeMigrationEvaluationApiResponse.class);
+    }
+
+    /**
+     * viewInstanceUpgradableMinorVersions
+     * 
+     * @param request 入参结构体
+     * @return ViewInstanceUpgradableMinorVersionsResponse
+     */
+    public ViewInstanceUpgradableMinorVersionsResponse viewInstanceUpgradableMinorVersions(ViewInstanceUpgradableMinorVersionsRequest request) {
+        InternalRequest internalRequest =
+                this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_RDS, CONSTANT_INSTANCE, request.getInstanceId(), CONSTANT_UPGRADE_MINOR_VERSION_LIST);
+        internalRequest.addParameter("locale", "en-us");
+        return invokeHttpClient(internalRequest, ViewInstanceUpgradableMinorVersionsResponse.class);
     }
 
     /**

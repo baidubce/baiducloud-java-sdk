@@ -20,6 +20,9 @@ public class ExampleGetParameterTemplateList {
 
         RdsClient client = new RdsClient(bceClientConfig);
         GetParameterTemplateListRequest getParameterTemplateListRequest = new GetParameterTemplateListRequest();
+        getParameterTemplateListRequest.setPageNo(0);
+        getParameterTemplateListRequest.setPageSize(0);
+        getParameterTemplateListRequest.setType("");
         getParameterTemplateListRequest.setDbType("");
         getParameterTemplateListRequest.setDbVersion("");
         try {

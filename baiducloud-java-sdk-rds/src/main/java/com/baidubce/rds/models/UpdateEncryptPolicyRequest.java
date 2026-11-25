@@ -1,22 +1,20 @@
 package com.baidubce.rds.models;
 
-import java.util.List;
-
 import com.fasterxml.jackson.annotation.JsonInclude;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class UpdateEncryptPolicyRequest {
     /**
-     * 加密策略配置
+     * encryptStrategy
      */
-    private List<EncryptPolicyRequest> encryptStrategy;
+    private EncryptPolicyRequest encryptStrategy;
 
-    public UpdateEncryptPolicyRequest setEncryptStrategy(List<EncryptPolicyRequest> encryptStrategy) {
+    public UpdateEncryptPolicyRequest setEncryptStrategy(EncryptPolicyRequest encryptStrategy) {
         this.encryptStrategy = encryptStrategy;
         return this;
     }
 
-    public List<EncryptPolicyRequest> getEncryptStrategy() {
+    public EncryptPolicyRequest getEncryptStrategy() {
         return this.encryptStrategy;
     }
 

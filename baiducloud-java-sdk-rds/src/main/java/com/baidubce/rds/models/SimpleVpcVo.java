@@ -8,57 +8,57 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class SimpleVpcVo {
     /**
-     * vpcID。
+     * vpcID
      */
     private String vpcId;
 
     /**
-     * vpc短ID。
+     * vpc短ID
      */
     private String shortId;
 
     /**
-     * vpc名称。
+     * vpc名称
      */
     private String name;
 
     /**
-     * Ipv4地址（vpc主网络）。
+     * Ipv4地址
      */
     private String cidr;
 
     /**
-     * 子网状态 0表示可用、1表示创建中、大于等于2时表示不可用。
+     * VPC状态，0表示可用
      */
     private Integer status;
 
     /**
-     * 创建时间。格式：yyyy-MM-dd'T'HH:mm:ss'Z'。
+     * 创建时间。格式：yyyy-MM-dd'T'HH:mm:ss'Z'
      */
     private String createTime;
 
     /**
-     * 子网描述。
+     * VPC描述
      */
     private String description;
 
     /**
-     * 是否默认子网。 true：有、false：没有；默认false。
+     * 是否默认VPC。true：是、false：否；默认false
      */
     private Boolean defaultVpc;
 
     /**
-     * IPv6地址。
+     * Ipv6地址
      */
     private String ipv6Cidr;
 
     /**
-     * Ipv4地址（vpc辅网络）。
+     * Ipv4地址（vpc辅网络）
      */
     private List<String> auxiliaryCidr;
 
     /**
-     * 是否开启replay。true：开启、false：未开启；默认false。
+     * 是否开启relay。true：开启、false：未开启；默认false
      */
     private Boolean relay;
 

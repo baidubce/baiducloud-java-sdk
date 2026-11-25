@@ -5,52 +5,52 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AppList {
     /**
-     * 只读实例ID。
+     * 只读实例ID
      */
     private String appId;
 
     /**
-     * 只读实例名称。
+     * 只读实例名称
      */
     private String appName;
 
     /**
-     * 只读实例权重。
+     * 权重
      */
     private Integer weight;
 
     /**
-     * 只读组ID。
+     * 只读组ID
      */
     private String roGroupId;
 
     /**
-     * 资源ID。
+     * 指定实例ID
      */
     private String sourceAppId;
 
     /**
-     * 
+     * 只读实例状态
      */
     private String status;
 
     /**
-     * 创建时间。
+     * 创建时间
      */
     private String createTime;
 
     /**
-     * 更新时间。
+     * 更新时间
      */
     private String updateTime;
 
     /**
-     * 只读实例状态，参见[实例状态表](/doc/RDS/s/9jwvz0wd3#%E5%AE%9E%E4%BE%8B%E7%8A%B6%E6%80%81)。
+     * 只读实例状态
      */
     private String appStatus;
 
     /**
-     * 只读实例短ID。
+     * 只读实例短ID
      */
     private String appIdShort;
 

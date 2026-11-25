@@ -5,22 +5,22 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class InstanceDict {
     /**
-     * 端口。
+     * 端口范围：1024 - 65535
      */
     private Integer port;
 
     /**
-     * 内网IP。
+     * 内网IP
      */
     private String vnetIp;
 
     /**
-     * 外网IP。
+     * 外网IP
      */
     private String inetIp;
 
     /**
-     * 域名。
+     * address由小写字母、数字或者-组成， 以小写字母开头，长度在3-30之间；不包含后缀
      */
     private String address;
 

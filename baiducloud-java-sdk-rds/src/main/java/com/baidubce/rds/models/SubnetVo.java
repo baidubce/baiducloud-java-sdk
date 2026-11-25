@@ -24,7 +24,7 @@ public class SubnetVo {
     private String name;
 
     /**
-     * IPV4地址及子网掩码 例如：192.168.0.0/20
+     * Ipv4地址
      */
     private String cidr;
 
@@ -49,7 +49,7 @@ public class SubnetVo {
     private Boolean defaultVpc;
 
     /**
-     * IPV6地址及子网掩码 例如：240c:4081:8005:2e03::/64
+     * Ipv6地址
      */
     private String ipv6Cidr;
 
@@ -69,7 +69,7 @@ public class SubnetVo {
     private String subnetId;
 
     /**
-     * zone+子网序列 ,例如:zoneA
+     * 逻辑区域名称，zone+大写字母，例如zoneE
      */
     private String az;
 
@@ -79,32 +79,32 @@ public class SubnetVo {
     private String vpcShortId;
 
     /**
-     * 子网序列ID
+     * 子网唯一序列号
      */
     private String subnetUuid;
 
     /**
-     * 账户ID
+     * 账号
      */
     private String accountId;
 
     /**
-     * 设备类型 BCC(1), BBC（2）, BCC\_NAT（3）,BBC\_NAT（4）
+     * 设备类型 BCC(1), BBC（2）, BCC\_NAT（3）, BBC\_NAT（4）
      */
     private Integer subnetType;
 
     /**
-     * 网络类型 未分配（-1） VPC(0),SUBNET(1),ROUTE\_TABLE(2), ROUTE\_RULE(3), ACL\_RULE(4), ENI(5);
+     * 网络类型 未分配（-1） VPC(0), SUBNET(1), ROUTE\_TABLE(2), ROUTE\_RULE(3), ACL\_RULE(4), ENI(5)
      */
     private Integer type;
 
     /**
-     * 创建时间
+     * 创建时间 年-月-日 时:分:秒
      */
     private String createdTime;
 
     /**
-     * 更新时间
+     * 更新时间 年-月-日 时:分:秒
      */
     private String updatedTime;
 
@@ -119,7 +119,7 @@ public class SubnetVo {
     private Integer totalIps;
 
     /**
-     * 分组标签
+     * 分组标签（示例为 null，未体现结构）
      */
     private List<Tag> tags;
 

@@ -531,7 +531,7 @@ public class QueryTheDetailsOfTheSpecifiedInstanceResponse extends BaseBceRespon
     /**
     * 分组标签。
     */
-    private List<String> tags;
+    private List<Tag> tags;
 
     /**
     * 相关任务， 如自动续费（目前只有这个）。
@@ -1549,11 +1549,11 @@ public class QueryTheDetailsOfTheSpecifiedInstanceResponse extends BaseBceRespon
         return this;
     }
 
-    public List<String> getTags() {
+    public List<Tag> getTags() {
         return tags;
     }
 
-    public QueryTheDetailsOfTheSpecifiedInstanceResponse setTags(List<String> tags) {
+    public QueryTheDetailsOfTheSpecifiedInstanceResponse setTags(List<Tag> tags) {
         this.tags = tags;
         return this;
     }

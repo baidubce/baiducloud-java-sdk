@@ -13,12 +13,27 @@ public class QueryParameterListRequest extends BaseBceRequest {
     @JsonIgnore
     private String instanceId;
 
+    /**
+    * keyword
+    */
+    @JsonIgnore
+    private String keyword;
+
     public String getInstanceId() {
         return instanceId;
     }
 
     public QueryParameterListRequest setInstanceId(String instanceId) {
         this.instanceId = instanceId;
+        return this;
+    }
+
+    public String getKeyword() {
+        return keyword;
+    }
+
+    public QueryParameterListRequest setKeyword(String keyword) {
+        this.keyword = keyword;
         return this;
     }
 

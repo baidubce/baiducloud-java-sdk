@@ -37,17 +37,17 @@ public class ResourceInfo {
     /**
      * 创建时间。
      */
-    private Integer createTime;
+    private String createTime;
 
     /**
      * 更新时间。
      */
-    private Integer updateTime;
+    private String updateTime;
 
     /**
      * 删除时间。
      */
-    private Integer deleteTime;
+    private String deleteTime;
 
     /**
      * 绑定时间。
@@ -108,30 +108,30 @@ public class ResourceInfo {
         return this.userId;
     }
 
-    public ResourceInfo setCreateTime(Integer createTime) {
+    public ResourceInfo setCreateTime(String createTime) {
         this.createTime = createTime;
         return this;
     }
 
-    public Integer getCreateTime() {
+    public String getCreateTime() {
         return this.createTime;
     }
 
-    public ResourceInfo setUpdateTime(Integer updateTime) {
+    public ResourceInfo setUpdateTime(String updateTime) {
         this.updateTime = updateTime;
         return this;
     }
 
-    public Integer getUpdateTime() {
+    public String getUpdateTime() {
         return this.updateTime;
     }
 
-    public ResourceInfo setDeleteTime(Integer deleteTime) {
+    public ResourceInfo setDeleteTime(String deleteTime) {
         this.deleteTime = deleteTime;
         return this;
     }
 
-    public Integer getDeleteTime() {
+    public String getDeleteTime() {
         return this.deleteTime;
     }
 

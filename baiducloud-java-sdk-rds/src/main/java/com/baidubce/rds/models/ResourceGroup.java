@@ -37,17 +37,17 @@ public class ResourceGroup {
     /**
      * 创建时间（毫秒时间戳）
      */
-    private Integer createTime;
+    private String createTime;
 
     /**
      * 更新时间（毫秒时间戳）
      */
-    private Integer updateTime;
+    private String updateTime;
 
     /**
      * 删除时间（毫秒时间戳）
      */
-    private Integer deleteTime;
+    private String deleteTime;
 
     /**
      * 绑定时间，格式：yyyy-MM-dd'T'HH:mm:ss'Z'
@@ -108,30 +108,30 @@ public class ResourceGroup {
         return this.userId;
     }
 
-    public ResourceGroup setCreateTime(Integer createTime) {
+    public ResourceGroup setCreateTime(String createTime) {
         this.createTime = createTime;
         return this;
     }
 
-    public Integer getCreateTime() {
+    public String getCreateTime() {
         return this.createTime;
     }
 
-    public ResourceGroup setUpdateTime(Integer updateTime) {
+    public ResourceGroup setUpdateTime(String updateTime) {
         this.updateTime = updateTime;
         return this;
     }
 
-    public Integer getUpdateTime() {
+    public String getUpdateTime() {
         return this.updateTime;
     }
 
-    public ResourceGroup setDeleteTime(Integer deleteTime) {
+    public ResourceGroup setDeleteTime(String deleteTime) {
         this.deleteTime = deleteTime;
         return this;
     }
 
-    public Integer getDeleteTime() {
+    public String getDeleteTime() {
         return this.deleteTime;
     }
 

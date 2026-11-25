@@ -5,6 +5,8 @@ import com.baidubce.BceClientException;
 import com.baidubce.auth.DefaultBceCredentials;
 import com.baidubce.rds.RdsClient;
 import com.baidubce.rds.models.AddAccountApiAtTableGranularityRequest;
+import com.baidubce.rds.models.TableLevelPrivilegeRequest;
+import java.util.ArrayList;
 
 public class ExampleAddAccountApiAtTableGranularity {
     public static void main(String[] args) {
@@ -18,8 +20,22 @@ public class ExampleAddAccountApiAtTableGranularity {
         bceClientConfig.setCredentials(new DefaultBceCredentials(ak, sk));
 
         RdsClient client = new RdsClient(bceClientConfig);
+        TableLevelPrivilegeRequest privilege = new TableLevelPrivilegeRequest();
+        privilege.setType("");
+        privilege.setGlobals(new ArrayList<>());
+        privilege.setDatabases(new ArrayList<>());
+        privilege.setTables(new ArrayList<>());
+        privilege.setProxys(new ArrayList<>());
+
         AddAccountApiAtTableGranularityRequest addAccountApiAtTableGranularityRequest = new AddAccountApiAtTableGranularityRequest();
         addAccountApiAtTableGranularityRequest.setInstanceId("");
+        addAccountApiAtTableGranularityRequest.setUser("");
+        addAccountApiAtTableGranularityRequest.setHost("");
+        addAccountApiAtTableGranularityRequest.setPassword("");
+        addAccountApiAtTableGranularityRequest.setType("");
+        addAccountApiAtTableGranularityRequest.setSuperUserFlag("");
+        addAccountApiAtTableGranularityRequest.setRemark("");
+        addAccountApiAtTableGranularityRequest.setPrivilege(privilege);
         try {
             client.addAccountApiAtTableGranularity(addAccountApiAtTableGranularityRequest);
         } catch (BceClientException e) {

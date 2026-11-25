@@ -10,7 +10,7 @@ public class SubnetMap {
     private String zoneName;
 
     /**
-     * 子网ID
+     * 子网 ID
      */
     private String subnetId;
 
