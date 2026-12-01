@@ -64,6 +64,16 @@ public class InstanceModel {
      */
     private String vpcId;
 
+    /**
+     * 资源所属资源分组 ID，格式通常为 RESG- 开头
+     */
+    private String resourceGroupId;
+
+    /**
+     * 资源所属资源分组名称；可能为空或不返回，调用方需兼容
+     */
+    private String resourceGroupName;
+
     public InstanceModel setCapacity(Integer capacity) {
         this.capacity = capacity;
         return this;
@@ -172,11 +182,30 @@ public class InstanceModel {
         return this.vpcId;
     }
 
+    public InstanceModel setResourceGroupId(String resourceGroupId) {
+        this.resourceGroupId = resourceGroupId;
+        return this;
+    }
+
+    public String getResourceGroupId() {
+        return this.resourceGroupId;
+    }
+
+    public InstanceModel setResourceGroupName(String resourceGroupName) {
+        this.resourceGroupName = resourceGroupName;
+        return this;
+    }
+
+    public String getResourceGroupName() {
+        return this.resourceGroupName;
+    }
+
     @Override
     public String toString() {
         return "InstanceModel{" + "capacity=" + capacity + "\n" + "createTime=" + createTime + "\n" + "description=" + description + "\n" + "endpoint=" + endpoint + "\n"
                 + "instanceId=" + instanceId + "\n" + "instanceStatus=" + instanceStatus + "\n" + "instanceType=" + instanceType + "\n" + "name=" + name + "\n" + "paymentTiming="
-                + paymentTiming + "\n" + "subnetModel=" + subnetModel + "\n" + "usage=" + usage + "\n" + "vpcId=" + vpcId + "\n" + "}";
+                + paymentTiming + "\n" + "subnetModel=" + subnetModel + "\n" + "usage=" + usage + "\n" + "vpcId=" + vpcId + "\n" + "resourceGroupId=" + resourceGroupId + "\n"
+                + "resourceGroupName=" + resourceGroupName + "\n" + "}";
     }
 
 }

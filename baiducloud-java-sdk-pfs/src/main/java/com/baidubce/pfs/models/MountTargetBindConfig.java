@@ -11,9 +11,8 @@ public class MountTargetBindConfig {
 
     /**
      * 挂载路径
-     * 服务端要求该字段必传，为空时由服务端自动生成，因此未设置时默认发送空字符串
      */
-    private String mountPath = "";
+    private String mountPath;
 
     public MountTargetBindConfig setMountTargetId(String mountTargetId) {
         this.mountTargetId = mountTargetId;

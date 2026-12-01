@@ -430,7 +430,7 @@ public class PfsClient extends AbstractBceClient {
     public InstanceAvailableVersionsResponse instanceAvailableVersions(InstanceAvailableVersionsRequest request) {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, null);
         internalRequest.addParameter("action", "InstanceAvailableVersions");
-        internalRequest.addHeader("Version", "v2");
+        internalRequest.addHeader("Version", "v1");
         RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
         return invokeHttpClient(internalRequest, InstanceAvailableVersionsResponse.class);
     }
