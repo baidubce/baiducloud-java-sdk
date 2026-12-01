@@ -47,7 +47,7 @@ public class NodeInfo {
     private String mtId;
 
     /**
-     * 节点的挂载路径
+     * 节点的挂载路径；当前不返回信息，为空值
      */
     private String mtPath;
 

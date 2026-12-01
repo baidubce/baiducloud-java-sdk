@@ -74,6 +74,11 @@ public class InstanceModel {
      */
     private String resourceGroupName;
 
+    /**
+     * 实例所用的后端 instance 版本号
+     */
+    private String versionNumber;
+
     public InstanceModel setCapacity(Integer capacity) {
         this.capacity = capacity;
         return this;
@@ -200,12 +205,21 @@ public class InstanceModel {
         return this.resourceGroupName;
     }
 
+    public InstanceModel setVersionNumber(String versionNumber) {
+        this.versionNumber = versionNumber;
+        return this;
+    }
+
+    public String getVersionNumber() {
+        return this.versionNumber;
+    }
+
     @Override
     public String toString() {
         return "InstanceModel{" + "capacity=" + capacity + "\n" + "createTime=" + createTime + "\n" + "description=" + description + "\n" + "endpoint=" + endpoint + "\n"
                 + "instanceId=" + instanceId + "\n" + "instanceStatus=" + instanceStatus + "\n" + "instanceType=" + instanceType + "\n" + "name=" + name + "\n" + "paymentTiming="
                 + paymentTiming + "\n" + "subnetModel=" + subnetModel + "\n" + "usage=" + usage + "\n" + "vpcId=" + vpcId + "\n" + "resourceGroupId=" + resourceGroupId + "\n"
-                + "resourceGroupName=" + resourceGroupName + "\n" + "}";
+                + "resourceGroupName=" + resourceGroupName + "\n" + "versionNumber=" + versionNumber + "\n" + "}";
     }
 
 }
