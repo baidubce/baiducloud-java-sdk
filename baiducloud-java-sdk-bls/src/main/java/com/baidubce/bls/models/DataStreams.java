@@ -3,6 +3,7 @@ package com.baidubce.bls.models;
 import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class DataStreams {
@@ -14,11 +15,13 @@ public class DataStreams {
     /**
      * 目前和name一样，只有单个元素
      */
+    @JsonProperty("backing_indices")
     private List<String> backingIndices;
 
     /**
      * 时间字段, 取值为：@timestamp
      */
+    @JsonProperty("timestamp_field")
     private String timestampField;
 
     public DataStreams setName(String name) {

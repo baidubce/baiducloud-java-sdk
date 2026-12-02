@@ -3,6 +3,7 @@ package com.baidubce.bls.models;
 import com.baidubce.common.BaseBceRequest;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class TermsEnumRequest extends BaseBceRequest {
@@ -31,6 +32,7 @@ public class TermsEnumRequest extends BaseBceRequest {
     /**
     * 限制从哪些文档里枚举 terms，语法同普通query DSL
     */
+    @JsonProperty("index_filter")
     private Object indexFilter;
 
     public String getName() {

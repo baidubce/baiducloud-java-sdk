@@ -5,14 +5,42 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class Tag {
     /**
-     * 标签的键，可包含大小写字母、数字、中文以及-_ /.特殊字符，长度1-65
+     * 标签名
+     */
+    private String k;
+
+    /**
+     * 标签值
+     */
+    private String v;
+
+    /**
+     * 标签键
      */
     private String tagKey;
 
     /**
-     * 标签的值，可包含大小写字母、数字、中文以及-_ /.特殊字符，长度0-65
+     * 标签值
      */
     private String tagValue;
+
+    public Tag setK(String k) {
+        this.k = k;
+        return this;
+    }
+
+    public String getK() {
+        return this.k;
+    }
+
+    public Tag setV(String v) {
+        this.v = v;
+        return this;
+    }
+
+    public String getV() {
+        return this.v;
+    }
 
     public Tag setTagKey(String tagKey) {
         this.tagKey = tagKey;
@@ -34,7 +62,7 @@ public class Tag {
 
     @Override
     public String toString() {
-        return "Tag{" + "tagKey=" + tagKey + "\n" + "tagValue=" + tagValue + "\n" + "}";
+        return "Tag{" + "k=" + k + "\n" + "v=" + v + "\n" + "tagKey=" + tagKey + "\n" + "tagValue=" + tagValue + "\n" + "}";
     }
 
 }

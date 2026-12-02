@@ -3,12 +3,14 @@ package com.baidubce.bls.models;
 import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class Error {
     /**
      * 根原因
      */
+    @JsonProperty("root_cause")
     private List<Error> rootCause;
 
     /**

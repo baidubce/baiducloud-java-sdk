@@ -14,13 +14,15 @@ import java.util.ArrayList;
 
 public class ExampleCreateTask {
     public static void main(String[] args) {
-        // 设置Client的Access Key ID和Secret Access Key，获取AKSK详见:https://cloud.baidu.com/doc/Reference/s/9jwvz2egb
+        String endpoint = "Your Endpoint";
+        BceClientConfiguration bceClientConfig = new BceClientConfiguration();
+        bceClientConfig.setEndpoint(endpoint);
+
+        // ==== AK/SK 鉴权 ====
         String ak = "Your Ak";
         String sk = "Your Sk";
-        String endpoint = "Endpoint";
-        BceClientConfiguration bceClientConfig = new BceClientConfiguration();
         bceClientConfig.setCredentials(new DefaultBceCredentials(ak, sk));
-        bceClientConfig.setEndpoint(endpoint);
+
         BlsClient client = new BlsClient(bceClientConfig);
         TaskConfig config = new TaskConfig();
         SrcConfig srcConfig = new SrcConfig();
@@ -36,13 +38,26 @@ public class ExampleCreateTask {
         srcConfig.setRecursiveDir(false);
         srcConfig.setProcessType("");
         ProcessConfig processConfig = new ProcessConfig();
+        processConfig.setSampleLog("");
         processConfig.setRegex("");
         processConfig.setSeparator("");
-        processConfig.setCustomSeparator("");
         processConfig.setQuote("");
         processConfig.setKvKeyIndex(0);
         processConfig.setKvValueIndex(0);
-        processConfig.setSampleLog("");
+        processConfig.setRenames(new ArrayList<>());
+        processConfig.setCollect(new ArrayList<>());
+        processConfig.setDrop(new ArrayList<>());
+        processConfig.setField("");
+        processConfig.setMode("");
+        processConfig.setMatch("");
+        processConfig.setReplacement("");
+        processConfig.setResult("");
+        processConfig.setKey("");
+        processConfig.setIv("");
+        processConfig.setPadStyle("");
+        processConfig.setInputFormat("");
+        processConfig.setOutputFormat("");
+        processConfig.setCustomSeparator("");
         processConfig.setKeys("");
         processConfig.setDataType("");
         processConfig.setDiscardOnFailure(false);

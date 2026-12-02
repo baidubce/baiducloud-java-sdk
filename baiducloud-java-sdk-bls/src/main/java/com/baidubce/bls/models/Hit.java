@@ -4,22 +4,26 @@ import java.util.List;
 import java.util.Map;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class Hit {
     /**
      * 项目和日志集信息 如何非default项目，使用 项目$日志集名称 的格式，defualt项目只有日志集名称
      */
+    @JsonProperty("_index")
     private String index;
 
     /**
      * 日志集记录的ID  由offset和timestamp组成
      */
+    @JsonProperty("_id")
     private String id;
 
     /**
      * 得分，目前都是0
      */
+    @JsonProperty("_score")
     private Double score;
 
     /**
@@ -30,6 +34,7 @@ public class Hit {
     /**
      * 版本，目前都是1
      */
+    @JsonProperty("_version")
     private Integer version;
 
     /**

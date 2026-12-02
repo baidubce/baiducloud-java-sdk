@@ -1,9 +1,16 @@
 package com.baidubce.bls.models;
 
+import java.util.List;
+
 import com.fasterxml.jackson.annotation.JsonInclude;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class ProcessConfig {
+    /**
+     * 解析日志样例，主要用于console解析预览
+     */
+    private String sampleLog;
+
     /**
      * 处理类型是regex时必填；处理类型是kv时也必填
      */
@@ -13,11 +20,6 @@ public class ProcessConfig {
      * 处理类型是separator时必填，指定分隔符：空格blank、逗号comma、制表符tab、竖线longstring、自定义custom
      */
     private String separator;
-
-    /**
-     * 当separator为custom时必填
-     */
-    private String customSeparator;
 
     /**
      * 分隔符场景可指定引用符
@@ -35,9 +37,74 @@ public class ProcessConfig {
     private Integer kvValueIndex;
 
     /**
-     * 解析日志样例，主要用于console解析预览
+     * 字段重命名规则。`processType` 为 `rename` 时使用
      */
-    private String sampleLog;
+    private List<RenamePair> renames;
+
+    /**
+     * 保留规则。`processType` 为 `fieldRegexFilter` 时使用
+     */
+    private List<FieldRegexRule> collect;
+
+    /**
+     * 丢弃规则。`processType` 为 `fieldRegexFilter` 时使用
+     */
+    private List<FieldRegexRule> drop;
+
+    /**
+     * 待处理字段。`stringReplace`、`aesEncrypt`、`aesDecrypt` 时使用
+     */
+    private String field;
+
+    /**
+     * 字符串替换或 AES 模式
+     */
+    private String mode;
+
+    /**
+     * `stringReplace` 的匹配内容
+     */
+    private String match;
+
+    /**
+     * `stringReplace` 的替换内容
+     */
+    private String replacement;
+
+    /**
+     * `stringReplace` 的结果字段，不传则覆盖原字段
+     */
+    private String result;
+
+    /**
+     * AES 密钥
+     */
+    private String key;
+
+    /**
+     * AES 初始向量
+     */
+    private String iv;
+
+    /**
+     * AES 填充方式
+     */
+    private String padStyle;
+
+    /**
+     * AES 输入编码
+     */
+    private String inputFormat;
+
+    /**
+     * AES 输出编码
+     */
+    private String outputFormat;
+
+    /**
+     * 当separator为custom时必填
+     */
+    private String customSeparator;
 
     /**
      * 解析结果的列名
@@ -59,6 +126,15 @@ public class ProcessConfig {
      */
     private Boolean keepOriginal;
 
+    public ProcessConfig setSampleLog(String sampleLog) {
+        this.sampleLog = sampleLog;
+        return this;
+    }
+
+    public String getSampleLog() {
+        return this.sampleLog;
+    }
+
     public ProcessConfig setRegex(String regex) {
         this.regex = regex;
         return this;
@@ -75,15 +151,6 @@ public class ProcessConfig {
 
     public String getSeparator() {
         return this.separator;
-    }
-
-    public ProcessConfig setCustomSeparator(String customSeparator) {
-        this.customSeparator = customSeparator;
-        return this;
-    }
-
-    public String getCustomSeparator() {
-        return this.customSeparator;
     }
 
     public ProcessConfig setQuote(String quote) {
@@ -113,13 +180,130 @@ public class ProcessConfig {
         return this.kvValueIndex;
     }
 
-    public ProcessConfig setSampleLog(String sampleLog) {
-        this.sampleLog = sampleLog;
+    public ProcessConfig setRenames(List<RenamePair> renames) {
+        this.renames = renames;
         return this;
     }
 
-    public String getSampleLog() {
-        return this.sampleLog;
+    public List<RenamePair> getRenames() {
+        return this.renames;
+    }
+
+    public ProcessConfig setCollect(List<FieldRegexRule> collect) {
+        this.collect = collect;
+        return this;
+    }
+
+    public List<FieldRegexRule> getCollect() {
+        return this.collect;
+    }
+
+    public ProcessConfig setDrop(List<FieldRegexRule> drop) {
+        this.drop = drop;
+        return this;
+    }
+
+    public List<FieldRegexRule> getDrop() {
+        return this.drop;
+    }
+
+    public ProcessConfig setField(String field) {
+        this.field = field;
+        return this;
+    }
+
+    public String getField() {
+        return this.field;
+    }
+
+    public ProcessConfig setMode(String mode) {
+        this.mode = mode;
+        return this;
+    }
+
+    public String getMode() {
+        return this.mode;
+    }
+
+    public ProcessConfig setMatch(String match) {
+        this.match = match;
+        return this;
+    }
+
+    public String getMatch() {
+        return this.match;
+    }
+
+    public ProcessConfig setReplacement(String replacement) {
+        this.replacement = replacement;
+        return this;
+    }
+
+    public String getReplacement() {
+        return this.replacement;
+    }
+
+    public ProcessConfig setResult(String result) {
+        this.result = result;
+        return this;
+    }
+
+    public String getResult() {
+        return this.result;
+    }
+
+    public ProcessConfig setKey(String key) {
+        this.key = key;
+        return this;
+    }
+
+    public String getKey() {
+        return this.key;
+    }
+
+    public ProcessConfig setIv(String iv) {
+        this.iv = iv;
+        return this;
+    }
+
+    public String getIv() {
+        return this.iv;
+    }
+
+    public ProcessConfig setPadStyle(String padStyle) {
+        this.padStyle = padStyle;
+        return this;
+    }
+
+    public String getPadStyle() {
+        return this.padStyle;
+    }
+
+    public ProcessConfig setInputFormat(String inputFormat) {
+        this.inputFormat = inputFormat;
+        return this;
+    }
+
+    public String getInputFormat() {
+        return this.inputFormat;
+    }
+
+    public ProcessConfig setOutputFormat(String outputFormat) {
+        this.outputFormat = outputFormat;
+        return this;
+    }
+
+    public String getOutputFormat() {
+        return this.outputFormat;
+    }
+
+    public ProcessConfig setCustomSeparator(String customSeparator) {
+        this.customSeparator = customSeparator;
+        return this;
+    }
+
+    public String getCustomSeparator() {
+        return this.customSeparator;
     }
 
     public ProcessConfig setKeys(String keys) {
@@ -160,9 +344,11 @@ public class ProcessConfig {
 
     @Override
     public String toString() {
-        return "ProcessConfig{" + "regex=" + regex + "\n" + "separator=" + separator + "\n" + "customSeparator=" + customSeparator + "\n" + "quote=" + quote + "\n" + "kvKeyIndex="
-                + kvKeyIndex + "\n" + "kvValueIndex=" + kvValueIndex + "\n" + "sampleLog=" + sampleLog + "\n" + "keys=" + keys + "\n" + "dataType=" + dataType + "\n"
-                + "discardOnFailure=" + discardOnFailure + "\n" + "keepOriginal=" + keepOriginal + "\n" + "}";
+        return "ProcessConfig{" + "sampleLog=" + sampleLog + "\n" + "regex=" + regex + "\n" + "separator=" + separator + "\n" + "quote=" + quote + "\n" + "kvKeyIndex="
+                + kvKeyIndex + "\n" + "kvValueIndex=" + kvValueIndex + "\n" + "renames=" + renames + "\n" + "collect=" + collect + "\n" + "drop=" + drop + "\n" + "field=" + field
+                + "\n" + "mode=" + mode + "\n" + "match=" + match + "\n" + "replacement=" + replacement + "\n" + "result=" + result + "\n" + "key=" + key + "\n" + "iv=" + iv
+                + "\n" + "padStyle=" + padStyle + "\n" + "inputFormat=" + inputFormat + "\n" + "outputFormat=" + outputFormat + "\n" + "customSeparator=" + customSeparator + "\n"
+                + "keys=" + keys + "\n" + "dataType=" + dataType + "\n" + "discardOnFailure=" + discardOnFailure + "\n" + "keepOriginal=" + keepOriginal + "\n" + "}";
     }
 
 }

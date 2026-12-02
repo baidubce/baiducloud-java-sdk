@@ -14,16 +14,26 @@ import com.baidubce.auth.SignOptions;
 import com.baidubce.util.RequestBodyUtils;
 import java.util.Arrays;
 import java.util.HashSet;
+import com.baidubce.common.BaseBceRequest;
 import com.baidubce.common.BaseBceResponse;
 
+import com.baidubce.bls.models.AnalyzeTimestampV3Request;
+import com.baidubce.bls.models.AnalyzeTimestampV3Response;
 import com.baidubce.bls.models.AsyncSearchRequest;
 import com.baidubce.bls.models.AsyncSearchResponse;
+import com.baidubce.bls.models.BatchAddTaskHostsV3Request;
+import com.baidubce.bls.models.BatchDeleteTaskHostV3Request;
+import com.baidubce.bls.models.BatchDeleteTasksV2Request;
 import com.baidubce.bls.models.BatchGetLogStoreRequest;
 import com.baidubce.bls.models.BatchGetLogStoreResponse;
+import com.baidubce.bls.models.BatchPauseTasksV2Request;
+import com.baidubce.bls.models.BatchStartTasksV2Request;
 import com.baidubce.bls.models.BulkDeleteLogShipperRequest;
 import com.baidubce.bls.models.BulkDeleteLogShipperResponse;
 import com.baidubce.bls.models.BulkSetLogShipperStatusRequest;
 import com.baidubce.bls.models.BulkSetLogShipperStatusResponse;
+import com.baidubce.bls.models.CheckPipelineDSLRequest;
+import com.baidubce.bls.models.CheckPipelineDSLResponse;
 import com.baidubce.bls.models.CreateAlarmPolicyRequest;
 import com.baidubce.bls.models.CreateAlarmPolicyResponse;
 import com.baidubce.bls.models.CreateDownloadTaskRequest;
@@ -32,6 +42,8 @@ import com.baidubce.bls.models.CreateFastQueryRequest;
 import com.baidubce.bls.models.CreateFastQueryResponse;
 import com.baidubce.bls.models.CreateIndexRequest;
 import com.baidubce.bls.models.CreateIndexResponse;
+import com.baidubce.bls.models.CreateLogReduceRequest;
+import com.baidubce.bls.models.CreateLogReduceResponse;
 import com.baidubce.bls.models.CreateLogShipperRequest;
 import com.baidubce.bls.models.CreateLogShipperResponse;
 import com.baidubce.bls.models.CreateLogStoreRequest;
@@ -39,10 +51,14 @@ import com.baidubce.bls.models.CreateLogStoreResponse;
 import com.baidubce.bls.models.CreateLogStoreTemplateRequest;
 import com.baidubce.bls.models.CreateLogStoreTemplateResponse;
 import com.baidubce.bls.models.CreateLogStoreViewRequest;
+import com.baidubce.bls.models.CreatePipelineTaskRequest;
+import com.baidubce.bls.models.CreatePipelineTaskResponse;
 import com.baidubce.bls.models.CreateProjectRequest;
 import com.baidubce.bls.models.CreateProjectResponse;
 import com.baidubce.bls.models.CreateTaskRequest;
 import com.baidubce.bls.models.CreateTaskResponse;
+import com.baidubce.bls.models.DebugPipelineDSLRequest;
+import com.baidubce.bls.models.DebugPipelineDSLResponse;
 import com.baidubce.bls.models.DeleteAlarmPolicyRequest;
 import com.baidubce.bls.models.DeleteAlarmPolicyResponse;
 import com.baidubce.bls.models.DeleteDownloadTaskRequest;
@@ -57,6 +73,8 @@ import com.baidubce.bls.models.DeleteLogStoreTemplatesRequest;
 import com.baidubce.bls.models.DeleteLogStoreTemplatesResponse;
 import com.baidubce.bls.models.DeleteLogStoreViewRequest;
 import com.baidubce.bls.models.DeleteLogStoreViewResponse;
+import com.baidubce.bls.models.DeletePipelineTaskRequest;
+import com.baidubce.bls.models.DeletePipelineTaskResponse;
 import com.baidubce.bls.models.DeleteProjectRequest;
 import com.baidubce.bls.models.DeleteProjectResponse;
 import com.baidubce.bls.models.DeleteSingleLogShipperRequest;
@@ -71,6 +89,10 @@ import com.baidubce.bls.models.DescribeFastQueryRequest;
 import com.baidubce.bls.models.DescribeFastQueryResponse;
 import com.baidubce.bls.models.DescribeIndexRequest;
 import com.baidubce.bls.models.DescribeIndexResponse;
+import com.baidubce.bls.models.DescribeLogReduceResultRequest;
+import com.baidubce.bls.models.DescribeLogReduceResultResponse;
+import com.baidubce.bls.models.DescribeLogReduceSampleRequest;
+import com.baidubce.bls.models.DescribeLogReduceSampleResponse;
 import com.baidubce.bls.models.DescribeLogStoreRequest;
 import com.baidubce.bls.models.DescribeLogStoreResponse;
 import com.baidubce.bls.models.DescribeLogStoreTemplateRequest;
@@ -79,8 +101,12 @@ import com.baidubce.bls.models.DescribeLogStoreTemplatesRequest;
 import com.baidubce.bls.models.DescribeLogStoreTemplatesResponse;
 import com.baidubce.bls.models.DescribeLogStoreViewRequest;
 import com.baidubce.bls.models.DescribeLogStoreViewResponse;
+import com.baidubce.bls.models.DescribePipelineTaskRequest;
+import com.baidubce.bls.models.DescribePipelineTaskResponse;
 import com.baidubce.bls.models.DescribeProjectRequest;
 import com.baidubce.bls.models.DescribeProjectResponse;
+import com.baidubce.bls.models.DescribeTaskRequest;
+import com.baidubce.bls.models.DescribeTaskResponse;
 import com.baidubce.bls.models.DisableAlarmPolicyRequest;
 import com.baidubce.bls.models.DisableAlarmPolicyResponse;
 import com.baidubce.bls.models.EnableAlarmPolicyRequest;
@@ -91,6 +117,7 @@ import com.baidubce.bls.models.GetDownloadTaskLinkRequest;
 import com.baidubce.bls.models.GetDownloadTaskLinkResponse;
 import com.baidubce.bls.models.GetLogShipperRequest;
 import com.baidubce.bls.models.GetLogShipperResponse;
+import com.baidubce.bls.models.GetTimeFormatsResponse;
 import com.baidubce.bls.models.ListAlarmExecutionStatsRequest;
 import com.baidubce.bls.models.ListAlarmExecutionStatsResponse;
 import com.baidubce.bls.models.ListAlarmExecutionsRequest;
@@ -113,8 +140,18 @@ import com.baidubce.bls.models.ListLogStoreViewRequest;
 import com.baidubce.bls.models.ListLogStoreViewResponse;
 import com.baidubce.bls.models.ListLogStreamRequest;
 import com.baidubce.bls.models.ListLogStreamResponse;
+import com.baidubce.bls.models.ListPipelineDSLResponse;
+import com.baidubce.bls.models.ListPipelineTaskRequest;
+import com.baidubce.bls.models.ListPipelineTaskResponse;
 import com.baidubce.bls.models.ListProjectRequest;
 import com.baidubce.bls.models.ListProjectResponse;
+import com.baidubce.bls.models.ListTaskHostRequest;
+import com.baidubce.bls.models.ListTaskHostResponse;
+import com.baidubce.bls.models.ListTaskRequest;
+import com.baidubce.bls.models.ListTaskResponse;
+import com.baidubce.bls.models.ModifyTaskV3Request;
+import com.baidubce.bls.models.ParseSampleLogV3Request;
+import com.baidubce.bls.models.ParseSampleLogV3Response;
 import com.baidubce.bls.models.PullLogRecordRequest;
 import com.baidubce.bls.models.PullLogRecordResponse;
 import com.baidubce.bls.models.PushLogRecordRequest;
@@ -125,8 +162,12 @@ import com.baidubce.bls.models.QueryLogRecordRequest;
 import com.baidubce.bls.models.QueryLogRecordResponse;
 import com.baidubce.bls.models.ResolveIndexRequest;
 import com.baidubce.bls.models.ResolveIndexResponse;
+import com.baidubce.bls.models.RestartPipelineRequest;
+import com.baidubce.bls.models.RestartPipelineResponse;
 import com.baidubce.bls.models.SetSingleLogShipperStatusRequest;
 import com.baidubce.bls.models.SetSingleLogShipperStatusResponse;
+import com.baidubce.bls.models.StopPipelineRequest;
+import com.baidubce.bls.models.StopPipelineResponse;
 import com.baidubce.bls.models.TermsEnumRequest;
 import com.baidubce.bls.models.TermsEnumResponse;
 import com.baidubce.bls.models.UpdateAlarmPolicyRequest;
@@ -142,6 +183,8 @@ import com.baidubce.bls.models.UpdateLogStoreResponse;
 import com.baidubce.bls.models.UpdateLogStoreTemplateRequest;
 import com.baidubce.bls.models.UpdateLogStoreTemplateResponse;
 import com.baidubce.bls.models.UpdateLogStoreViewRequest;
+import com.baidubce.bls.models.UpdatePipelineTaskRequest;
+import com.baidubce.bls.models.UpdatePipelineTaskResponse;
 import com.baidubce.bls.models.UpdateProjectRequest;
 import com.baidubce.bls.models.UpdateProjectResponse;
 import com.baidubce.bls.models.UpdateTaskRequest;
@@ -162,27 +205,43 @@ public class BlsClient extends AbstractBceClient {
     private static final String CONSTANT_LOGSTORE = "logstore";
     private static final String CONSTANT_DOWNLOAD = "download";
     private static final String CONSTANT_LIST = "list";
+    private static final String CONSTANT_PIPELINE = "pipeline";
     private static final String CONSTANT_BLS = "bls";
     private static final String CONSTANT_LOGSHIPPER = "logshipper";
     private static final String CONSTANT_PROJECT = "project";
+    private static final String CONSTANT_TASK = "task";
+    private static final String CONSTANT_INSTANCE = "instance";
+    private static final String CONSTANT_LOG = "log";
+    private static final String CONSTANT_SAMPLE = "sample";
     private static final String CONSTANT_INDEX = "index";
     private static final String CONSTANT_EXECUTION = "execution";
+    private static final String CONSTANT_V2 = "v2";
+    private static final String CONSTANT_PAUSE = "pause";
     private static final String CONSTANT_LOGSTREAM = "logstream";
     private static final String CONSTANT_STATUS = "status";
     private static final String CONSTANT_BATCH = "batch";
     private static final String CONSTANT_POLICY = "policy";
     private static final String CONSTANT_FIELD_CAPS = "_field_caps";
+    private static final String CONSTANT_START = "start";
     private static final String CONSTANT_FASTQUERY = "fastquery";
-    private static final String CONSTANT_TASK = "task";
+    private static final String CONSTANT_STOP = "stop";
+    private static final String CONSTANT_TIMESTAMP = "timestamp";
     private static final String CONSTANT_LOGHISTOGRAM = "loghistogram";
     private static final String CONSTANT_LOGRECORD = "logrecord";
     private static final String CONSTANT_STATS = "stats";
+    private static final String CONSTANT_RESTART = "restart";
     private static final String CONSTANT_ENABLE = "enable";
     private static final String CONSTANT_LINK = "link";
+    private static final String CONSTANT_V1 = "v1";
+    private static final String CONSTANT_DSL = "dsl";
+    private static final String CONSTANT_DEBUG = "debug";
     private static final String CONSTANT_CONDITION = "condition";
     private static final String CONSTANT_VALIDATE = "validate";
     private static final String CONSTANT_ASYNC_SEARCH = "_async_search";
     private static final String CONSTANT_DISABLE = "disable";
+    private static final String CONSTANT_FUNCTION = "function";
+    private static final String CONSTANT_TIME_FORMAT = "timeFormat";
+    private static final String CONSTANT_CHECK = "check";
     private static final String CONSTANT_RESOLVE = "_resolve";
     private static final String CONSTANT_TERMS_ENUM = "_terms_enum";
 
@@ -206,6 +265,18 @@ public class BlsClient extends AbstractBceClient {
     }
 
     /**
+     * analyzeTimestampV3
+     * 
+     * @param request 入参结构体
+     * @return AnalyzeTimestampV3Response
+     */
+    public AnalyzeTimestampV3Response analyzeTimestampV3(AnalyzeTimestampV3Request request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, VERSION_V3, CONSTANT_LOG, CONSTANT_TIMESTAMP);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, AnalyzeTimestampV3Response.class);
+    }
+
+    /**
      * asyncSearch
      * 
      * @param request 入参结构体
@@ -218,6 +289,39 @@ public class BlsClient extends AbstractBceClient {
     }
 
     /**
+     * batchAddTaskHostsV3
+     * 
+     * @param request 入参结构体
+     */
+    public void batchAddTaskHostsV3(BatchAddTaskHostsV3Request request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, VERSION_V3, CONSTANT_TASK, request.getTaskID(), CONSTANT_INSTANCE);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        invokeHttpClient(internalRequest, BaseBceResponse.class);
+    }
+
+    /**
+     * batchDeleteTaskHostV3
+     * 
+     * @param request 入参结构体
+     */
+    public void batchDeleteTaskHostV3(BatchDeleteTaskHostV3Request request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.DELETE, VERSION_V3, CONSTANT_TASK, request.getTaskID(), CONSTANT_INSTANCE);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        invokeHttpClient(internalRequest, BaseBceResponse.class);
+    }
+
+    /**
+     * batchDeleteTasksV2
+     * 
+     * @param request 入参结构体
+     */
+    public void batchDeleteTasksV2(BatchDeleteTasksV2Request request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_V2, CONSTANT_TASK, CONSTANT_STOP);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        invokeHttpClient(internalRequest, BaseBceResponse.class);
+    }
+
+    /**
      * batchGetLogStore
      * 
      * @param request 入参结构体
@@ -227,6 +331,28 @@ public class BlsClient extends AbstractBceClient {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, VERSION_V1, CONSTANT_LOGSTORE, CONSTANT_BATCH);
         RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
         return invokeHttpClient(internalRequest, BatchGetLogStoreResponse.class);
+    }
+
+    /**
+     * batchPauseTasksV2
+     * 
+     * @param request 入参结构体
+     */
+    public void batchPauseTasksV2(BatchPauseTasksV2Request request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_V2, CONSTANT_TASK, CONSTANT_PAUSE);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        invokeHttpClient(internalRequest, BaseBceResponse.class);
+    }
+
+    /**
+     * batchStartTasksV2
+     * 
+     * @param request 入参结构体
+     */
+    public void batchStartTasksV2(BatchStartTasksV2Request request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_V2, CONSTANT_TASK, CONSTANT_START);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        invokeHttpClient(internalRequest, BaseBceResponse.class);
     }
 
     /**
@@ -251,6 +377,18 @@ public class BlsClient extends AbstractBceClient {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.PUT, VERSION_V1, CONSTANT_LOGSHIPPER, CONSTANT_STATUS, CONSTANT_BATCH);
         RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
         return invokeHttpClient(internalRequest, BulkSetLogShipperStatusResponse.class);
+    }
+
+    /**
+     * checkPipelineDSL
+     * 
+     * @param request 入参结构体
+     * @return CheckPipelineDSLResponse
+     */
+    public CheckPipelineDSLResponse checkPipelineDSL(CheckPipelineDSLRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_V1, CONSTANT_PIPELINE, CONSTANT_DSL, CONSTANT_CHECK);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, CheckPipelineDSLResponse.class);
     }
 
     /**
@@ -305,6 +443,19 @@ public class BlsClient extends AbstractBceClient {
     }
 
     /**
+     * createLogReduce
+     * 
+     * @param request 入参结构体
+     * @return CreateLogReduceResponse
+     */
+    public CreateLogReduceResponse createLogReduce(CreateLogReduceRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, VERSION_V3, CONSTANT_BLS);
+        internalRequest.addParameter("action", "CreateLogReduce");
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, CreateLogReduceResponse.class);
+    }
+
+    /**
      * createLogShipper
      * 
      * @param request 入参结构体
@@ -354,6 +505,18 @@ public class BlsClient extends AbstractBceClient {
     }
 
     /**
+     * createPipelineTask
+     * 
+     * @param request 入参结构体
+     * @return CreatePipelineTaskResponse
+     */
+    public CreatePipelineTaskResponse createPipelineTask(CreatePipelineTaskRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, VERSION_V1, CONSTANT_PIPELINE);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, CreatePipelineTaskResponse.class);
+    }
+
+    /**
      * createProject
      * 
      * @param request 入参结构体
@@ -375,6 +538,18 @@ public class BlsClient extends AbstractBceClient {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_TASK);
         RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
         return invokeHttpClient(internalRequest, CreateTaskResponse.class);
+    }
+
+    /**
+     * debugPipelineDSL
+     * 
+     * @param request 入参结构体
+     * @return DebugPipelineDSLResponse
+     */
+    public DebugPipelineDSLResponse debugPipelineDSL(DebugPipelineDSLRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_V1, CONSTANT_PIPELINE, CONSTANT_DSL, CONSTANT_DEBUG);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, DebugPipelineDSLResponse.class);
     }
 
     /**
@@ -466,6 +641,17 @@ public class BlsClient extends AbstractBceClient {
     }
 
     /**
+     * deletePipelineTask
+     * 
+     * @param request 入参结构体
+     * @return DeletePipelineTaskResponse
+     */
+    public DeletePipelineTaskResponse deletePipelineTask(DeletePipelineTaskRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.DELETE, VERSION_V1, CONSTANT_PIPELINE, request.getPipelineId());
+        return invokeHttpClient(internalRequest, DeletePipelineTaskResponse.class);
+    }
+
+    /**
      * deleteProject
      * 
      * @param request 入参结构体
@@ -552,6 +738,32 @@ public class BlsClient extends AbstractBceClient {
     }
 
     /**
+     * describeLogReduceResult
+     * 
+     * @param request 入参结构体
+     * @return DescribeLogReduceResultResponse
+     */
+    public DescribeLogReduceResultResponse describeLogReduceResult(DescribeLogReduceResultRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, VERSION_V3, CONSTANT_BLS);
+        internalRequest.addParameter("action", "DescribeLogReduceResult");
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, DescribeLogReduceResultResponse.class);
+    }
+
+    /**
+     * describeLogReduceSample
+     * 
+     * @param request 入参结构体
+     * @return DescribeLogReduceSampleResponse
+     */
+    public DescribeLogReduceSampleResponse describeLogReduceSample(DescribeLogReduceSampleRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, VERSION_V3, CONSTANT_BLS);
+        internalRequest.addParameter("action", "DescribeLogReduceSample");
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, DescribeLogReduceSampleResponse.class);
+    }
+
+    /**
      * describeLogStore
      * 
      * @param request 入参结构体
@@ -605,6 +817,17 @@ public class BlsClient extends AbstractBceClient {
     }
 
     /**
+     * describePipelineTask
+     * 
+     * @param request 入参结构体
+     * @return DescribePipelineTaskResponse
+     */
+    public DescribePipelineTaskResponse describePipelineTask(DescribePipelineTaskRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_PIPELINE, request.getPipelineId());
+        return invokeHttpClient(internalRequest, DescribePipelineTaskResponse.class);
+    }
+
+    /**
      * describeProject
      * 
      * @param request 入参结构体
@@ -613,6 +836,17 @@ public class BlsClient extends AbstractBceClient {
     public DescribeProjectResponse describeProject(DescribeProjectRequest request) {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_PROJECT, request.getUuid());
         return invokeHttpClient(internalRequest, DescribeProjectResponse.class);
+    }
+
+    /**
+     * describeTask
+     * 
+     * @param request 入参结构体
+     * @return DescribeTaskResponse
+     */
+    public DescribeTaskResponse describeTask(DescribeTaskRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V3, CONSTANT_TASK, request.getTaskID());
+        return invokeHttpClient(internalRequest, DescribeTaskResponse.class);
     }
 
     /**
@@ -671,6 +905,16 @@ public class BlsClient extends AbstractBceClient {
     public GetLogShipperResponse getLogShipper(GetLogShipperRequest request) {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_LOGSHIPPER, request.getLogShipperID());
         return invokeHttpClient(internalRequest, GetLogShipperResponse.class);
+    }
+
+    /**
+     * getTimeFormats
+     * 
+     * @return GetTimeFormatsResponse
+     */
+    public GetTimeFormatsResponse getTimeFormats() {
+        InternalRequest internalRequest = this.createRequest(new BaseBceRequest(), HttpMethodName.GET, VERSION_V3, CONSTANT_TIME_FORMAT);
+        return invokeHttpClient(internalRequest, GetTimeFormatsResponse.class);
     }
 
     /**
@@ -886,6 +1130,28 @@ public class BlsClient extends AbstractBceClient {
     }
 
     /**
+     * listPipelineDSL
+     * 
+     * @return ListPipelineDSLResponse
+     */
+    public ListPipelineDSLResponse listPipelineDSL() {
+        InternalRequest internalRequest = this.createRequest(new BaseBceRequest(), HttpMethodName.GET, CONSTANT_V1, CONSTANT_PIPELINE, CONSTANT_FUNCTION, CONSTANT_LIST);
+        return invokeHttpClient(internalRequest, ListPipelineDSLResponse.class);
+    }
+
+    /**
+     * listPipelineTask
+     * 
+     * @param request 入参结构体
+     * @return ListPipelineTaskResponse
+     */
+    public ListPipelineTaskResponse listPipelineTask(ListPipelineTaskRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, VERSION_V1, CONSTANT_PIPELINE, CONSTANT_LIST);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, ListPipelineTaskResponse.class);
+    }
+
+    /**
      * listProject
      * 
      * @param request 入参结构体
@@ -895,6 +1161,126 @@ public class BlsClient extends AbstractBceClient {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, VERSION_V1, CONSTANT_PROJECT, CONSTANT_LIST);
         RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
         return invokeHttpClient(internalRequest, ListProjectResponse.class);
+    }
+
+    /**
+     * listTask
+     *
+     * @param request 入参结构体
+     * @return ListTaskResponse
+     */
+    public ListTaskResponse listTask(ListTaskRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V3, CONSTANT_TASK);
+        if (request.getTaskIDPattern() != null) {
+            internalRequest.addParameter("taskIDPattern", request.getTaskIDPattern());
+        }
+        if (request.getTaskNamePattern() != null) {
+            internalRequest.addParameter("taskNamePattern", request.getTaskNamePattern());
+        }
+        if (request.getLogStoreNamePattern() != null) {
+            internalRequest.addParameter("logStoreNamePattern", request.getLogStoreNamePattern());
+        }
+        if (request.getLogStoreName() != null) {
+            internalRequest.addParameter("logStoreName", request.getLogStoreName());
+        }
+        if (request.getProject() != null) {
+            internalRequest.addParameter("project", request.getProject());
+        }
+        if (request.getTaskStatus() != null) {
+            internalRequest.addParameter("taskStatus", request.getTaskStatus());
+        }
+        if (request.getOnlyTaskStatus() != null) {
+            internalRequest.addParameter("onlyTaskStatus", String.valueOf(request.getOnlyTaskStatus()));
+        }
+        if (request.getOrderBy() != null) {
+            internalRequest.addParameter("orderBy", request.getOrderBy());
+        }
+        if (request.getOrderDir() != null) {
+            internalRequest.addParameter("orderDir", request.getOrderDir());
+        }
+        if (request.getOffset() != null) {
+            internalRequest.addParameter("offset", String.valueOf(request.getOffset()));
+        }
+        if (request.getSize() != null) {
+            internalRequest.addParameter("size", String.valueOf(request.getSize()));
+        }
+        if (request.getTagKey() != null) {
+            internalRequest.addParameter("tagKey", request.getTagKey());
+        }
+        if (request.getTagValue() != null) {
+            internalRequest.addParameter("tagValue", request.getTagValue());
+        }
+        return invokeHttpClient(internalRequest, ListTaskResponse.class);
+    }
+
+    /**
+     * listTaskHost
+     * 
+     * @param request 入参结构体
+     * @return ListTaskHostResponse
+     */
+    public ListTaskHostResponse listTaskHost(ListTaskHostRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V3, CONSTANT_TASK, request.getTaskID(), CONSTANT_INSTANCE);
+        if (request.getInstanceIDPattern() != null) {
+            internalRequest.addParameter("instanceIDPattern", request.getInstanceIDPattern());
+        }
+        if (request.getInstanceNamePattern() != null) {
+            internalRequest.addParameter("instanceNamePattern", request.getInstanceNamePattern());
+        }
+        if (request.getInstanceIPPattern() != null) {
+            internalRequest.addParameter("instanceIPPattern", request.getInstanceIPPattern());
+        }
+        if (request.getStatusPattern() != null) {
+            internalRequest.addParameter("statusPattern", request.getStatusPattern());
+        }
+        if (request.getGroupID() != null) {
+            internalRequest.addParameter("groupID", request.getGroupID());
+        }
+        if (request.getOffset() != null) {
+            internalRequest.addParameter("offset", String.valueOf(request.getOffset()));
+        }
+        if (request.getSize() != null) {
+            internalRequest.addParameter("size", String.valueOf(request.getSize()));
+        }
+        if (request.getLocale() != null) {
+            internalRequest.addParameter("locale", request.getLocale());
+        }
+        return invokeHttpClient(internalRequest, ListTaskHostResponse.class);
+    }
+
+    /**
+     * modifyTaskV3
+     *
+     * @param request 入参结构体
+     */
+    public void modifyTaskV3(ModifyTaskV3Request request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, VERSION_V3, CONSTANT_TASK, request.getTaskID());
+        if (request.getStart() != null) {
+            internalRequest.addParameter("start", request.getStart());
+        }
+        if (request.getPause() != null) {
+            internalRequest.addParameter("pause", request.getPause());
+        }
+        if (request.getDelete() != null) {
+            internalRequest.addParameter("delete", request.getDelete());
+        }
+        invokeHttpClient(internalRequest, BaseBceResponse.class);
+    }
+
+    /**
+     * parseSampleLogV3
+     * 
+     * @param request 入参结构体
+     * @return ParseSampleLogV3Response
+     */
+    public ParseSampleLogV3Response parseSampleLogV3(ParseSampleLogV3Request request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, VERSION_V3, CONSTANT_LOG, CONSTANT_SAMPLE);
+        internalRequest.addParameter("parse", null);
+        if (request.getParse() != null) {
+            internalRequest.addParameter("parse", request.getParse());
+        }
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, ParseSampleLogV3Response.class);
     }
 
     /**
@@ -1029,6 +1415,18 @@ public class BlsClient extends AbstractBceClient {
     }
 
     /**
+     * restartPipeline
+     * 
+     * @param request 入参结构体
+     * @return RestartPipelineResponse
+     */
+    public RestartPipelineResponse restartPipeline(RestartPipelineRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.PUT, VERSION_V1, CONSTANT_PIPELINE, CONSTANT_RESTART);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, RestartPipelineResponse.class);
+    }
+
+    /**
      * setSingleLogShipperStatus
      * 
      * @param request 入参结构体
@@ -1038,6 +1436,18 @@ public class BlsClient extends AbstractBceClient {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.PUT, VERSION_V1, CONSTANT_LOGSHIPPER, request.getLogShipperID(), CONSTANT_STATUS);
         RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
         return invokeHttpClient(internalRequest, SetSingleLogShipperStatusResponse.class);
+    }
+
+    /**
+     * stopPipeline
+     * 
+     * @param request 入参结构体
+     * @return StopPipelineResponse
+     */
+    public StopPipelineResponse stopPipeline(StopPipelineRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.PUT, VERSION_V1, CONSTANT_PIPELINE, CONSTANT_STOP);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, StopPipelineResponse.class);
     }
 
     /**
@@ -1141,6 +1551,18 @@ public class BlsClient extends AbstractBceClient {
         internalRequest.addParameter("action", "UpdateLogStoreView");
         RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
         invokeHttpClient(internalRequest, BaseBceResponse.class);
+    }
+
+    /**
+     * updatePipelineTask
+     * 
+     * @param request 入参结构体
+     * @return UpdatePipelineTaskResponse
+     */
+    public UpdatePipelineTaskResponse updatePipelineTask(UpdatePipelineTaskRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.PUT, VERSION_V1, CONSTANT_PIPELINE, request.getPipelineId());
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, UpdatePipelineTaskResponse.class);
     }
 
     /**

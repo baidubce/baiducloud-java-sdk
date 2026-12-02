@@ -1,13 +1,22 @@
 package com.baidubce.bls;
 
+import com.baidubce.bls.models.AnalyzeTimestampV3Request;
+import com.baidubce.bls.models.AnalyzeTimestampV3Response;
 import com.baidubce.bls.models.AsyncSearchRequest;
 import com.baidubce.bls.models.AsyncSearchResponse;
+import com.baidubce.bls.models.BatchAddTaskHostsV3Request;
+import com.baidubce.bls.models.BatchDeleteTaskHostV3Request;
+import com.baidubce.bls.models.BatchDeleteTasksV2Request;
 import com.baidubce.bls.models.BatchGetLogStoreRequest;
 import com.baidubce.bls.models.BatchGetLogStoreResponse;
+import com.baidubce.bls.models.BatchPauseTasksV2Request;
+import com.baidubce.bls.models.BatchStartTasksV2Request;
 import com.baidubce.bls.models.BulkDeleteLogShipperRequest;
 import com.baidubce.bls.models.BulkDeleteLogShipperResponse;
 import com.baidubce.bls.models.BulkSetLogShipperStatusRequest;
 import com.baidubce.bls.models.BulkSetLogShipperStatusResponse;
+import com.baidubce.bls.models.CheckPipelineDSLRequest;
+import com.baidubce.bls.models.CheckPipelineDSLResponse;
 import com.baidubce.bls.models.CreateAlarmPolicyRequest;
 import com.baidubce.bls.models.CreateAlarmPolicyResponse;
 import com.baidubce.bls.models.CreateDownloadTaskRequest;
@@ -16,6 +25,8 @@ import com.baidubce.bls.models.CreateFastQueryRequest;
 import com.baidubce.bls.models.CreateFastQueryResponse;
 import com.baidubce.bls.models.CreateIndexRequest;
 import com.baidubce.bls.models.CreateIndexResponse;
+import com.baidubce.bls.models.CreateLogReduceRequest;
+import com.baidubce.bls.models.CreateLogReduceResponse;
 import com.baidubce.bls.models.CreateLogShipperRequest;
 import com.baidubce.bls.models.CreateLogShipperResponse;
 import com.baidubce.bls.models.CreateLogStoreRequest;
@@ -23,10 +34,14 @@ import com.baidubce.bls.models.CreateLogStoreResponse;
 import com.baidubce.bls.models.CreateLogStoreTemplateRequest;
 import com.baidubce.bls.models.CreateLogStoreTemplateResponse;
 import com.baidubce.bls.models.CreateLogStoreViewRequest;
+import com.baidubce.bls.models.CreatePipelineTaskRequest;
+import com.baidubce.bls.models.CreatePipelineTaskResponse;
 import com.baidubce.bls.models.CreateProjectRequest;
 import com.baidubce.bls.models.CreateProjectResponse;
 import com.baidubce.bls.models.CreateTaskRequest;
 import com.baidubce.bls.models.CreateTaskResponse;
+import com.baidubce.bls.models.DebugPipelineDSLRequest;
+import com.baidubce.bls.models.DebugPipelineDSLResponse;
 import com.baidubce.bls.models.DeleteAlarmPolicyRequest;
 import com.baidubce.bls.models.DeleteAlarmPolicyResponse;
 import com.baidubce.bls.models.DeleteDownloadTaskRequest;
@@ -41,6 +56,8 @@ import com.baidubce.bls.models.DeleteLogStoreTemplatesRequest;
 import com.baidubce.bls.models.DeleteLogStoreTemplatesResponse;
 import com.baidubce.bls.models.DeleteLogStoreViewRequest;
 import com.baidubce.bls.models.DeleteLogStoreViewResponse;
+import com.baidubce.bls.models.DeletePipelineTaskRequest;
+import com.baidubce.bls.models.DeletePipelineTaskResponse;
 import com.baidubce.bls.models.DeleteProjectRequest;
 import com.baidubce.bls.models.DeleteProjectResponse;
 import com.baidubce.bls.models.DeleteSingleLogShipperRequest;
@@ -55,6 +72,10 @@ import com.baidubce.bls.models.DescribeFastQueryRequest;
 import com.baidubce.bls.models.DescribeFastQueryResponse;
 import com.baidubce.bls.models.DescribeIndexRequest;
 import com.baidubce.bls.models.DescribeIndexResponse;
+import com.baidubce.bls.models.DescribeLogReduceResultRequest;
+import com.baidubce.bls.models.DescribeLogReduceResultResponse;
+import com.baidubce.bls.models.DescribeLogReduceSampleRequest;
+import com.baidubce.bls.models.DescribeLogReduceSampleResponse;
 import com.baidubce.bls.models.DescribeLogStoreRequest;
 import com.baidubce.bls.models.DescribeLogStoreResponse;
 import com.baidubce.bls.models.DescribeLogStoreTemplateRequest;
@@ -63,8 +84,12 @@ import com.baidubce.bls.models.DescribeLogStoreTemplatesRequest;
 import com.baidubce.bls.models.DescribeLogStoreTemplatesResponse;
 import com.baidubce.bls.models.DescribeLogStoreViewRequest;
 import com.baidubce.bls.models.DescribeLogStoreViewResponse;
+import com.baidubce.bls.models.DescribePipelineTaskRequest;
+import com.baidubce.bls.models.DescribePipelineTaskResponse;
 import com.baidubce.bls.models.DescribeProjectRequest;
 import com.baidubce.bls.models.DescribeProjectResponse;
+import com.baidubce.bls.models.DescribeTaskRequest;
+import com.baidubce.bls.models.DescribeTaskResponse;
 import com.baidubce.bls.models.DisableAlarmPolicyRequest;
 import com.baidubce.bls.models.DisableAlarmPolicyResponse;
 import com.baidubce.bls.models.EnableAlarmPolicyRequest;
@@ -75,6 +100,7 @@ import com.baidubce.bls.models.GetDownloadTaskLinkRequest;
 import com.baidubce.bls.models.GetDownloadTaskLinkResponse;
 import com.baidubce.bls.models.GetLogShipperRequest;
 import com.baidubce.bls.models.GetLogShipperResponse;
+import com.baidubce.bls.models.GetTimeFormatsResponse;
 import com.baidubce.bls.models.ListAlarmExecutionStatsRequest;
 import com.baidubce.bls.models.ListAlarmExecutionStatsResponse;
 import com.baidubce.bls.models.ListAlarmExecutionsRequest;
@@ -97,8 +123,18 @@ import com.baidubce.bls.models.ListLogStoreViewRequest;
 import com.baidubce.bls.models.ListLogStoreViewResponse;
 import com.baidubce.bls.models.ListLogStreamRequest;
 import com.baidubce.bls.models.ListLogStreamResponse;
+import com.baidubce.bls.models.ListPipelineDSLResponse;
+import com.baidubce.bls.models.ListPipelineTaskRequest;
+import com.baidubce.bls.models.ListPipelineTaskResponse;
 import com.baidubce.bls.models.ListProjectRequest;
 import com.baidubce.bls.models.ListProjectResponse;
+import com.baidubce.bls.models.ListTaskHostRequest;
+import com.baidubce.bls.models.ListTaskHostResponse;
+import com.baidubce.bls.models.ListTaskRequest;
+import com.baidubce.bls.models.ListTaskResponse;
+import com.baidubce.bls.models.ModifyTaskV3Request;
+import com.baidubce.bls.models.ParseSampleLogV3Request;
+import com.baidubce.bls.models.ParseSampleLogV3Response;
 import com.baidubce.bls.models.PullLogRecordRequest;
 import com.baidubce.bls.models.PullLogRecordResponse;
 import com.baidubce.bls.models.PushLogRecordRequest;
@@ -109,8 +145,12 @@ import com.baidubce.bls.models.QueryLogRecordRequest;
 import com.baidubce.bls.models.QueryLogRecordResponse;
 import com.baidubce.bls.models.ResolveIndexRequest;
 import com.baidubce.bls.models.ResolveIndexResponse;
+import com.baidubce.bls.models.RestartPipelineRequest;
+import com.baidubce.bls.models.RestartPipelineResponse;
 import com.baidubce.bls.models.SetSingleLogShipperStatusRequest;
 import com.baidubce.bls.models.SetSingleLogShipperStatusResponse;
+import com.baidubce.bls.models.StopPipelineRequest;
+import com.baidubce.bls.models.StopPipelineResponse;
 import com.baidubce.bls.models.TermsEnumRequest;
 import com.baidubce.bls.models.TermsEnumResponse;
 import com.baidubce.bls.models.UpdateAlarmPolicyRequest;
@@ -126,6 +166,8 @@ import com.baidubce.bls.models.UpdateLogStoreResponse;
 import com.baidubce.bls.models.UpdateLogStoreTemplateRequest;
 import com.baidubce.bls.models.UpdateLogStoreTemplateResponse;
 import com.baidubce.bls.models.UpdateLogStoreViewRequest;
+import com.baidubce.bls.models.UpdatePipelineTaskRequest;
+import com.baidubce.bls.models.UpdatePipelineTaskResponse;
 import com.baidubce.bls.models.UpdateProjectRequest;
 import com.baidubce.bls.models.UpdateProjectResponse;
 import com.baidubce.bls.models.UpdateTaskRequest;
@@ -153,10 +195,26 @@ public class BlsClientTest {
     @Before
     public void setUp() {
         BceClientConfiguration config = new BceClientConfiguration();
+
+        // ==== AK/SK 鉴权 ====
         config.setCredentials(new DefaultBceCredentials(AK, SK));
+
         blsClient = new BlsClient(config);
     }
 
+    /**
+     * analyzeTimestampV3
+     *
+     */
+    @Test
+    public void analyzeTimestampV3Test() {
+        AnalyzeTimestampV3Request analyzeTimestampV3Request = new AnalyzeTimestampV3Request();
+        analyzeTimestampV3Request.setTimestampKey("");
+        analyzeTimestampV3Request.setDateFormat("");
+        analyzeTimestampV3Request.setSampleLog("");
+        AnalyzeTimestampV3Response response = blsClient.analyzeTimestampV3(analyzeTimestampV3Request);
+        System.out.println(response);
+    }
     /**
      * asyncSearch
      *
@@ -176,6 +234,38 @@ public class BlsClientTest {
         System.out.println(response);
     }
     /**
+     * batchAddTaskHostsV3
+     *
+     */
+    @Test
+    public void batchAddTaskHostsV3Test() {
+        BatchAddTaskHostsV3Request batchAddTaskHostsV3Request = new BatchAddTaskHostsV3Request();
+        batchAddTaskHostsV3Request.setTaskID("");
+        batchAddTaskHostsV3Request.setInstances(new ArrayList<>());
+        blsClient.batchAddTaskHostsV3(batchAddTaskHostsV3Request);
+    }
+    /**
+     * batchDeleteTaskHostV3
+     *
+     */
+    @Test
+    public void batchDeleteTaskHostV3Test() {
+        BatchDeleteTaskHostV3Request batchDeleteTaskHostV3Request = new BatchDeleteTaskHostV3Request();
+        batchDeleteTaskHostV3Request.setTaskID("");
+        batchDeleteTaskHostV3Request.setInstances(new ArrayList<>());
+        blsClient.batchDeleteTaskHostV3(batchDeleteTaskHostV3Request);
+    }
+    /**
+     * batchDeleteTasksV2
+     *
+     */
+    @Test
+    public void batchDeleteTasksV2Test() {
+        BatchDeleteTasksV2Request batchDeleteTasksV2Request = new BatchDeleteTasksV2Request();
+        batchDeleteTasksV2Request.setTasks(new ArrayList<>());
+        blsClient.batchDeleteTasksV2(batchDeleteTasksV2Request);
+    }
+    /**
      * batchGetLogStore
      *
      */
@@ -185,6 +275,26 @@ public class BlsClientTest {
         batchGetLogStoreRequest.setLogStores(new ArrayList<>());
         BatchGetLogStoreResponse response = blsClient.batchGetLogStore(batchGetLogStoreRequest);
         System.out.println(response);
+    }
+    /**
+     * batchPauseTasksV2
+     *
+     */
+    @Test
+    public void batchPauseTasksV2Test() {
+        BatchPauseTasksV2Request batchPauseTasksV2Request = new BatchPauseTasksV2Request();
+        batchPauseTasksV2Request.setTasks(new ArrayList<>());
+        blsClient.batchPauseTasksV2(batchPauseTasksV2Request);
+    }
+    /**
+     * batchStartTasksV2
+     *
+     */
+    @Test
+    public void batchStartTasksV2Test() {
+        BatchStartTasksV2Request batchStartTasksV2Request = new BatchStartTasksV2Request();
+        batchStartTasksV2Request.setTasks(new ArrayList<>());
+        blsClient.batchStartTasksV2(batchStartTasksV2Request);
     }
     /**
      * bulkDeleteLogShipper
@@ -207,6 +317,19 @@ public class BlsClientTest {
         bulkSetLogShipperStatusRequest.setDesiredStatus("");
         bulkSetLogShipperStatusRequest.setLogShipperIDs(new ArrayList<>());
         BulkSetLogShipperStatusResponse response = blsClient.bulkSetLogShipperStatus(bulkSetLogShipperStatusRequest);
+        System.out.println(response);
+    }
+    /**
+     * checkPipelineDSL
+     *
+     */
+    @Test
+    public void checkPipelineDSLTest() {
+        CheckPipelineDSLRequest checkPipelineDSLRequest = new CheckPipelineDSLRequest();
+        checkPipelineDSLRequest.setDsl("");
+        checkPipelineDSLRequest.setDest(new ArrayList<>());
+        checkPipelineDSLRequest.setSrc(new ArrayList<>());
+        CheckPipelineDSLResponse response = blsClient.checkPipelineDSL(checkPipelineDSLRequest);
         System.out.println(response);
     }
     /**
@@ -288,6 +411,25 @@ public class BlsClientTest {
         System.out.println(response);
     }
     /**
+     * createLogReduce
+     *
+     */
+    @Test
+    public void createLogReduceTest() {
+        CreateLogReduceRequest createLogReduceRequest = new CreateLogReduceRequest();
+        createLogReduceRequest.setProject("");
+        createLogReduceRequest.setLogstoreName("");
+        createLogReduceRequest.setLogStreamName("");
+        createLogReduceRequest.setQuery("");
+        createLogReduceRequest.setSourceFields(new ArrayList<>());
+        createLogReduceRequest.setAggFields(new ArrayList<>());
+        createLogReduceRequest.setFrom("");
+        createLogReduceRequest.setTo("");
+        createLogReduceRequest.setParams(null);
+        CreateLogReduceResponse response = blsClient.createLogReduce(createLogReduceRequest);
+        System.out.println(response);
+    }
+    /**
      * createLogShipper
      *
      */
@@ -352,6 +494,24 @@ public class BlsClientTest {
         blsClient.createLogStoreView(createLogStoreViewRequest);
     }
     /**
+     * createPipelineTask
+     *
+     */
+    @Test
+    public void createPipelineTaskTest() {
+        CreatePipelineTaskRequest createPipelineTaskRequest = new CreatePipelineTaskRequest();
+        createPipelineTaskRequest.setName("");
+        createPipelineTaskRequest.setSrc(new ArrayList<>());
+        createPipelineTaskRequest.setDsl("");
+        createPipelineTaskRequest.setDest(new ArrayList<>());
+        createPipelineTaskRequest.setIsPreprocessor(false);
+        createPipelineTaskRequest.setPostMode(0);
+        createPipelineTaskRequest.setKeepFailureLog(false);
+        createPipelineTaskRequest.setFailureLogKey("");
+        CreatePipelineTaskResponse response = blsClient.createPipelineTask(createPipelineTaskRequest);
+        System.out.println(response);
+    }
+    /**
      * createProject
      *
      */
@@ -375,6 +535,18 @@ public class BlsClientTest {
         createTaskRequest.setHosts(new ArrayList<>());
         createTaskRequest.setTags(new ArrayList<>());
         CreateTaskResponse response = blsClient.createTask(createTaskRequest);
+        System.out.println(response);
+    }
+    /**
+     * debugPipelineDSL
+     *
+     */
+    @Test
+    public void debugPipelineDSLTest() {
+        DebugPipelineDSLRequest debugPipelineDSLRequest = new DebugPipelineDSLRequest();
+        debugPipelineDSLRequest.setDsl("");
+        debugPipelineDSLRequest.setSampleLogs(new ArrayList<>());
+        DebugPipelineDSLResponse response = blsClient.debugPipelineDSL(debugPipelineDSLRequest);
         System.out.println(response);
     }
     /**
@@ -458,6 +630,17 @@ public class BlsClientTest {
         System.out.println(response);
     }
     /**
+     * deletePipelineTask
+     *
+     */
+    @Test
+    public void deletePipelineTaskTest() {
+        DeletePipelineTaskRequest deletePipelineTaskRequest = new DeletePipelineTaskRequest();
+        deletePipelineTaskRequest.setPipelineId("");
+        DeletePipelineTaskResponse response = blsClient.deletePipelineTask(deletePipelineTaskRequest);
+        System.out.println(response);
+    }
+    /**
      * deleteProject
      *
      */
@@ -536,6 +719,33 @@ public class BlsClientTest {
         System.out.println(response);
     }
     /**
+     * describeLogReduceResult
+     *
+     */
+    @Test
+    public void describeLogReduceResultTest() {
+        DescribeLogReduceResultRequest describeLogReduceResultRequest = new DescribeLogReduceResultRequest();
+        describeLogReduceResultRequest.setId("");
+        DescribeLogReduceResultResponse response = blsClient.describeLogReduceResult(describeLogReduceResultRequest);
+        System.out.println(response);
+    }
+    /**
+     * describeLogReduceSample
+     *
+     */
+    @Test
+    public void describeLogReduceSampleTest() {
+        DescribeLogReduceSampleRequest describeLogReduceSampleRequest = new DescribeLogReduceSampleRequest();
+        describeLogReduceSampleRequest.setId("");
+        describeLogReduceSampleRequest.setPattern("");
+        describeLogReduceSampleRequest.setPatternRegexp("");
+        describeLogReduceSampleRequest.setStartDateTime("");
+        describeLogReduceSampleRequest.setEndDateTime("");
+        describeLogReduceSampleRequest.setLimit(0);
+        DescribeLogReduceSampleResponse response = blsClient.describeLogReduceSample(describeLogReduceSampleRequest);
+        System.out.println(response);
+    }
+    /**
      * describeLogStore
      *
      */
@@ -586,6 +796,17 @@ public class BlsClientTest {
         System.out.println(response);
     }
     /**
+     * describePipelineTask
+     *
+     */
+    @Test
+    public void describePipelineTaskTest() {
+        DescribePipelineTaskRequest describePipelineTaskRequest = new DescribePipelineTaskRequest();
+        describePipelineTaskRequest.setPipelineId("");
+        DescribePipelineTaskResponse response = blsClient.describePipelineTask(describePipelineTaskRequest);
+        System.out.println(response);
+    }
+    /**
      * describeProject
      *
      */
@@ -594,6 +815,17 @@ public class BlsClientTest {
         DescribeProjectRequest describeProjectRequest = new DescribeProjectRequest();
         describeProjectRequest.setUuid("");
         DescribeProjectResponse response = blsClient.describeProject(describeProjectRequest);
+        System.out.println(response);
+    }
+    /**
+     * describeTask
+     *
+     */
+    @Test
+    public void describeTaskTest() {
+        DescribeTaskRequest describeTaskRequest = new DescribeTaskRequest();
+        describeTaskRequest.setTaskID("");
+        DescribeTaskResponse response = blsClient.describeTask(describeTaskRequest);
         System.out.println(response);
     }
     /**
@@ -650,6 +882,15 @@ public class BlsClientTest {
         GetLogShipperRequest getLogShipperRequest = new GetLogShipperRequest();
         getLogShipperRequest.setLogShipperID("");
         GetLogShipperResponse response = blsClient.getLogShipper(getLogShipperRequest);
+        System.out.println(response);
+    }
+    /**
+     * getTimeFormats
+     *
+     */
+    @Test
+    public void getTimeFormatsTest() {
+        GetTimeFormatsResponse response = blsClient.getTimeFormats();
         System.out.println(response);
     }
     /**
@@ -850,6 +1091,34 @@ public class BlsClientTest {
         System.out.println(response);
     }
     /**
+     * listPipelineDSL
+     *
+     */
+    @Test
+    public void listPipelineDSLTest() {
+        ListPipelineDSLResponse response = blsClient.listPipelineDSL();
+        System.out.println(response);
+    }
+    /**
+     * listPipelineTask
+     *
+     */
+    @Test
+    public void listPipelineTaskTest() {
+        ListPipelineTaskRequest listPipelineTaskRequest = new ListPipelineTaskRequest();
+        listPipelineTaskRequest.setProject("");
+        listPipelineTaskRequest.setPipelineNamePattern("");
+        listPipelineTaskRequest.setPipelineIdPattern("");
+        listPipelineTaskRequest.setLogStoreNamePattern("");
+        listPipelineTaskRequest.setState("");
+        listPipelineTaskRequest.setOrder("");
+        listPipelineTaskRequest.setOrderBy("");
+        listPipelineTaskRequest.setPageNo(0);
+        listPipelineTaskRequest.setPageSize(0);
+        ListPipelineTaskResponse response = blsClient.listPipelineTask(listPipelineTaskRequest);
+        System.out.println(response);
+    }
+    /**
      * listProject
      *
      */
@@ -863,6 +1132,56 @@ public class BlsClientTest {
         listProjectRequest.setPageNo(0);
         listProjectRequest.setPageSize(0);
         ListProjectResponse response = blsClient.listProject(listProjectRequest);
+        System.out.println(response);
+    }
+    /**
+     * listTask
+     *
+     */
+    @Test
+    public void listTaskTest() {
+        ListTaskRequest listTaskRequest = new ListTaskRequest();
+        listTaskRequest.setProject("");
+        listTaskRequest.setOffset(0);
+        listTaskRequest.setSize(10);
+        ListTaskResponse response = blsClient.listTask(listTaskRequest);
+        System.out.println(response);
+    }
+    /**
+     * listTaskHost
+     *
+     */
+    @Test
+    public void listTaskHostTest() {
+        ListTaskHostRequest listTaskHostRequest = new ListTaskHostRequest();
+        listTaskHostRequest.setTaskID("");
+        ListTaskHostResponse response = blsClient.listTaskHost(listTaskHostRequest);
+        System.out.println(response);
+    }
+    /**
+     * modifyTaskV3
+     *
+     */
+    @Test
+    public void modifyTaskV3Test() {
+        ModifyTaskV3Request modifyTaskV3Request = new ModifyTaskV3Request();
+        modifyTaskV3Request.setTaskID("");
+        modifyTaskV3Request.setStart("");
+        modifyTaskV3Request.setPause("");
+        modifyTaskV3Request.setDelete("");
+        blsClient.modifyTaskV3(modifyTaskV3Request);
+    }
+    /**
+     * parseSampleLogV3
+     *
+     */
+    @Test
+    public void parseSampleLogV3Test() {
+        ParseSampleLogV3Request parseSampleLogV3Request = new ParseSampleLogV3Request();
+        parseSampleLogV3Request.setParse("");
+        parseSampleLogV3Request.setProcessType("");
+        parseSampleLogV3Request.setProcessConfig(null);
+        ParseSampleLogV3Response response = blsClient.parseSampleLogV3(parseSampleLogV3Request);
         System.out.println(response);
     }
     /**
@@ -950,6 +1269,17 @@ public class BlsClientTest {
         System.out.println(response);
     }
     /**
+     * restartPipeline
+     *
+     */
+    @Test
+    public void restartPipelineTest() {
+        RestartPipelineRequest restartPipelineRequest = new RestartPipelineRequest();
+        restartPipelineRequest.setIds(new ArrayList<>());
+        RestartPipelineResponse response = blsClient.restartPipeline(restartPipelineRequest);
+        System.out.println(response);
+    }
+    /**
      * setSingleLogShipperStatus
      *
      */
@@ -959,6 +1289,17 @@ public class BlsClientTest {
         setSingleLogShipperStatusRequest.setLogShipperID("");
         setSingleLogShipperStatusRequest.setStatus("");
         SetSingleLogShipperStatusResponse response = blsClient.setSingleLogShipperStatus(setSingleLogShipperStatusRequest);
+        System.out.println(response);
+    }
+    /**
+     * stopPipeline
+     *
+     */
+    @Test
+    public void stopPipelineTest() {
+        StopPipelineRequest stopPipelineRequest = new StopPipelineRequest();
+        stopPipelineRequest.setIds(new ArrayList<>());
+        StopPipelineResponse response = blsClient.stopPipeline(stopPipelineRequest);
         System.out.println(response);
     }
     /**
@@ -1092,6 +1433,24 @@ public class BlsClientTest {
         updateLogStoreViewRequest.setName("");
         updateLogStoreViewRequest.setLogstores(new ArrayList<>());
         blsClient.updateLogStoreView(updateLogStoreViewRequest);
+    }
+    /**
+     * updatePipelineTask
+     *
+     */
+    @Test
+    public void updatePipelineTaskTest() {
+        UpdatePipelineTaskRequest updatePipelineTaskRequest = new UpdatePipelineTaskRequest();
+        updatePipelineTaskRequest.setPipelineId("");
+        updatePipelineTaskRequest.setName("");
+        updatePipelineTaskRequest.setSrc(new ArrayList<>());
+        updatePipelineTaskRequest.setDsl("");
+        updatePipelineTaskRequest.setDest(new ArrayList<>());
+        updatePipelineTaskRequest.setPostMode(0);
+        updatePipelineTaskRequest.setKeepFailureLog(false);
+        updatePipelineTaskRequest.setFailureLogKey("");
+        UpdatePipelineTaskResponse response = blsClient.updatePipelineTask(updatePipelineTaskRequest);
+        System.out.println(response);
     }
     /**
      * updateProject

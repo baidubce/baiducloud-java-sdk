@@ -2,6 +2,7 @@ package com.baidubce.bls.models;
 
 import com.baidubce.common.BaseBceResponse;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class ResolveIndexResponse extends BaseBceResponse {
@@ -9,6 +10,7 @@ public class ResolveIndexResponse extends BaseBceResponse {
     /**
     * dataStreams
     */
+    @JsonProperty("data_streams")
     private DataStreams dataStreams;
 
     /**

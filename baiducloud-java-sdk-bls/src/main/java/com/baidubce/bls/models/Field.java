@@ -1,6 +1,7 @@
 package com.baidubce.bls.models;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class Field {
@@ -42,6 +43,7 @@ public class Field {
     /**
      * 该字段是否是元数据字段
      */
+    @JsonProperty("metadata_field")
     private Boolean metadataField;
 
     public Field setType(String type) {

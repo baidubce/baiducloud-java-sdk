@@ -2,6 +2,7 @@ package com.baidubce.bls.models;
 
 import com.baidubce.common.BaseBceResponse;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AsyncSearchResponse extends BaseBceResponse {
@@ -9,11 +10,13 @@ public class AsyncSearchResponse extends BaseBceResponse {
     /**
     * 查询开始时间
     */
+    @JsonProperty("start_time_in_millis")
     private Integer startTimeInMillis;
 
     /**
     * 查询结束时间
     */
+    @JsonProperty("expiration_time_in_millis")
     private Integer expirationTimeInMillis;
 
     /**

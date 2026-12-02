@@ -3,12 +3,14 @@ package com.baidubce.bls.models;
 import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class DestConfig {
     /**
      * BOSPath为Bucket加用户自定义路径组成，最长256个字符
      */
+    @JsonProperty("BOSPath")
     private String boSPath;
 
     /**

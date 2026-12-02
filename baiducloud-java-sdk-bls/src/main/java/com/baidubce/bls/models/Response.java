@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class Response {
@@ -15,11 +16,13 @@ public class Response {
     /**
      * 是否超时
      */
+    @JsonProperty("timed_out")
     private Boolean timedOut;
 
     /**
      * shards
      */
+    @JsonProperty("_shards")
     private Shard shards;
 
     /**

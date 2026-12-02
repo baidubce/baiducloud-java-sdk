@@ -3,6 +3,7 @@ package com.baidubce.bls.models;
 import com.baidubce.common.BaseBceRequest;
 import java.util.List;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class CreateLogStoreRequest extends BaseBceRequest {
@@ -60,6 +61,7 @@ public class CreateLogStoreRequest extends BaseBceRequest {
     /**
     * 是否开启热存
     */
+    @JsonProperty("EnableHotRetention")
     private Boolean enableHotRetention;
 
     public String getProject() {

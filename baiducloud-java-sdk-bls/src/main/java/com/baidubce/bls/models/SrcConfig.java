@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class SrcConfig {
@@ -115,6 +116,7 @@ public class SrcConfig {
     /**
      * 采集器并行采集的文件数量，默认值为1，文件数量多且日志量比较大时，建议配合max_procs参数使用https://cloud.baidu.com/doc/BLS/s/ym53rk1ua
      */
+    @JsonProperty("HarvesterLimit")
     private Integer harvesterLimit;
 
     public SrcConfig setSrcType(String srcType) {

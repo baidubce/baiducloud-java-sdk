@@ -104,6 +104,11 @@ public class Task {
      */
     private String updatedTime;
 
+    /**
+     * 任务 ID
+     */
+    private String taskId;
+
     public Task setUuid(String uuid) {
         this.uuid = uuid;
         return this;
@@ -284,13 +289,22 @@ public class Task {
         return this.updatedTime;
     }
 
+    public Task setTaskId(String taskId) {
+        this.taskId = taskId;
+        return this;
+    }
+
+    public String getTaskId() {
+        return this.taskId;
+    }
+
     @Override
     public String toString() {
         return "Task{" + "uuid=" + uuid + "\n" + "name=" + name + "\n" + "project=" + project + "\n" + "logStoreName=" + logStoreName + "\n" + "query=" + query + "\n"
                 + "queryStartTime=" + queryStartTime + "\n" + "queryEndTime=" + queryEndTime + "\n" + "format=" + format + "\n" + "limit=" + limit + "\n" + "order=" + order + "\n"
                 + "state=" + state + "\n" + "failedCode=" + failedCode + "\n" + "failedMessage=" + failedMessage + "\n" + "writtenRows=" + writtenRows + "\n" + "fileDir="
                 + fileDir + "\n" + "fileName=" + fileName + "\n" + "execStartTime=" + execStartTime + "\n" + "execEndTime=" + execEndTime + "\n" + "createdTime=" + createdTime
-                + "\n" + "updatedTime=" + updatedTime + "\n" + "}";
+                + "\n" + "updatedTime=" + updatedTime + "\n" + "taskId=" + taskId + "\n" + "}";
     }
 
 }
