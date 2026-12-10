@@ -13,6 +13,54 @@ public class ListTaskHostRequest extends BaseBceRequest {
     @JsonIgnore
     private String taskID;
 
+    /**
+    * instanceIDPattern
+    */
+    @JsonIgnore
+    private String instanceIDPattern;
+
+    /**
+    * instanceNamePattern
+    */
+    @JsonIgnore
+    private String instanceNamePattern;
+
+    /**
+    * instanceIPPattern
+    */
+    @JsonIgnore
+    private String instanceIPPattern;
+
+    /**
+    * statusPattern
+    */
+    @JsonIgnore
+    private String statusPattern;
+
+    /**
+    * groupID
+    */
+    @JsonIgnore
+    private String groupID;
+
+    /**
+    * offset
+    */
+    @JsonIgnore
+    private Integer offset;
+
+    /**
+    * size
+    */
+    @JsonIgnore
+    private Integer size;
+
+    /**
+    * locale
+    */
+    @JsonIgnore
+    private String locale;
+
     public String getTaskID() {
         return taskID;
     }
@@ -21,54 +69,6 @@ public class ListTaskHostRequest extends BaseBceRequest {
         this.taskID = taskID;
         return this;
     }
-
-    /**
-    * 主机 ID 的匹配模式，可选
-    */
-    @JsonIgnore
-    private String instanceIDPattern;
-
-    /**
-    * 主机名称的匹配模式，可选
-    */
-    @JsonIgnore
-    private String instanceNamePattern;
-
-    /**
-    * 主机 IP 的匹配模式，可选
-    */
-    @JsonIgnore
-    private String instanceIPPattern;
-
-    /**
-    * 主机状态的匹配模式，可选
-    */
-    @JsonIgnore
-    private String statusPattern;
-
-    /**
-    * 主机分组 ID，可选
-    */
-    @JsonIgnore
-    private String groupID;
-
-    /**
-    * 分页偏移量，可选
-    */
-    @JsonIgnore
-    private Integer offset;
-
-    /**
-    * 每页条数，可选
-    */
-    @JsonIgnore
-    private Integer size;
-
-    /**
-    * 语言，可选
-    */
-    @JsonIgnore
-    private String locale;
 
     public String getInstanceIDPattern() {
         return instanceIDPattern;

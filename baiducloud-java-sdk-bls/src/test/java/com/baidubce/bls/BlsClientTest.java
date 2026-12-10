@@ -1141,9 +1141,19 @@ public class BlsClientTest {
     @Test
     public void listTaskTest() {
         ListTaskRequest listTaskRequest = new ListTaskRequest();
+        listTaskRequest.setTaskIDPattern("");
+        listTaskRequest.setTaskNamePattern("");
+        listTaskRequest.setLogStoreNamePattern("");
+        listTaskRequest.setLogStoreName("");
         listTaskRequest.setProject("");
+        listTaskRequest.setTaskStatus("");
+        listTaskRequest.setOnlyTaskStatus(false);
+        listTaskRequest.setOrderBy("");
+        listTaskRequest.setOrderDir("");
         listTaskRequest.setOffset(0);
-        listTaskRequest.setSize(10);
+        listTaskRequest.setSize(0);
+        listTaskRequest.setTagKey("");
+        listTaskRequest.setTagValue("");
         ListTaskResponse response = blsClient.listTask(listTaskRequest);
         System.out.println(response);
     }
@@ -1155,6 +1165,14 @@ public class BlsClientTest {
     public void listTaskHostTest() {
         ListTaskHostRequest listTaskHostRequest = new ListTaskHostRequest();
         listTaskHostRequest.setTaskID("");
+        listTaskHostRequest.setInstanceIDPattern("");
+        listTaskHostRequest.setInstanceNamePattern("");
+        listTaskHostRequest.setInstanceIPPattern("");
+        listTaskHostRequest.setStatusPattern("");
+        listTaskHostRequest.setGroupID("");
+        listTaskHostRequest.setOffset(0);
+        listTaskHostRequest.setSize(0);
+        listTaskHostRequest.setLocale("");
         ListTaskHostResponse response = blsClient.listTaskHost(listTaskHostRequest);
         System.out.println(response);
     }

@@ -21,6 +21,14 @@ public class ExampleListTaskHost {
         BlsClient client = new BlsClient(bceClientConfig);
         ListTaskHostRequest listTaskHostRequest = new ListTaskHostRequest();
         listTaskHostRequest.setTaskID("");
+        listTaskHostRequest.setInstanceIDPattern("");
+        listTaskHostRequest.setInstanceNamePattern("");
+        listTaskHostRequest.setInstanceIPPattern("");
+        listTaskHostRequest.setStatusPattern("");
+        listTaskHostRequest.setGroupID("");
+        listTaskHostRequest.setOffset(0);
+        listTaskHostRequest.setSize(0);
+        listTaskHostRequest.setLocale("");
         try {
             ListTaskHostResponse response = client.listTaskHost(listTaskHostRequest);
             System.out.println(response.toJsonString());

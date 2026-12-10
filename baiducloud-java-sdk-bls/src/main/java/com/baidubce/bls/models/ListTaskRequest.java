@@ -8,79 +8,79 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 public class ListTaskRequest extends BaseBceRequest {
 
     /**
-    * 任务 ID 的匹配模式，可选
+    * taskIDPattern
     */
     @JsonIgnore
     private String taskIDPattern;
 
     /**
-    * 任务名称的匹配模式，可选
+    * taskNamePattern
     */
     @JsonIgnore
     private String taskNamePattern;
 
     /**
-    * 日志集名称的匹配模式，可选
+    * logStoreNamePattern
     */
     @JsonIgnore
     private String logStoreNamePattern;
 
     /**
-    * 日志集名称，可选
+    * logStoreName
     */
     @JsonIgnore
     private String logStoreName;
 
     /**
-    * 日志组名称，可选
+    * project
     */
     @JsonIgnore
     private String project;
 
     /**
-    * 任务状态，可选
+    * taskStatus
     */
     @JsonIgnore
     private String taskStatus;
 
     /**
-    * 是否只返回任务状态，可选
+    * onlyTaskStatus
     */
     @JsonIgnore
     private Boolean onlyTaskStatus;
 
     /**
-    * 排序字段，可选
+    * orderBy
     */
     @JsonIgnore
     private String orderBy;
 
     /**
-    * 排序方向，可选
+    * orderDir
     */
     @JsonIgnore
     private String orderDir;
 
     /**
-    * 分页偏移量，可选
+    * offset
     */
     @JsonIgnore
     private Integer offset;
 
     /**
-    * 每页条数，可选
+    * size
     */
     @JsonIgnore
     private Integer size;
 
     /**
-    * 标签键，可选
+    * tagKey
     */
     @JsonIgnore
     private String tagKey;
 
     /**
-    * 标签值，可选
+    * tagValue
     */
     @JsonIgnore
     private String tagValue;

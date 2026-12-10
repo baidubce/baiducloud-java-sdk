@@ -20,9 +20,19 @@ public class ExampleListTask {
 
         BlsClient client = new BlsClient(bceClientConfig);
         ListTaskRequest listTaskRequest = new ListTaskRequest();
+        listTaskRequest.setTaskIDPattern("");
+        listTaskRequest.setTaskNamePattern("");
+        listTaskRequest.setLogStoreNamePattern("");
+        listTaskRequest.setLogStoreName("");
         listTaskRequest.setProject("");
+        listTaskRequest.setTaskStatus("");
+        listTaskRequest.setOnlyTaskStatus(false);
+        listTaskRequest.setOrderBy("");
+        listTaskRequest.setOrderDir("");
         listTaskRequest.setOffset(0);
-        listTaskRequest.setSize(10);
+        listTaskRequest.setSize(0);
+        listTaskRequest.setTagKey("");
+        listTaskRequest.setTagValue("");
         try {
             ListTaskResponse response = client.listTask(listTaskRequest);
             System.out.println(response.toJsonString());

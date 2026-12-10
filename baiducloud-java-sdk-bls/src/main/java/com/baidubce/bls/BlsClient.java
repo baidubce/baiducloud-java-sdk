@@ -1165,7 +1165,7 @@ public class BlsClient extends AbstractBceClient {
 
     /**
      * listTask
-     *
+     * 
      * @param request 入参结构体
      * @return ListTaskResponse
      */
@@ -1250,7 +1250,7 @@ public class BlsClient extends AbstractBceClient {
 
     /**
      * modifyTaskV3
-     *
+     * 
      * @param request 入参结构体
      */
     public void modifyTaskV3(ModifyTaskV3Request request) {
