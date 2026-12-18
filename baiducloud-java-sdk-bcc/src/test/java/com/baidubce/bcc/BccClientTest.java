@@ -897,8 +897,9 @@ public class BccClientTest {
         createInstanceBySpecRequest.setDeletionProtection("");
         createInstanceBySpecRequest.setAutoRenewTimeUnit("");
         createInstanceBySpecRequest.setAutoRenewTime(0);
+        createInstanceBySpecRequest.setElasticityAssuranceMatchCriteria("");
         createInstanceBySpecRequest.setHosteyeType("");
-        createInstanceBySpecRequest.setEnableNuma(false);
+        createInstanceBySpecRequest.setEnableHt(false);
         createInstanceBySpecRequest.setDataPartitionType("");
         createInstanceBySpecRequest.setRootPartitionType("");
         createInstanceBySpecRequest.setCdsAutoRenew(false);
@@ -938,7 +939,6 @@ public class BccClientTest {
         createInstanceBySpecRequest.setInternetChargeType("");
         createInstanceBySpecRequest.setEipName("");
         createInstanceBySpecRequest.setIsOpenHostEye(false);
-        createInstanceBySpecRequest.setEnableHt(false);
         createInstanceBySpecRequest.setBilling(null);
         createInstanceBySpecRequest.setIsOpenIpv6(false);
         CreateInstanceBySpecResponse response = bccClient.createInstanceBySpec(createInstanceBySpecRequest);

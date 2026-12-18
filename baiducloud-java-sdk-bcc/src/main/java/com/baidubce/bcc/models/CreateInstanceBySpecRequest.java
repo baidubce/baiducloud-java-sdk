@@ -102,17 +102,22 @@ public class CreateInstanceBySpecRequest extends BaseBceRequest {
     private Integer autoRenewTime;
 
     /**
+    * 弹性保障模式，可选值：None、Open，默认是None，不使用弹性保障；Open为开放私有池模式
+    */
+    private String elasticityAssuranceMatchCriteria;
+
+    /**
     * 主机安全类型，isOpenHostEye为true时生效； "enterprise"，表示开启企业版主机安全；“open”或不传，表示开启基础版主机安全
     */
     private String hosteyeType;
 
     /**
-    * 控制是否启用NUMA优化功能
+    * 是否开启Ht,ebc使用，默认值true, true:开启，false:关闭
     */
-    private Boolean enableNuma;
+    private Boolean enableHt;
 
     /**
-    * 数据盘文件格式,可选值：xfs，ext4
+    * 数据盘文件格式，ebc使用，可选值：xfs，ext4
     */
     private String dataPartitionType;
 
@@ -307,11 +312,6 @@ public class CreateInstanceBySpecRequest extends BaseBceRequest {
     private Boolean isOpenHostEye;
 
     /**
-    * 是否开启Ht,ebc使用，默认值true, true:开启，false:关闭
-    */
-    private Boolean enableHt;
-
-    /**
     * billing
     */
     private Billing billing;
@@ -483,6 +483,15 @@ public class CreateInstanceBySpecRequest extends BaseBceRequest {
         return this;
     }
 
+    public String getElasticityAssuranceMatchCriteria() {
+        return elasticityAssuranceMatchCriteria;
+    }
+
+    public CreateInstanceBySpecRequest setElasticityAssuranceMatchCriteria(String elasticityAssuranceMatchCriteria) {
+        this.elasticityAssuranceMatchCriteria = elasticityAssuranceMatchCriteria;
+        return this;
+    }
+
     public String getHosteyeType() {
         return hosteyeType;
     }
@@ -492,12 +501,12 @@ public class CreateInstanceBySpecRequest extends BaseBceRequest {
         return this;
     }
 
-    public Boolean getEnableNuma() {
-        return enableNuma;
+    public Boolean getEnableHt() {
+        return enableHt;
     }
 
-    public CreateInstanceBySpecRequest setEnableNuma(Boolean enableNuma) {
-        this.enableNuma = enableNuma;
+    public CreateInstanceBySpecRequest setEnableHt(Boolean enableHt) {
+        this.enableHt = enableHt;
         return this;
     }
 
@@ -849,15 +858,6 @@ public class CreateInstanceBySpecRequest extends BaseBceRequest {
 
     public CreateInstanceBySpecRequest setIsOpenHostEye(Boolean isOpenHostEye) {
         this.isOpenHostEye = isOpenHostEye;
-        return this;
-    }
-
-    public Boolean getEnableHt() {
-        return enableHt;
-    }
-
-    public CreateInstanceBySpecRequest setEnableHt(Boolean enableHt) {
-        this.enableHt = enableHt;
         return this;
     }
 

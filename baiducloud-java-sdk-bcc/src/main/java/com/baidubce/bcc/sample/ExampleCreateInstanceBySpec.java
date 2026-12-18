@@ -49,8 +49,9 @@ public class ExampleCreateInstanceBySpec {
         createInstanceBySpecRequest.setDeletionProtection("");
         createInstanceBySpecRequest.setAutoRenewTimeUnit("");
         createInstanceBySpecRequest.setAutoRenewTime(0);
+        createInstanceBySpecRequest.setElasticityAssuranceMatchCriteria("");
         createInstanceBySpecRequest.setHosteyeType("");
-        createInstanceBySpecRequest.setEnableNuma(false);
+        createInstanceBySpecRequest.setEnableHt(false);
         createInstanceBySpecRequest.setDataPartitionType("");
         createInstanceBySpecRequest.setRootPartitionType("");
         createInstanceBySpecRequest.setCdsAutoRenew(false);
@@ -90,7 +91,6 @@ public class ExampleCreateInstanceBySpec {
         createInstanceBySpecRequest.setInternetChargeType("");
         createInstanceBySpecRequest.setEipName("");
         createInstanceBySpecRequest.setIsOpenHostEye(false);
-        createInstanceBySpecRequest.setEnableHt(false);
         createInstanceBySpecRequest.setBilling(billing);
         createInstanceBySpecRequest.setIsOpenIpv6(false);
         try {
