@@ -1,0 +1,68 @@
+package com.baidubce.rabbitmq.models;
+
+import com.baidubce.common.BaseBceRequest;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import java.util.List;
+import com.fasterxml.jackson.annotation.JsonInclude;
+
+@JsonInclude(JsonInclude.Include.NON_NULL)
+public class UpdatebrokerDiskCapacityRequest extends BaseBceRequest {
+
+    /**
+    * clusterId
+    */
+    @JsonIgnore
+    private String clusterId;
+
+    /**
+    * 扩容后每个节点的单盘容量，单位为 GB。必须大于当前容量，范围为 100～32000 GB，且不能超过所在地域的可用上限。
+    */
+    private Integer storageSize;
+
+    /**
+    * 代金券 ID 列表。若使用代金券，请指定可用于本次变更的代金券。
+    */
+    private List<String> couponIds;
+
+    /**
+    * 是否自动支付。默认为 `false`。如需手动支付，请及时完成订单支付。
+    */
+    private Boolean isAutoPay;
+
+    public String getClusterId() {
+        return clusterId;
+    }
+
+    public UpdatebrokerDiskCapacityRequest setClusterId(String clusterId) {
+        this.clusterId = clusterId;
+        return this;
+    }
+
+    public Integer getStorageSize() {
+        return storageSize;
+    }
+
+    public UpdatebrokerDiskCapacityRequest setStorageSize(Integer storageSize) {
+        this.storageSize = storageSize;
+        return this;
+    }
+
+    public List<String> getCouponIds() {
+        return couponIds;
+    }
+
+    public UpdatebrokerDiskCapacityRequest setCouponIds(List<String> couponIds) {
+        this.couponIds = couponIds;
+        return this;
+    }
+
+    public Boolean getIsAutoPay() {
+        return isAutoPay;
+    }
+
+    public UpdatebrokerDiskCapacityRequest setIsAutoPay(Boolean isAutoPay) {
+        this.isAutoPay = isAutoPay;
+        return this;
+    }
+
+}
