@@ -1,7 +1,5 @@
 package com.baidubce.rabbitmq;
 
-import com.baidubce.rabbitmq.models.CreateClusterGetPriceRequest;
-import com.baidubce.rabbitmq.models.CreateClusterGetPriceResponse;
 import com.baidubce.rabbitmq.models.CreateClusterRequest;
 import com.baidubce.rabbitmq.models.CreateClusterResponse;
 import com.baidubce.rabbitmq.models.DeleteClusterRequest;
@@ -77,23 +75,6 @@ public class RabbitmqClientTest {
         createClusterRequest.setTagsTagKey("");
         createClusterRequest.setTagsTagValue("");
         CreateClusterResponse response = rabbitmqClient.createCluster(createClusterRequest);
-        System.out.println(response);
-    }
-    /**
-     * createClusterGetPrice
-     *
-     */
-    @Test
-    public void createClusterGetPriceTest() {
-        CreateClusterGetPriceRequest createClusterGetPriceRequest = new CreateClusterGetPriceRequest();
-        createClusterGetPriceRequest.setPayment("");
-        createClusterGetPriceRequest.setTimeLength(0);
-        createClusterGetPriceRequest.setTimeUnit("");
-        createClusterGetPriceRequest.setNodeType("");
-        createClusterGetPriceRequest.setNumberOfBrokerNodes(0);
-        createClusterGetPriceRequest.setStorageType("");
-        createClusterGetPriceRequest.setStorageSize(0);
-        CreateClusterGetPriceResponse response = rabbitmqClient.createClusterGetPrice(createClusterGetPriceRequest);
         System.out.println(response);
     }
     /**

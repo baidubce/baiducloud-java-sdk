@@ -14,8 +14,6 @@ import com.baidubce.util.RequestBodyUtils;
 import java.util.Arrays;
 import java.util.HashSet;
 
-import com.baidubce.rabbitmq.models.CreateClusterGetPriceRequest;
-import com.baidubce.rabbitmq.models.CreateClusterGetPriceResponse;
 import com.baidubce.rabbitmq.models.CreateClusterRequest;
 import com.baidubce.rabbitmq.models.CreateClusterResponse;
 import com.baidubce.rabbitmq.models.DeleteClusterRequest;
@@ -50,7 +48,6 @@ public class RabbitmqClient extends AbstractBceClient {
     private static final String VERSION_V1 = "v1";
     private static final String CONSTANT_CLUSTERS = "clusters";
     private static final String CONSTANT_EXPAND_BROKER_DISK_CAPACITY = "expand-broker-disk-capacity";
-    private static final String CONSTANT_PRICES = "prices";
     private static final String CONSTANT_ACCESS_ENDPOINTS = "access-endpoints";
     private static final String CONSTANT_SECURITY_GROUPS = "security-groups";
     private static final String CONSTANT_START = "start";
@@ -90,18 +87,6 @@ public class RabbitmqClient extends AbstractBceClient {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, VERSION_V1, CONSTANT_CLUSTERS);
         RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
         return invokeHttpClient(internalRequest, CreateClusterResponse.class);
-    }
-
-    /**
-     * createClusterGetPrice
-     * 
-     * @param request 入参结构体
-     * @return CreateClusterGetPriceResponse
-     */
-    public CreateClusterGetPriceResponse createClusterGetPrice(CreateClusterGetPriceRequest request) {
-        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, VERSION_V1, CONSTANT_CLUSTERS, CONSTANT_PRICES);
-        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
-        return invokeHttpClient(internalRequest, CreateClusterGetPriceResponse.class);
     }
 
     /**
