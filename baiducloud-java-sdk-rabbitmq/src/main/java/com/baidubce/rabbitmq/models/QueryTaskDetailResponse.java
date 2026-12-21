@@ -9,20 +9,20 @@ public class QueryTaskDetailResponse extends BaseBceResponse {
     /**
     * 指定任务的详情。
     */
-    private Object job;
+    private Object action;
 
-    public Object getJob() {
-        return job;
+    public Object getAction() {
+        return action;
     }
 
-    public QueryTaskDetailResponse setJob(Object job) {
-        this.job = job;
+    public QueryTaskDetailResponse setAction(Object action) {
+        this.action = action;
         return this;
     }
 
     @Override
     public String toString() {
-        return "QueryTaskDetailResponse{" + "job=" + job + "\n" + "}";
+        return "QueryTaskDetailResponse{" + "action=" + action + "\n" + "}";
     }
 
 }

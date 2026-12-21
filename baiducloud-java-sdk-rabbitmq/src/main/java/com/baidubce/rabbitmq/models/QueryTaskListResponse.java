@@ -30,7 +30,7 @@ public class QueryTaskListResponse extends BaseBceResponse {
     /**
     * 当前页的任务列表。没有匹配的记录时返回空数组。
     */
-    private List<Object> jobs;
+    private List<Object> actions;
 
     public String getMarker() {
         return marker;
@@ -68,19 +68,19 @@ public class QueryTaskListResponse extends BaseBceResponse {
         return this;
     }
 
-    public List<Object> getJobs() {
-        return jobs;
+    public List<Object> getActions() {
+        return actions;
     }
 
-    public QueryTaskListResponse setJobs(List<Object> jobs) {
-        this.jobs = jobs;
+    public QueryTaskListResponse setActions(List<Object> actions) {
+        this.actions = actions;
         return this;
     }
 
     @Override
     public String toString() {
         return "QueryTaskListResponse{" + "marker=" + marker + "\n" + "isTruncated=" + isTruncated + "\n" + "nextMarker=" + nextMarker + "\n" + "maxKeys=" + maxKeys + "\n"
-                + "jobs=" + jobs + "\n" + "}";
+                + "actions=" + actions + "\n" + "}";
     }
 
 }

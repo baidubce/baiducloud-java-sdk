@@ -56,7 +56,7 @@ public class RabbitmqClient extends AbstractBceClient {
     private static final String CONSTANT_EXPAND_BROKER_DISK_CAPACITY = "expand-broker-disk-capacity";
     private static final String CONSTANT_ACCESS_ENDPOINTS = "access-endpoints";
     private static final String CONSTANT_SECURITY_GROUPS = "security-groups";
-    private static final String CONSTANT_JOBS = "jobs";
+    private static final String CONSTANT_ACTIONS = "actions";
     private static final String CONSTANT_START = "start";
     private static final String CONSTANT_INCREASE_BROKER_COUNT = "increase-broker-count";
     private static final String CONSTANT_EIPS = "eips";
@@ -164,7 +164,7 @@ public class RabbitmqClient extends AbstractBceClient {
                         VERSION_V2,
                         CONSTANT_CLUSTERS,
                         request.getClusterId(),
-                        CONSTANT_JOBS,
+                        CONSTANT_ACTIONS,
                         request.getActionId(),
                         CONSTANT_OPERATIONS,
                         request.getOperationId());
@@ -217,7 +217,7 @@ public class RabbitmqClient extends AbstractBceClient {
      */
     public QueryTaskDetailResponse queryTaskDetail(QueryTaskDetailRequest request) {
         InternalRequest internalRequest =
-                this.createRequest(request, HttpMethodName.GET, VERSION_V2, CONSTANT_CLUSTERS, request.getClusterId(), CONSTANT_JOBS, request.getActionId());
+                this.createRequest(request, HttpMethodName.GET, VERSION_V2, CONSTANT_CLUSTERS, request.getClusterId(), CONSTANT_ACTIONS, request.getActionId());
         return invokeHttpClient(internalRequest, QueryTaskDetailResponse.class);
     }
 
@@ -228,7 +228,7 @@ public class RabbitmqClient extends AbstractBceClient {
      * @return QueryTaskListResponse
      */
     public QueryTaskListResponse queryTaskList(QueryTaskListRequest request) {
-        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V2, CONSTANT_CLUSTERS, request.getClusterId(), CONSTANT_JOBS);
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V2, CONSTANT_CLUSTERS, request.getClusterId(), CONSTANT_ACTIONS);
         if (request.getMarker() != null) {
             internalRequest.addParameter("marker", request.getMarker());
         }
