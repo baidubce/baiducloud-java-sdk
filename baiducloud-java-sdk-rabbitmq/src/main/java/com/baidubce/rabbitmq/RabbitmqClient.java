@@ -24,14 +24,8 @@ import com.baidubce.rabbitmq.models.GetClusterDetailRequest;
 import com.baidubce.rabbitmq.models.GetClusterDetailResponse;
 import com.baidubce.rabbitmq.models.GetNodesByClusterRequest;
 import com.baidubce.rabbitmq.models.GetNodesByClusterResponse;
-import com.baidubce.rabbitmq.models.GetOperationsDetailRequest;
-import com.baidubce.rabbitmq.models.GetOperationsDetailResponse;
 import com.baidubce.rabbitmq.models.QueryClusterListRequest;
 import com.baidubce.rabbitmq.models.QueryClusterListResponse;
-import com.baidubce.rabbitmq.models.QueryTaskDetailRequest;
-import com.baidubce.rabbitmq.models.QueryTaskDetailResponse;
-import com.baidubce.rabbitmq.models.QueryTaskListRequest;
-import com.baidubce.rabbitmq.models.QueryTaskListResponse;
 import com.baidubce.rabbitmq.models.StartClusterRequest;
 import com.baidubce.rabbitmq.models.StartClusterResponse;
 import com.baidubce.rabbitmq.models.StopClusterRequest;
@@ -56,13 +50,11 @@ public class RabbitmqClient extends AbstractBceClient {
     private static final String CONSTANT_EXPAND_BROKER_DISK_CAPACITY = "expand-broker-disk-capacity";
     private static final String CONSTANT_ACCESS_ENDPOINTS = "access-endpoints";
     private static final String CONSTANT_SECURITY_GROUPS = "security-groups";
-    private static final String CONSTANT_ACTIONS = "actions";
     private static final String CONSTANT_START = "start";
     private static final String CONSTANT_INCREASE_BROKER_COUNT = "increase-broker-count";
     private static final String CONSTANT_EIPS = "eips";
     private static final String CONSTANT_SWITCH = "switch";
     private static final String CONSTANT_UPDATE_BROKER_NODE_TYPE = "update-broker-node-type";
-    private static final String CONSTANT_OPERATIONS = "operations";
     private static final String CONSTANT_STOP = "stop";
     private static final String CONSTANT_NODES = "nodes";
 
@@ -151,27 +143,6 @@ public class RabbitmqClient extends AbstractBceClient {
     }
 
     /**
-     * getOperationsDetail
-     * 
-     * @param request 入参结构体
-     * @return GetOperationsDetailResponse
-     */
-    public GetOperationsDetailResponse getOperationsDetail(GetOperationsDetailRequest request) {
-        InternalRequest internalRequest =
-                this.createRequest(
-                        request,
-                        HttpMethodName.GET,
-                        VERSION_V2,
-                        CONSTANT_CLUSTERS,
-                        request.getClusterId(),
-                        CONSTANT_ACTIONS,
-                        request.getActionId(),
-                        CONSTANT_OPERATIONS,
-                        request.getOperationId());
-        return invokeHttpClient(internalRequest, GetOperationsDetailResponse.class);
-    }
-
-    /**
      * queryClusterList
      * 
      * @param request 入参结构体
@@ -207,38 +178,6 @@ public class RabbitmqClient extends AbstractBceClient {
             internalRequest.addParameter("tagValue", request.getTagValue());
         }
         return invokeHttpClient(internalRequest, QueryClusterListResponse.class);
-    }
-
-    /**
-     * queryTaskDetail
-     * 
-     * @param request 入参结构体
-     * @return QueryTaskDetailResponse
-     */
-    public QueryTaskDetailResponse queryTaskDetail(QueryTaskDetailRequest request) {
-        InternalRequest internalRequest =
-                this.createRequest(request, HttpMethodName.GET, VERSION_V2, CONSTANT_CLUSTERS, request.getClusterId(), CONSTANT_ACTIONS, request.getActionId());
-        return invokeHttpClient(internalRequest, QueryTaskDetailResponse.class);
-    }
-
-    /**
-     * queryTaskList
-     * 
-     * @param request 入参结构体
-     * @return QueryTaskListResponse
-     */
-    public QueryTaskListResponse queryTaskList(QueryTaskListRequest request) {
-        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V2, CONSTANT_CLUSTERS, request.getClusterId(), CONSTANT_ACTIONS);
-        if (request.getMarker() != null) {
-            internalRequest.addParameter("marker", request.getMarker());
-        }
-        if (request.getMaxKeys() != null) {
-            internalRequest.addParameter("maxKeys", String.valueOf(request.getMaxKeys()));
-        }
-        if (request.getName() != null) {
-            internalRequest.addParameter("name", request.getName());
-        }
-        return invokeHttpClient(internalRequest, QueryTaskListResponse.class);
     }
 
     /**

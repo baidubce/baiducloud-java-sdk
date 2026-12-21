@@ -10,14 +10,8 @@ import com.baidubce.rabbitmq.models.GetClusterDetailRequest;
 import com.baidubce.rabbitmq.models.GetClusterDetailResponse;
 import com.baidubce.rabbitmq.models.GetNodesByClusterRequest;
 import com.baidubce.rabbitmq.models.GetNodesByClusterResponse;
-import com.baidubce.rabbitmq.models.GetOperationsDetailRequest;
-import com.baidubce.rabbitmq.models.GetOperationsDetailResponse;
 import com.baidubce.rabbitmq.models.QueryClusterListRequest;
 import com.baidubce.rabbitmq.models.QueryClusterListResponse;
-import com.baidubce.rabbitmq.models.QueryTaskDetailRequest;
-import com.baidubce.rabbitmq.models.QueryTaskDetailResponse;
-import com.baidubce.rabbitmq.models.QueryTaskListRequest;
-import com.baidubce.rabbitmq.models.QueryTaskListResponse;
 import com.baidubce.rabbitmq.models.StartClusterRequest;
 import com.baidubce.rabbitmq.models.StartClusterResponse;
 import com.baidubce.rabbitmq.models.StopClusterRequest;
@@ -131,19 +125,6 @@ public class RabbitmqClientTest {
         System.out.println(response);
     }
     /**
-     * getOperationsDetail
-     *
-     */
-    @Test
-    public void getOperationsDetailTest() {
-        GetOperationsDetailRequest getOperationsDetailRequest = new GetOperationsDetailRequest();
-        getOperationsDetailRequest.setClusterId("");
-        getOperationsDetailRequest.setActionId("");
-        getOperationsDetailRequest.setOperationId("");
-        GetOperationsDetailResponse response = rabbitmqClient.getOperationsDetail(getOperationsDetailRequest);
-        System.out.println(response);
-    }
-    /**
      * queryClusterList
      *
      */
@@ -160,32 +141,6 @@ public class RabbitmqClientTest {
         queryClusterListRequest.setTagKey("");
         queryClusterListRequest.setTagValue("");
         QueryClusterListResponse response = rabbitmqClient.queryClusterList(queryClusterListRequest);
-        System.out.println(response);
-    }
-    /**
-     * queryTaskDetail
-     *
-     */
-    @Test
-    public void queryTaskDetailTest() {
-        QueryTaskDetailRequest queryTaskDetailRequest = new QueryTaskDetailRequest();
-        queryTaskDetailRequest.setClusterId("");
-        queryTaskDetailRequest.setActionId("");
-        QueryTaskDetailResponse response = rabbitmqClient.queryTaskDetail(queryTaskDetailRequest);
-        System.out.println(response);
-    }
-    /**
-     * queryTaskList
-     *
-     */
-    @Test
-    public void queryTaskListTest() {
-        QueryTaskListRequest queryTaskListRequest = new QueryTaskListRequest();
-        queryTaskListRequest.setClusterId("");
-        queryTaskListRequest.setMarker("");
-        queryTaskListRequest.setMaxKeys(0);
-        queryTaskListRequest.setName("");
-        QueryTaskListResponse response = rabbitmqClient.queryTaskList(queryTaskListRequest);
         System.out.println(response);
     }
     /**
