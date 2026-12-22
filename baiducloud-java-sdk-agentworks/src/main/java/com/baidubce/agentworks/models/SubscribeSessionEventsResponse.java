@@ -1,12 +1,12 @@
 package com.baidubce.agentworks.models;
 
-import com.baidubce.common.BaseBceResponse;
+import com.baidubce.model.AbstractBceStreamResponse;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class SubscribeSessionEventsResponse extends BaseBceResponse {
+public class SubscribeSessionEventsResponse extends AbstractBceStreamResponse {
 
     /**
     * 本轮响应 ID，形如 chatcmpl-&lt;hex&gt;，一轮内固定。

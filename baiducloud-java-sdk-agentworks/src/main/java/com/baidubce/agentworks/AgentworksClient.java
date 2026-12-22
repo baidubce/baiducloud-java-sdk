@@ -3,10 +3,14 @@ package com.baidubce.agentworks;
 import com.baidubce.AbstractBceClient;
 import com.baidubce.http.handler.HttpResponseHandler;
 import com.baidubce.http.handler.BceErrorResponseHandler;
-import com.baidubce.http.handler.BceJsonResponseHandler;
+import com.baidubce.http.handler.BceStreamResponseHandler;
 import com.baidubce.http.handler.BceMetadataResponseHandler;
 import com.baidubce.BceClientConfiguration;
 import com.baidubce.internal.InternalRequest;
+import com.baidubce.model.AbstractBceStreamResponse;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import com.baidubce.http.HttpMethodName;
 import com.baidubce.model.AbstractBceRequest;
 import com.baidubce.auth.SignOptions;
@@ -105,7 +109,18 @@ public class AgentworksClient extends AbstractBceClient {
     * Responsible for handling httpResponses from all service calls.
     */
     private static final HttpResponseHandler[] CLIENT_HANDLERS =
-            new HttpResponseHandler[]{new BceMetadataResponseHandler(), new BceErrorResponseHandler(), new BceJsonResponseHandler()};
+            new HttpResponseHandler[]{new BceMetadataResponseHandler(), new BceErrorResponseHandler(), new AgentworksJsonResponseHandler()};
+
+    private static final String DEFAULT_ENDPOINT = "aw-harness.bj.baidubce.com";
+    private static final String HEADER_ACTOR_ID = "X-Agentworks-Actor-Id";
+    private static final HashSet<String> ADMIN_ONLY_PATHS = new HashSet<String>(Arrays.asList(
+            "/v1/agents/create", "/v1/agents/update", "/v1/agents/delete",
+            "/v1/agents/createModelService", "/v1/agents/updateModelService",
+            "/v1/agents/deleteModelService", "/v1/agents/checkModelConnectivity",
+            "/v1/agents/mcps/create", "/v1/agents/mcps/update", "/v1/agents/mcps/delete",
+            "/v1/agents/mcps/tools/list"));
+
+    private String actorId;
 
     public AgentworksClient() {
         this(new BceClientConfiguration());
@@ -117,7 +132,30 @@ public class AgentworksClient extends AbstractBceClient {
     * @param clientConfiguration The BCE client configuration options.
     */
     public AgentworksClient(BceClientConfiguration clientConfiguration) {
-        super(clientConfiguration, CLIENT_HANDLERS);
+        super(withDefaultEndpoint(clientConfiguration), CLIENT_HANDLERS);
+    }
+
+    private static BceClientConfiguration withDefaultEndpoint(BceClientConfiguration config) {
+        if (config == null) {
+            config = new BceClientConfiguration();
+        }
+        if (config.getEndpoint() == null || config.getEndpoint().isEmpty()) {
+            String region = config.getRegion() == null ? "bj" : config.getRegion().toString();
+            config.setEndpoint("aw-harness." + region + ".baidubce.com");
+        }
+        return config;
+    }
+
+    /**
+    * 设置代操作员工标识。设置后除仅管理员可调用的管理接口外，请求都会带 X-Agentworks-Actor-Id。
+    */
+    public AgentworksClient setActorId(String actorId) {
+        this.actorId = actorId;
+        return this;
+    }
+
+    public String getActorId() {
+        return this.actorId;
     }
 
     /**
@@ -257,10 +295,12 @@ public class AgentworksClient extends AbstractBceClient {
      * 
      * @param request 入参结构体
      */
-    public void downloadFile(DownloadFileRequest request) {
+    public com.baidubce.agentworks.models.DownloadFileResponse downloadFile(DownloadFileRequest request) {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_V1, CONSTANT_AGENTS, CONSTANT_FILES, CONSTANT_DOWNLOAD);
         RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
-        invokeHttpClient(internalRequest, BaseBceResponse.class);
+        HttpResponseHandler[] streamHandlers = new HttpResponseHandler[]{new BceMetadataResponseHandler(),
+                new BceErrorResponseHandler(), new BceStreamResponseHandler()};
+        return invokeHttpClient(internalRequest, com.baidubce.agentworks.models.DownloadFileResponse.class, streamHandlers);
     }
 
     /**
@@ -403,8 +443,11 @@ public class AgentworksClient extends AbstractBceClient {
      */
     public SubscribeSessionEventsResponse subscribeSessionEvents(SubscribeSessionEventsRequest request) {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_V1, CONSTANT_AGENTS, CONSTANT_SESSIONS, CONSTANT_EVENTS);
+        internalRequest.addHeader("Accept", "text/event-stream");
         RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
-        return invokeHttpClient(internalRequest, SubscribeSessionEventsResponse.class);
+        HttpResponseHandler[] streamHandlers = new HttpResponseHandler[]{new BceMetadataResponseHandler(),
+                new BceErrorResponseHandler(), new BceStreamResponseHandler()};
+        return invokeHttpClient(internalRequest, SubscribeSessionEventsResponse.class, streamHandlers);
     }
 
     /**
@@ -463,10 +506,41 @@ public class AgentworksClient extends AbstractBceClient {
      */
     public UploadFileResponse uploadFile(UploadFileRequest request) {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_V1, CONSTANT_AGENTS, CONSTANT_FILES, CONSTANT_UPLOAD);
-        if (request.get_file() != null) {
-            RequestBodyUtils.fillPayloadAsStream(internalRequest, request.get_file());
+        String boundary = "----AgentworksBoundary" + java.util.UUID.randomUUID().toString().replace("-", "");
+        byte[] body;
+        try {
+            body = buildUploadMultipart(request, boundary);
+        } catch (Exception e) {
+            throw new com.baidubce.BceClientException("Failed to build multipart upload body", e);
         }
+        RequestBodyUtils.fillPayloadAsByteArray(internalRequest, body, com.baidubce.http.BodyType.BINARY,
+                "multipart/form-data; boundary=" + boundary);
         return invokeHttpClient(internalRequest, UploadFileResponse.class);
+    }
+
+    private static byte[] buildUploadMultipart(UploadFileRequest request, String boundary) throws Exception {
+        String fileName = (request.getFileName() == null || request.getFileName().isEmpty()) ? "file" : request.getFileName();
+        String partContentType = (request.getContentType() == null || request.getContentType().isEmpty())
+                ? "application/octet-stream" : request.getContentType();
+        String safeName = fileName.replace("\\", "\\\\").replace("\"", "\\\"").replace("\r", "").replace("\n", "");
+        byte[] data = new byte[0];
+        InputStream in = request.getAgentworksFile();
+        if (in != null) {
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = in.read(buf)) != -1) {
+                out.write(buf, 0, n);
+            }
+            data = out.toByteArray();
+        }
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        out.write(("--" + boundary + "\r\n").getBytes(StandardCharsets.UTF_8));
+        out.write(("Content-Disposition: form-data; name=\"file\"; filename=\"" + safeName + "\"\r\n").getBytes(StandardCharsets.UTF_8));
+        out.write(("Content-Type: " + partContentType + "\r\n\r\n").getBytes(StandardCharsets.UTF_8));
+        out.write(data);
+        out.write(("\r\n--" + boundary + "--\r\n").getBytes(StandardCharsets.UTF_8));
+        return out.toByteArray();
     }
 
     /**
@@ -479,7 +553,17 @@ public class AgentworksClient extends AbstractBceClient {
     *         parameters to send.
     */
     protected InternalRequest createRequest(AbstractBceRequest bceRequest, HttpMethodName httpMethod, String... pathVariables) {
-        return super.createRequest(bceRequest, httpMethod, createSignOptions(), pathVariables);
+        InternalRequest internalRequest = super.createRequest(bceRequest, httpMethod, createSignOptions(), pathVariables);
+        if (this.actorId != null && !this.actorId.isEmpty()) {
+            String path = internalRequest.getUri().getPath();
+            if (path != null && path.indexOf('?') >= 0) {
+                path = path.substring(0, path.indexOf('?'));
+            }
+            if (!ADMIN_ONLY_PATHS.contains(path)) {
+                internalRequest.addHeader(HEADER_ACTOR_ID, this.actorId);
+            }
+        }
+        return internalRequest;
     }
 
     /**

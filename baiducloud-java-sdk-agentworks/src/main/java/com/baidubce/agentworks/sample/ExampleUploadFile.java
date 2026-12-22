@@ -36,7 +36,8 @@ public class ExampleUploadFile {
         try {
             // 文件流上传示例
             File fileBody = new File("/path/to/your/file");
-            uploadFileRequest.setBody(new FileInputStream(fileBody));
+            uploadFileRequest.setAgentworksFile(new FileInputStream(fileBody));
+            uploadFileRequest.setFileName(fileBody.getName());
             UploadFileResponse response = client.uploadFile(uploadFileRequest);
             System.out.println(response.toJsonString());
         } catch (BceClientException | FileNotFoundException e) {
