@@ -5,7 +5,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class SwitchEipRequest extends BaseBceRequest {
+public class SwitchClusterPublicAccessRequest extends BaseBceRequest {
 
     /**
     * clusterId
@@ -22,7 +22,7 @@ public class SwitchEipRequest extends BaseBceRequest {
         return clusterId;
     }
 
-    public SwitchEipRequest setClusterId(String clusterId) {
+    public SwitchClusterPublicAccessRequest setClusterId(String clusterId) {
         this.clusterId = clusterId;
         return this;
     }
@@ -31,7 +31,7 @@ public class SwitchEipRequest extends BaseBceRequest {
         return publicIpEnabled;
     }
 
-    public SwitchEipRequest setPublicIpEnabled(Boolean publicIpEnabled) {
+    public SwitchClusterPublicAccessRequest setPublicIpEnabled(Boolean publicIpEnabled) {
         this.publicIpEnabled = publicIpEnabled;
         return this;
     }

@@ -6,7 +6,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonInclude;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class UpdatebrokerDiskCapacityRequest extends BaseBceRequest {
+public class ExpandBrokerDiskCapacityRequest extends BaseBceRequest {
 
     /**
     * clusterId
@@ -33,7 +33,7 @@ public class UpdatebrokerDiskCapacityRequest extends BaseBceRequest {
         return clusterId;
     }
 
-    public UpdatebrokerDiskCapacityRequest setClusterId(String clusterId) {
+    public ExpandBrokerDiskCapacityRequest setClusterId(String clusterId) {
         this.clusterId = clusterId;
         return this;
     }
@@ -42,7 +42,7 @@ public class UpdatebrokerDiskCapacityRequest extends BaseBceRequest {
         return storageSize;
     }
 
-    public UpdatebrokerDiskCapacityRequest setStorageSize(Integer storageSize) {
+    public ExpandBrokerDiskCapacityRequest setStorageSize(Integer storageSize) {
         this.storageSize = storageSize;
         return this;
     }
@@ -51,7 +51,7 @@ public class UpdatebrokerDiskCapacityRequest extends BaseBceRequest {
         return couponIds;
     }
 
-    public UpdatebrokerDiskCapacityRequest setCouponIds(List<String> couponIds) {
+    public ExpandBrokerDiskCapacityRequest setCouponIds(List<String> couponIds) {
         this.couponIds = couponIds;
         return this;
     }
@@ -60,7 +60,7 @@ public class UpdatebrokerDiskCapacityRequest extends BaseBceRequest {
         return isAutoPay;
     }
 
-    public UpdatebrokerDiskCapacityRequest setIsAutoPay(Boolean isAutoPay) {
+    public ExpandBrokerDiskCapacityRequest setIsAutoPay(Boolean isAutoPay) {
         this.isAutoPay = isAutoPay;
         return this;
     }

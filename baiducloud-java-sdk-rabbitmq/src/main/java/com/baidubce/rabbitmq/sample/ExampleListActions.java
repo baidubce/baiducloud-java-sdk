@@ -4,10 +4,10 @@ import com.baidubce.BceClientConfiguration;
 import com.baidubce.BceClientException;
 import com.baidubce.auth.BceApiKeyCredentials;
 import com.baidubce.rabbitmq.RabbitmqClient;
-import com.baidubce.rabbitmq.models.QueryClusterListRequest;
-import com.baidubce.rabbitmq.models.QueryClusterListResponse;
+import com.baidubce.rabbitmq.models.ListActionsRequest;
+import com.baidubce.rabbitmq.models.ListActionsResponse;
 
-public class ExampleQueryClusterList {
+public class ExampleListActions {
     public static void main(String[] args) {
         String endpoint = "Your Endpoint";
         BceClientConfiguration bceClientConfig = new BceClientConfiguration();
@@ -28,18 +28,13 @@ public class ExampleQueryClusterList {
         bceClientConfig.setCredentials(new BceApiKeyCredentials(apiKey));
 
         RabbitmqClient client = new RabbitmqClient(bceClientConfig);
-        QueryClusterListRequest queryClusterListRequest = new QueryClusterListRequest();
-        queryClusterListRequest.setMarker("");
-        queryClusterListRequest.setMaxKeys(0);
-        queryClusterListRequest.setClusterName("");
-        queryClusterListRequest.setState("");
-        queryClusterListRequest.setMode("");
-        queryClusterListRequest.setRabbitmqVersion("");
-        queryClusterListRequest.setPayment("");
-        queryClusterListRequest.setTagKey("");
-        queryClusterListRequest.setTagValue("");
+        ListActionsRequest listActionsRequest = new ListActionsRequest();
+        listActionsRequest.setClusterId("");
+        listActionsRequest.setMarker("");
+        listActionsRequest.setMaxKeys(0);
+        listActionsRequest.setName("");
         try {
-            QueryClusterListResponse response = client.queryClusterList(queryClusterListRequest);
+            ListActionsResponse response = client.listActions(listActionsRequest);
             System.out.println(response.toJsonString());
         } catch (BceClientException e) {
             System.out.println(e.getMessage());

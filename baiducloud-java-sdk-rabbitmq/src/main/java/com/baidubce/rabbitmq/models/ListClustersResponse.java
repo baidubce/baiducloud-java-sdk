@@ -5,7 +5,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class QueryClusterListResponse extends BaseBceResponse {
+public class ListClustersResponse extends BaseBceResponse {
 
     /**
     * 请求中传入的起始集群 ID。首次查询未传入时省略。
@@ -36,7 +36,7 @@ public class QueryClusterListResponse extends BaseBceResponse {
         return marker;
     }
 
-    public QueryClusterListResponse setMarker(String marker) {
+    public ListClustersResponse setMarker(String marker) {
         this.marker = marker;
         return this;
     }
@@ -45,7 +45,7 @@ public class QueryClusterListResponse extends BaseBceResponse {
         return isTruncated;
     }
 
-    public QueryClusterListResponse setIsTruncated(Boolean isTruncated) {
+    public ListClustersResponse setIsTruncated(Boolean isTruncated) {
         this.isTruncated = isTruncated;
         return this;
     }
@@ -54,7 +54,7 @@ public class QueryClusterListResponse extends BaseBceResponse {
         return nextMarker;
     }
 
-    public QueryClusterListResponse setNextMarker(String nextMarker) {
+    public ListClustersResponse setNextMarker(String nextMarker) {
         this.nextMarker = nextMarker;
         return this;
     }
@@ -63,7 +63,7 @@ public class QueryClusterListResponse extends BaseBceResponse {
         return maxKeys;
     }
 
-    public QueryClusterListResponse setMaxKeys(Integer maxKeys) {
+    public ListClustersResponse setMaxKeys(Integer maxKeys) {
         this.maxKeys = maxKeys;
         return this;
     }
@@ -72,14 +72,14 @@ public class QueryClusterListResponse extends BaseBceResponse {
         return clusters;
     }
 
-    public QueryClusterListResponse setClusters(List<Object> clusters) {
+    public ListClustersResponse setClusters(List<Object> clusters) {
         this.clusters = clusters;
         return this;
     }
 
     @Override
     public String toString() {
-        return "QueryClusterListResponse{" + "marker=" + marker + "\n" + "isTruncated=" + isTruncated + "\n" + "nextMarker=" + nextMarker + "\n" + "maxKeys=" + maxKeys + "\n"
+        return "ListClustersResponse{" + "marker=" + marker + "\n" + "isTruncated=" + isTruncated + "\n" + "nextMarker=" + nextMarker + "\n" + "maxKeys=" + maxKeys + "\n"
                 + "clusters=" + clusters + "\n" + "}";
     }
 

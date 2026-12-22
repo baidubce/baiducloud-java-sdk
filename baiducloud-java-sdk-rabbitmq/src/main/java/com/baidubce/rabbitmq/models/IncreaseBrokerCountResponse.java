@@ -4,7 +4,7 @@ import com.baidubce.common.BaseBceResponse;
 import com.fasterxml.jackson.annotation.JsonInclude;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class UpdateBrokerCountResponse extends BaseBceResponse {
+public class IncreaseBrokerCountResponse extends BaseBceResponse {
 
     /**
     * 本次变更的集群 ID。
@@ -20,7 +20,7 @@ public class UpdateBrokerCountResponse extends BaseBceResponse {
         return clusterId;
     }
 
-    public UpdateBrokerCountResponse setClusterId(String clusterId) {
+    public IncreaseBrokerCountResponse setClusterId(String clusterId) {
         this.clusterId = clusterId;
         return this;
     }
@@ -29,14 +29,14 @@ public class UpdateBrokerCountResponse extends BaseBceResponse {
         return actionId;
     }
 
-    public UpdateBrokerCountResponse setActionId(String actionId) {
+    public IncreaseBrokerCountResponse setActionId(String actionId) {
         this.actionId = actionId;
         return this;
     }
 
     @Override
     public String toString() {
-        return "UpdateBrokerCountResponse{" + "clusterId=" + clusterId + "\n" + "actionId=" + actionId + "\n" + "}";
+        return "IncreaseBrokerCountResponse{" + "clusterId=" + clusterId + "\n" + "actionId=" + actionId + "\n" + "}";
     }
 
 }

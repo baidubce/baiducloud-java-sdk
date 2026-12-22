@@ -5,7 +5,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class QueryClusterListRequest extends BaseBceRequest {
+public class ListClustersRequest extends BaseBceRequest {
 
     /**
     * marker
@@ -65,7 +65,7 @@ public class QueryClusterListRequest extends BaseBceRequest {
         return marker;
     }
 
-    public QueryClusterListRequest setMarker(String marker) {
+    public ListClustersRequest setMarker(String marker) {
         this.marker = marker;
         return this;
     }
@@ -74,7 +74,7 @@ public class QueryClusterListRequest extends BaseBceRequest {
         return maxKeys;
     }
 
-    public QueryClusterListRequest setMaxKeys(Integer maxKeys) {
+    public ListClustersRequest setMaxKeys(Integer maxKeys) {
         this.maxKeys = maxKeys;
         return this;
     }
@@ -83,7 +83,7 @@ public class QueryClusterListRequest extends BaseBceRequest {
         return clusterName;
     }
 
-    public QueryClusterListRequest setClusterName(String clusterName) {
+    public ListClustersRequest setClusterName(String clusterName) {
         this.clusterName = clusterName;
         return this;
     }
@@ -92,7 +92,7 @@ public class QueryClusterListRequest extends BaseBceRequest {
         return state;
     }
 
-    public QueryClusterListRequest setState(String state) {
+    public ListClustersRequest setState(String state) {
         this.state = state;
         return this;
     }
@@ -101,7 +101,7 @@ public class QueryClusterListRequest extends BaseBceRequest {
         return mode;
     }
 
-    public QueryClusterListRequest setMode(String mode) {
+    public ListClustersRequest setMode(String mode) {
         this.mode = mode;
         return this;
     }
@@ -110,7 +110,7 @@ public class QueryClusterListRequest extends BaseBceRequest {
         return rabbitmqVersion;
     }
 
-    public QueryClusterListRequest setRabbitmqVersion(String rabbitmqVersion) {
+    public ListClustersRequest setRabbitmqVersion(String rabbitmqVersion) {
         this.rabbitmqVersion = rabbitmqVersion;
         return this;
     }
@@ -119,7 +119,7 @@ public class QueryClusterListRequest extends BaseBceRequest {
         return payment;
     }
 
-    public QueryClusterListRequest setPayment(String payment) {
+    public ListClustersRequest setPayment(String payment) {
         this.payment = payment;
         return this;
     }
@@ -128,7 +128,7 @@ public class QueryClusterListRequest extends BaseBceRequest {
         return tagKey;
     }
 
-    public QueryClusterListRequest setTagKey(String tagKey) {
+    public ListClustersRequest setTagKey(String tagKey) {
         this.tagKey = tagKey;
         return this;
     }
@@ -137,7 +137,7 @@ public class QueryClusterListRequest extends BaseBceRequest {
         return tagValue;
     }
 
-    public QueryClusterListRequest setTagValue(String tagValue) {
+    public ListClustersRequest setTagValue(String tagValue) {
         this.tagValue = tagValue;
         return this;
     }

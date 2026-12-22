@@ -4,7 +4,7 @@ import com.baidubce.common.BaseBceResponse;
 import com.fasterxml.jackson.annotation.JsonInclude;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class SwitchEipResponse extends BaseBceResponse {
+public class SwitchClusterPublicAccessResponse extends BaseBceResponse {
 
     /**
     * 本次变更的集群 ID。
@@ -20,7 +20,7 @@ public class SwitchEipResponse extends BaseBceResponse {
         return clusterId;
     }
 
-    public SwitchEipResponse setClusterId(String clusterId) {
+    public SwitchClusterPublicAccessResponse setClusterId(String clusterId) {
         this.clusterId = clusterId;
         return this;
     }
@@ -29,14 +29,14 @@ public class SwitchEipResponse extends BaseBceResponse {
         return actionId;
     }
 
-    public SwitchEipResponse setActionId(String actionId) {
+    public SwitchClusterPublicAccessResponse setActionId(String actionId) {
         this.actionId = actionId;
         return this;
     }
 
     @Override
     public String toString() {
-        return "SwitchEipResponse{" + "clusterId=" + clusterId + "\n" + "actionId=" + actionId + "\n" + "}";
+        return "SwitchClusterPublicAccessResponse{" + "clusterId=" + clusterId + "\n" + "actionId=" + actionId + "\n" + "}";
     }
 
 }

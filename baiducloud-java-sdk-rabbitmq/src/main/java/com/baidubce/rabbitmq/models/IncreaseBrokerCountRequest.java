@@ -6,7 +6,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonInclude;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class UpdateBrokerCountRequest extends BaseBceRequest {
+public class IncreaseBrokerCountRequest extends BaseBceRequest {
 
     /**
     * clusterId
@@ -33,7 +33,7 @@ public class UpdateBrokerCountRequest extends BaseBceRequest {
         return clusterId;
     }
 
-    public UpdateBrokerCountRequest setClusterId(String clusterId) {
+    public IncreaseBrokerCountRequest setClusterId(String clusterId) {
         this.clusterId = clusterId;
         return this;
     }
@@ -42,7 +42,7 @@ public class UpdateBrokerCountRequest extends BaseBceRequest {
         return numberOfBrokerNodes;
     }
 
-    public UpdateBrokerCountRequest setNumberOfBrokerNodes(Integer numberOfBrokerNodes) {
+    public IncreaseBrokerCountRequest setNumberOfBrokerNodes(Integer numberOfBrokerNodes) {
         this.numberOfBrokerNodes = numberOfBrokerNodes;
         return this;
     }
@@ -51,7 +51,7 @@ public class UpdateBrokerCountRequest extends BaseBceRequest {
         return couponIds;
     }
 
-    public UpdateBrokerCountRequest setCouponIds(List<String> couponIds) {
+    public IncreaseBrokerCountRequest setCouponIds(List<String> couponIds) {
         this.couponIds = couponIds;
         return this;
     }
@@ -60,7 +60,7 @@ public class UpdateBrokerCountRequest extends BaseBceRequest {
         return isAutoPay;
     }
 
-    public UpdateBrokerCountRequest setIsAutoPay(Boolean isAutoPay) {
+    public IncreaseBrokerCountRequest setIsAutoPay(Boolean isAutoPay) {
         this.isAutoPay = isAutoPay;
         return this;
     }

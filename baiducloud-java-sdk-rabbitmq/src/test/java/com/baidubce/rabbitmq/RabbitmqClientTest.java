@@ -4,28 +4,34 @@ import com.baidubce.rabbitmq.models.CreateClusterRequest;
 import com.baidubce.rabbitmq.models.CreateClusterResponse;
 import com.baidubce.rabbitmq.models.DeleteClusterRequest;
 import com.baidubce.rabbitmq.models.DeleteClusterResponse;
-import com.baidubce.rabbitmq.models.GetAccessEndpointsByClusterIdRequest;
-import com.baidubce.rabbitmq.models.GetAccessEndpointsByClusterIdResponse;
+import com.baidubce.rabbitmq.models.ExpandBrokerDiskCapacityRequest;
+import com.baidubce.rabbitmq.models.ExpandBrokerDiskCapacityResponse;
+import com.baidubce.rabbitmq.models.GetActionRequest;
+import com.baidubce.rabbitmq.models.GetActionResponse;
+import com.baidubce.rabbitmq.models.GetClusterAccessEndpointsRequest;
+import com.baidubce.rabbitmq.models.GetClusterAccessEndpointsResponse;
 import com.baidubce.rabbitmq.models.GetClusterDetailRequest;
 import com.baidubce.rabbitmq.models.GetClusterDetailResponse;
-import com.baidubce.rabbitmq.models.GetNodesByClusterRequest;
-import com.baidubce.rabbitmq.models.GetNodesByClusterResponse;
-import com.baidubce.rabbitmq.models.QueryClusterListRequest;
-import com.baidubce.rabbitmq.models.QueryClusterListResponse;
+import com.baidubce.rabbitmq.models.GetClusterNodesRequest;
+import com.baidubce.rabbitmq.models.GetClusterNodesResponse;
+import com.baidubce.rabbitmq.models.GetOperationRequest;
+import com.baidubce.rabbitmq.models.GetOperationResponse;
+import com.baidubce.rabbitmq.models.IncreaseBrokerCountRequest;
+import com.baidubce.rabbitmq.models.IncreaseBrokerCountResponse;
+import com.baidubce.rabbitmq.models.ListActionsRequest;
+import com.baidubce.rabbitmq.models.ListActionsResponse;
+import com.baidubce.rabbitmq.models.ListClustersRequest;
+import com.baidubce.rabbitmq.models.ListClustersResponse;
 import com.baidubce.rabbitmq.models.StartClusterRequest;
 import com.baidubce.rabbitmq.models.StartClusterResponse;
 import com.baidubce.rabbitmq.models.StopClusterRequest;
 import com.baidubce.rabbitmq.models.StopClusterResponse;
-import com.baidubce.rabbitmq.models.SwitchEipRequest;
-import com.baidubce.rabbitmq.models.SwitchEipResponse;
-import com.baidubce.rabbitmq.models.UpdateBrokerCountRequest;
-import com.baidubce.rabbitmq.models.UpdateBrokerCountResponse;
+import com.baidubce.rabbitmq.models.SwitchClusterPublicAccessRequest;
+import com.baidubce.rabbitmq.models.SwitchClusterPublicAccessResponse;
 import com.baidubce.rabbitmq.models.UpdateBrokerNodeTypeRequest;
 import com.baidubce.rabbitmq.models.UpdateBrokerNodeTypeResponse;
 import com.baidubce.rabbitmq.models.UpdateSecurityGroupsRequest;
 import com.baidubce.rabbitmq.models.UpdateSecurityGroupsResponse;
-import com.baidubce.rabbitmq.models.UpdatebrokerDiskCapacityRequest;
-import com.baidubce.rabbitmq.models.UpdatebrokerDiskCapacityResponse;
 import org.junit.Test;
 import org.junit.Before;
 import com.baidubce.BceClientConfiguration;
@@ -89,14 +95,40 @@ public class RabbitmqClientTest {
         System.out.println(response);
     }
     /**
-     * getAccessEndpointsByClusterId
+     * expandBrokerDiskCapacity
      *
      */
     @Test
-    public void getAccessEndpointsByClusterIdTest() {
-        GetAccessEndpointsByClusterIdRequest getAccessEndpointsByClusterIdRequest = new GetAccessEndpointsByClusterIdRequest();
-        getAccessEndpointsByClusterIdRequest.setClusterId("");
-        GetAccessEndpointsByClusterIdResponse response = rabbitmqClient.getAccessEndpointsByClusterId(getAccessEndpointsByClusterIdRequest);
+    public void expandBrokerDiskCapacityTest() {
+        ExpandBrokerDiskCapacityRequest expandBrokerDiskCapacityRequest = new ExpandBrokerDiskCapacityRequest();
+        expandBrokerDiskCapacityRequest.setClusterId("");
+        expandBrokerDiskCapacityRequest.setStorageSize(0);
+        expandBrokerDiskCapacityRequest.setCouponIds(new ArrayList<>());
+        expandBrokerDiskCapacityRequest.setIsAutoPay(false);
+        ExpandBrokerDiskCapacityResponse response = rabbitmqClient.expandBrokerDiskCapacity(expandBrokerDiskCapacityRequest);
+        System.out.println(response);
+    }
+    /**
+     * getAction
+     *
+     */
+    @Test
+    public void getActionTest() {
+        GetActionRequest getActionRequest = new GetActionRequest();
+        getActionRequest.setClusterId("");
+        getActionRequest.setActionId("");
+        GetActionResponse response = rabbitmqClient.getAction(getActionRequest);
+        System.out.println(response);
+    }
+    /**
+     * getClusterAccessEndpoints
+     *
+     */
+    @Test
+    public void getClusterAccessEndpointsTest() {
+        GetClusterAccessEndpointsRequest getClusterAccessEndpointsRequest = new GetClusterAccessEndpointsRequest();
+        getClusterAccessEndpointsRequest.setClusterId("");
+        GetClusterAccessEndpointsResponse response = rabbitmqClient.getClusterAccessEndpoints(getClusterAccessEndpointsRequest);
         System.out.println(response);
     }
     /**
@@ -111,36 +143,77 @@ public class RabbitmqClientTest {
         System.out.println(response);
     }
     /**
-     * getNodesByCluster
+     * getClusterNodes
      *
      */
     @Test
-    public void getNodesByClusterTest() {
-        GetNodesByClusterRequest getNodesByClusterRequest = new GetNodesByClusterRequest();
-        getNodesByClusterRequest.setClusterId("");
-        getNodesByClusterRequest.setMarker("");
-        getNodesByClusterRequest.setMaxKeys(0);
-        getNodesByClusterRequest.setState("");
-        GetNodesByClusterResponse response = rabbitmqClient.getNodesByCluster(getNodesByClusterRequest);
+    public void getClusterNodesTest() {
+        GetClusterNodesRequest getClusterNodesRequest = new GetClusterNodesRequest();
+        getClusterNodesRequest.setClusterId("");
+        getClusterNodesRequest.setMarker("");
+        getClusterNodesRequest.setMaxKeys(0);
+        getClusterNodesRequest.setState("");
+        GetClusterNodesResponse response = rabbitmqClient.getClusterNodes(getClusterNodesRequest);
         System.out.println(response);
     }
     /**
-     * queryClusterList
+     * getOperation
      *
      */
     @Test
-    public void queryClusterListTest() {
-        QueryClusterListRequest queryClusterListRequest = new QueryClusterListRequest();
-        queryClusterListRequest.setMarker("");
-        queryClusterListRequest.setMaxKeys(0);
-        queryClusterListRequest.setClusterName("");
-        queryClusterListRequest.setState("");
-        queryClusterListRequest.setMode("");
-        queryClusterListRequest.setRabbitmqVersion("");
-        queryClusterListRequest.setPayment("");
-        queryClusterListRequest.setTagKey("");
-        queryClusterListRequest.setTagValue("");
-        QueryClusterListResponse response = rabbitmqClient.queryClusterList(queryClusterListRequest);
+    public void getOperationTest() {
+        GetOperationRequest getOperationRequest = new GetOperationRequest();
+        getOperationRequest.setClusterId("");
+        getOperationRequest.setActionId("");
+        getOperationRequest.setOperationId("");
+        GetOperationResponse response = rabbitmqClient.getOperation(getOperationRequest);
+        System.out.println(response);
+    }
+    /**
+     * increaseBrokerCount
+     *
+     */
+    @Test
+    public void increaseBrokerCountTest() {
+        IncreaseBrokerCountRequest increaseBrokerCountRequest = new IncreaseBrokerCountRequest();
+        increaseBrokerCountRequest.setClusterId("");
+        increaseBrokerCountRequest.setNumberOfBrokerNodes(0);
+        increaseBrokerCountRequest.setCouponIds(new ArrayList<>());
+        increaseBrokerCountRequest.setIsAutoPay(false);
+        IncreaseBrokerCountResponse response = rabbitmqClient.increaseBrokerCount(increaseBrokerCountRequest);
+        System.out.println(response);
+    }
+    /**
+     * listActions
+     *
+     */
+    @Test
+    public void listActionsTest() {
+        ListActionsRequest listActionsRequest = new ListActionsRequest();
+        listActionsRequest.setClusterId("");
+        listActionsRequest.setMarker("");
+        listActionsRequest.setMaxKeys(0);
+        listActionsRequest.setName("");
+        ListActionsResponse response = rabbitmqClient.listActions(listActionsRequest);
+        System.out.println(response);
+    }
+    /**
+     * listClusters
+     *
+     */
+    @Test
+    public void listClustersTest() {
+        ListClustersRequest listClustersRequest = new ListClustersRequest();
+        listClustersRequest.setMarker("");
+        listClustersRequest.setMaxKeys(0);
+        listClustersRequest.setClusterName("");
+        listClustersRequest.setState("");
+        listClustersRequest.setMode("");
+        listClustersRequest.setRabbitmqVersion("");
+        listClustersRequest.setPayment("");
+        listClustersRequest.setTagKey("");
+        listClustersRequest.setTagValue("");
+        ListClustersResponse response = rabbitmqClient.listClusters(listClustersRequest);
         System.out.println(response);
     }
     /**
@@ -166,29 +239,15 @@ public class RabbitmqClientTest {
         System.out.println(response);
     }
     /**
-     * switchEip
+     * switchClusterPublicAccess
      *
      */
     @Test
-    public void switchEipTest() {
-        SwitchEipRequest switchEipRequest = new SwitchEipRequest();
-        switchEipRequest.setClusterId("");
-        switchEipRequest.setPublicIpEnabled(false);
-        SwitchEipResponse response = rabbitmqClient.switchEip(switchEipRequest);
-        System.out.println(response);
-    }
-    /**
-     * updateBrokerCount
-     *
-     */
-    @Test
-    public void updateBrokerCountTest() {
-        UpdateBrokerCountRequest updateBrokerCountRequest = new UpdateBrokerCountRequest();
-        updateBrokerCountRequest.setClusterId("");
-        updateBrokerCountRequest.setNumberOfBrokerNodes(0);
-        updateBrokerCountRequest.setCouponIds(new ArrayList<>());
-        updateBrokerCountRequest.setIsAutoPay(false);
-        UpdateBrokerCountResponse response = rabbitmqClient.updateBrokerCount(updateBrokerCountRequest);
+    public void switchClusterPublicAccessTest() {
+        SwitchClusterPublicAccessRequest switchClusterPublicAccessRequest = new SwitchClusterPublicAccessRequest();
+        switchClusterPublicAccessRequest.setClusterId("");
+        switchClusterPublicAccessRequest.setPublicIpEnabled(false);
+        SwitchClusterPublicAccessResponse response = rabbitmqClient.switchClusterPublicAccess(switchClusterPublicAccessRequest);
         System.out.println(response);
     }
     /**
@@ -215,20 +274,6 @@ public class RabbitmqClientTest {
         updateSecurityGroupsRequest.setClusterId("");
         updateSecurityGroupsRequest.setSecurityGroupIds(new ArrayList<>());
         UpdateSecurityGroupsResponse response = rabbitmqClient.updateSecurityGroups(updateSecurityGroupsRequest);
-        System.out.println(response);
-    }
-    /**
-     * updatebrokerDiskCapacity
-     *
-     */
-    @Test
-    public void updatebrokerDiskCapacityTest() {
-        UpdatebrokerDiskCapacityRequest updatebrokerDiskCapacityRequest = new UpdatebrokerDiskCapacityRequest();
-        updatebrokerDiskCapacityRequest.setClusterId("");
-        updatebrokerDiskCapacityRequest.setStorageSize(0);
-        updatebrokerDiskCapacityRequest.setCouponIds(new ArrayList<>());
-        updatebrokerDiskCapacityRequest.setIsAutoPay(false);
-        UpdatebrokerDiskCapacityResponse response = rabbitmqClient.updatebrokerDiskCapacity(updatebrokerDiskCapacityRequest);
         System.out.println(response);
     }
 }

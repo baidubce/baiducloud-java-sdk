@@ -4,11 +4,10 @@ import com.baidubce.BceClientConfiguration;
 import com.baidubce.BceClientException;
 import com.baidubce.auth.BceApiKeyCredentials;
 import com.baidubce.rabbitmq.RabbitmqClient;
-import com.baidubce.rabbitmq.models.UpdatebrokerDiskCapacityRequest;
-import com.baidubce.rabbitmq.models.UpdatebrokerDiskCapacityResponse;
-import java.util.ArrayList;
+import com.baidubce.rabbitmq.models.GetClusterNodesRequest;
+import com.baidubce.rabbitmq.models.GetClusterNodesResponse;
 
-public class ExampleUpdatebrokerDiskCapacity {
+public class ExampleGetClusterNodes {
     public static void main(String[] args) {
         String endpoint = "Your Endpoint";
         BceClientConfiguration bceClientConfig = new BceClientConfiguration();
@@ -29,13 +28,13 @@ public class ExampleUpdatebrokerDiskCapacity {
         bceClientConfig.setCredentials(new BceApiKeyCredentials(apiKey));
 
         RabbitmqClient client = new RabbitmqClient(bceClientConfig);
-        UpdatebrokerDiskCapacityRequest updatebrokerDiskCapacityRequest = new UpdatebrokerDiskCapacityRequest();
-        updatebrokerDiskCapacityRequest.setClusterId("");
-        updatebrokerDiskCapacityRequest.setStorageSize(0);
-        updatebrokerDiskCapacityRequest.setCouponIds(new ArrayList<>());
-        updatebrokerDiskCapacityRequest.setIsAutoPay(false);
+        GetClusterNodesRequest getClusterNodesRequest = new GetClusterNodesRequest();
+        getClusterNodesRequest.setClusterId("");
+        getClusterNodesRequest.setMarker("");
+        getClusterNodesRequest.setMaxKeys(0);
+        getClusterNodesRequest.setState("");
         try {
-            UpdatebrokerDiskCapacityResponse response = client.updatebrokerDiskCapacity(updatebrokerDiskCapacityRequest);
+            GetClusterNodesResponse response = client.getClusterNodes(getClusterNodesRequest);
             System.out.println(response.toJsonString());
         } catch (BceClientException e) {
             System.out.println(e.getMessage());

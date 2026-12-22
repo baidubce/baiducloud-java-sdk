@@ -18,28 +18,34 @@ import com.baidubce.rabbitmq.models.CreateClusterRequest;
 import com.baidubce.rabbitmq.models.CreateClusterResponse;
 import com.baidubce.rabbitmq.models.DeleteClusterRequest;
 import com.baidubce.rabbitmq.models.DeleteClusterResponse;
-import com.baidubce.rabbitmq.models.GetAccessEndpointsByClusterIdRequest;
-import com.baidubce.rabbitmq.models.GetAccessEndpointsByClusterIdResponse;
+import com.baidubce.rabbitmq.models.ExpandBrokerDiskCapacityRequest;
+import com.baidubce.rabbitmq.models.ExpandBrokerDiskCapacityResponse;
+import com.baidubce.rabbitmq.models.GetActionRequest;
+import com.baidubce.rabbitmq.models.GetActionResponse;
+import com.baidubce.rabbitmq.models.GetClusterAccessEndpointsRequest;
+import com.baidubce.rabbitmq.models.GetClusterAccessEndpointsResponse;
 import com.baidubce.rabbitmq.models.GetClusterDetailRequest;
 import com.baidubce.rabbitmq.models.GetClusterDetailResponse;
-import com.baidubce.rabbitmq.models.GetNodesByClusterRequest;
-import com.baidubce.rabbitmq.models.GetNodesByClusterResponse;
-import com.baidubce.rabbitmq.models.QueryClusterListRequest;
-import com.baidubce.rabbitmq.models.QueryClusterListResponse;
+import com.baidubce.rabbitmq.models.GetClusterNodesRequest;
+import com.baidubce.rabbitmq.models.GetClusterNodesResponse;
+import com.baidubce.rabbitmq.models.GetOperationRequest;
+import com.baidubce.rabbitmq.models.GetOperationResponse;
+import com.baidubce.rabbitmq.models.IncreaseBrokerCountRequest;
+import com.baidubce.rabbitmq.models.IncreaseBrokerCountResponse;
+import com.baidubce.rabbitmq.models.ListActionsRequest;
+import com.baidubce.rabbitmq.models.ListActionsResponse;
+import com.baidubce.rabbitmq.models.ListClustersRequest;
+import com.baidubce.rabbitmq.models.ListClustersResponse;
 import com.baidubce.rabbitmq.models.StartClusterRequest;
 import com.baidubce.rabbitmq.models.StartClusterResponse;
 import com.baidubce.rabbitmq.models.StopClusterRequest;
 import com.baidubce.rabbitmq.models.StopClusterResponse;
-import com.baidubce.rabbitmq.models.SwitchEipRequest;
-import com.baidubce.rabbitmq.models.SwitchEipResponse;
-import com.baidubce.rabbitmq.models.UpdateBrokerCountRequest;
-import com.baidubce.rabbitmq.models.UpdateBrokerCountResponse;
+import com.baidubce.rabbitmq.models.SwitchClusterPublicAccessRequest;
+import com.baidubce.rabbitmq.models.SwitchClusterPublicAccessResponse;
 import com.baidubce.rabbitmq.models.UpdateBrokerNodeTypeRequest;
 import com.baidubce.rabbitmq.models.UpdateBrokerNodeTypeResponse;
 import com.baidubce.rabbitmq.models.UpdateSecurityGroupsRequest;
 import com.baidubce.rabbitmq.models.UpdateSecurityGroupsResponse;
-import com.baidubce.rabbitmq.models.UpdatebrokerDiskCapacityRequest;
-import com.baidubce.rabbitmq.models.UpdatebrokerDiskCapacityResponse;
 
 public class RabbitmqClient extends AbstractBceClient {
 
@@ -47,16 +53,18 @@ public class RabbitmqClient extends AbstractBceClient {
 
     private static final String VERSION_V2 = "v2";
     private static final String CONSTANT_CLUSTERS = "clusters";
-    private static final String CONSTANT_EXPAND_BROKER_DISK_CAPACITY = "expand-broker-disk-capacity";
-    private static final String CONSTANT_ACCESS_ENDPOINTS = "access-endpoints";
+    private static final String CONSTANT_ACTIONS = "actions";
     private static final String CONSTANT_SECURITY_GROUPS = "security-groups";
-    private static final String CONSTANT_START = "start";
+    private static final String CONSTANT_EXPAND_BROKER_DISK_CAPACITY = "expand-broker-disk-capacity";
     private static final String CONSTANT_INCREASE_BROKER_COUNT = "increase-broker-count";
+    private static final String CONSTANT_START = "start";
+    private static final String CONSTANT_ACCESS_ENDPOINTS = "access-endpoints";
+    private static final String CONSTANT_NODES = "nodes";
+    private static final String CONSTANT_UPDATE_BROKER_NODE_TYPE = "update-broker-node-type";
     private static final String CONSTANT_EIPS = "eips";
     private static final String CONSTANT_SWITCH = "switch";
-    private static final String CONSTANT_UPDATE_BROKER_NODE_TYPE = "update-broker-node-type";
+    private static final String CONSTANT_OPERATIONS = "operations";
     private static final String CONSTANT_STOP = "stop";
-    private static final String CONSTANT_NODES = "nodes";
 
     /**
     * Responsible for handling httpResponses from all service calls.
@@ -101,14 +109,39 @@ public class RabbitmqClient extends AbstractBceClient {
     }
 
     /**
-     * getAccessEndpointsByClusterId
+     * expandBrokerDiskCapacity
      * 
      * @param request 入参结构体
-     * @return GetAccessEndpointsByClusterIdResponse
+     * @return ExpandBrokerDiskCapacityResponse
      */
-    public GetAccessEndpointsByClusterIdResponse getAccessEndpointsByClusterId(GetAccessEndpointsByClusterIdRequest request) {
+    public ExpandBrokerDiskCapacityResponse expandBrokerDiskCapacity(ExpandBrokerDiskCapacityRequest request) {
+        InternalRequest internalRequest =
+                this.createRequest(request, HttpMethodName.PUT, VERSION_V2, CONSTANT_CLUSTERS, request.getClusterId(), CONSTANT_EXPAND_BROKER_DISK_CAPACITY);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, ExpandBrokerDiskCapacityResponse.class);
+    }
+
+    /**
+     * getAction
+     * 
+     * @param request 入参结构体
+     * @return GetActionResponse
+     */
+    public GetActionResponse getAction(GetActionRequest request) {
+        InternalRequest internalRequest =
+                this.createRequest(request, HttpMethodName.GET, VERSION_V2, CONSTANT_CLUSTERS, request.getClusterId(), CONSTANT_ACTIONS, request.getActionId());
+        return invokeHttpClient(internalRequest, GetActionResponse.class);
+    }
+
+    /**
+     * getClusterAccessEndpoints
+     * 
+     * @param request 入参结构体
+     * @return GetClusterAccessEndpointsResponse
+     */
+    public GetClusterAccessEndpointsResponse getClusterAccessEndpoints(GetClusterAccessEndpointsRequest request) {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V2, CONSTANT_CLUSTERS, request.getClusterId(), CONSTANT_ACCESS_ENDPOINTS);
-        return invokeHttpClient(internalRequest, GetAccessEndpointsByClusterIdResponse.class);
+        return invokeHttpClient(internalRequest, GetClusterAccessEndpointsResponse.class);
     }
 
     /**
@@ -123,12 +156,12 @@ public class RabbitmqClient extends AbstractBceClient {
     }
 
     /**
-     * getNodesByCluster
+     * getClusterNodes
      * 
      * @param request 入参结构体
-     * @return GetNodesByClusterResponse
+     * @return GetClusterNodesResponse
      */
-    public GetNodesByClusterResponse getNodesByCluster(GetNodesByClusterRequest request) {
+    public GetClusterNodesResponse getClusterNodes(GetClusterNodesRequest request) {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V2, CONSTANT_CLUSTERS, request.getClusterId(), CONSTANT_NODES);
         if (request.getMarker() != null) {
             internalRequest.addParameter("marker", request.getMarker());
@@ -139,16 +172,69 @@ public class RabbitmqClient extends AbstractBceClient {
         if (request.getState() != null) {
             internalRequest.addParameter("state", request.getState());
         }
-        return invokeHttpClient(internalRequest, GetNodesByClusterResponse.class);
+        return invokeHttpClient(internalRequest, GetClusterNodesResponse.class);
     }
 
     /**
-     * queryClusterList
+     * getOperation
      * 
      * @param request 入参结构体
-     * @return QueryClusterListResponse
+     * @return GetOperationResponse
      */
-    public QueryClusterListResponse queryClusterList(QueryClusterListRequest request) {
+    public GetOperationResponse getOperation(GetOperationRequest request) {
+        InternalRequest internalRequest =
+                this.createRequest(
+                        request,
+                        HttpMethodName.GET,
+                        VERSION_V2,
+                        CONSTANT_CLUSTERS,
+                        request.getClusterId(),
+                        CONSTANT_ACTIONS,
+                        request.getActionId(),
+                        CONSTANT_OPERATIONS,
+                        request.getOperationId());
+        return invokeHttpClient(internalRequest, GetOperationResponse.class);
+    }
+
+    /**
+     * increaseBrokerCount
+     * 
+     * @param request 入参结构体
+     * @return IncreaseBrokerCountResponse
+     */
+    public IncreaseBrokerCountResponse increaseBrokerCount(IncreaseBrokerCountRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.PUT, VERSION_V2, CONSTANT_CLUSTERS, request.getClusterId(), CONSTANT_INCREASE_BROKER_COUNT);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, IncreaseBrokerCountResponse.class);
+    }
+
+    /**
+     * listActions
+     * 
+     * @param request 入参结构体
+     * @return ListActionsResponse
+     */
+    public ListActionsResponse listActions(ListActionsRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V2, CONSTANT_CLUSTERS, request.getClusterId(), CONSTANT_ACTIONS);
+        if (request.getMarker() != null) {
+            internalRequest.addParameter("marker", request.getMarker());
+        }
+        if (request.getMaxKeys() != null) {
+            internalRequest.addParameter("maxKeys", String.valueOf(request.getMaxKeys()));
+        }
+        if (request.getName() != null) {
+            internalRequest.addParameter("name", request.getName());
+        }
+        return invokeHttpClient(internalRequest, ListActionsResponse.class);
+    }
+
+    /**
+     * listClusters
+     * 
+     * @param request 入参结构体
+     * @return ListClustersResponse
+     */
+    public ListClustersResponse listClusters(ListClustersRequest request) {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V2, CONSTANT_CLUSTERS);
         if (request.getMarker() != null) {
             internalRequest.addParameter("marker", request.getMarker());
@@ -177,7 +263,7 @@ public class RabbitmqClient extends AbstractBceClient {
         if (request.getTagValue() != null) {
             internalRequest.addParameter("tagValue", request.getTagValue());
         }
-        return invokeHttpClient(internalRequest, QueryClusterListResponse.class);
+        return invokeHttpClient(internalRequest, ListClustersResponse.class);
     }
 
     /**
@@ -203,27 +289,15 @@ public class RabbitmqClient extends AbstractBceClient {
     }
 
     /**
-     * switchEip
+     * switchClusterPublicAccess
      * 
      * @param request 入参结构体
-     * @return SwitchEipResponse
+     * @return SwitchClusterPublicAccessResponse
      */
-    public SwitchEipResponse switchEip(SwitchEipRequest request) {
+    public SwitchClusterPublicAccessResponse switchClusterPublicAccess(SwitchClusterPublicAccessRequest request) {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.PUT, VERSION_V2, CONSTANT_CLUSTERS, request.getClusterId(), CONSTANT_EIPS, CONSTANT_SWITCH);
         RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
-        return invokeHttpClient(internalRequest, SwitchEipResponse.class);
-    }
-
-    /**
-     * updateBrokerCount
-     * 
-     * @param request 入参结构体
-     * @return UpdateBrokerCountResponse
-     */
-    public UpdateBrokerCountResponse updateBrokerCount(UpdateBrokerCountRequest request) {
-        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.PUT, VERSION_V2, CONSTANT_CLUSTERS, request.getClusterId(), CONSTANT_INCREASE_BROKER_COUNT);
-        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
-        return invokeHttpClient(internalRequest, UpdateBrokerCountResponse.class);
+        return invokeHttpClient(internalRequest, SwitchClusterPublicAccessResponse.class);
     }
 
     /**
@@ -248,19 +322,6 @@ public class RabbitmqClient extends AbstractBceClient {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.PUT, VERSION_V2, CONSTANT_CLUSTERS, request.getClusterId(), CONSTANT_SECURITY_GROUPS);
         RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
         return invokeHttpClient(internalRequest, UpdateSecurityGroupsResponse.class);
-    }
-
-    /**
-     * updatebrokerDiskCapacity
-     * 
-     * @param request 入参结构体
-     * @return UpdatebrokerDiskCapacityResponse
-     */
-    public UpdatebrokerDiskCapacityResponse updatebrokerDiskCapacity(UpdatebrokerDiskCapacityRequest request) {
-        InternalRequest internalRequest =
-                this.createRequest(request, HttpMethodName.PUT, VERSION_V2, CONSTANT_CLUSTERS, request.getClusterId(), CONSTANT_EXPAND_BROKER_DISK_CAPACITY);
-        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
-        return invokeHttpClient(internalRequest, UpdatebrokerDiskCapacityResponse.class);
     }
 
     /**

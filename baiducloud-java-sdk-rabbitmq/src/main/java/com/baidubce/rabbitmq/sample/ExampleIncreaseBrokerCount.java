@@ -4,10 +4,11 @@ import com.baidubce.BceClientConfiguration;
 import com.baidubce.BceClientException;
 import com.baidubce.auth.BceApiKeyCredentials;
 import com.baidubce.rabbitmq.RabbitmqClient;
-import com.baidubce.rabbitmq.models.GetAccessEndpointsByClusterIdRequest;
-import com.baidubce.rabbitmq.models.GetAccessEndpointsByClusterIdResponse;
+import com.baidubce.rabbitmq.models.IncreaseBrokerCountRequest;
+import com.baidubce.rabbitmq.models.IncreaseBrokerCountResponse;
+import java.util.ArrayList;
 
-public class ExampleGetAccessEndpointsByClusterId {
+public class ExampleIncreaseBrokerCount {
     public static void main(String[] args) {
         String endpoint = "Your Endpoint";
         BceClientConfiguration bceClientConfig = new BceClientConfiguration();
@@ -28,10 +29,13 @@ public class ExampleGetAccessEndpointsByClusterId {
         bceClientConfig.setCredentials(new BceApiKeyCredentials(apiKey));
 
         RabbitmqClient client = new RabbitmqClient(bceClientConfig);
-        GetAccessEndpointsByClusterIdRequest getAccessEndpointsByClusterIdRequest = new GetAccessEndpointsByClusterIdRequest();
-        getAccessEndpointsByClusterIdRequest.setClusterId("");
+        IncreaseBrokerCountRequest increaseBrokerCountRequest = new IncreaseBrokerCountRequest();
+        increaseBrokerCountRequest.setClusterId("");
+        increaseBrokerCountRequest.setNumberOfBrokerNodes(0);
+        increaseBrokerCountRequest.setCouponIds(new ArrayList<>());
+        increaseBrokerCountRequest.setIsAutoPay(false);
         try {
-            GetAccessEndpointsByClusterIdResponse response = client.getAccessEndpointsByClusterId(getAccessEndpointsByClusterIdRequest);
+            IncreaseBrokerCountResponse response = client.increaseBrokerCount(increaseBrokerCountRequest);
             System.out.println(response.toJsonString());
         } catch (BceClientException e) {
             System.out.println(e.getMessage());

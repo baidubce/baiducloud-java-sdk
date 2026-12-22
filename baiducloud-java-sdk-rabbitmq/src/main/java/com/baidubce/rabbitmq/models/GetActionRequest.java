@@ -5,7 +5,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class GetAccessEndpointsByClusterIdRequest extends BaseBceRequest {
+public class GetActionRequest extends BaseBceRequest {
 
     /**
     * clusterId
@@ -13,12 +13,27 @@ public class GetAccessEndpointsByClusterIdRequest extends BaseBceRequest {
     @JsonIgnore
     private String clusterId;
 
+    /**
+    * actionId
+    */
+    @JsonIgnore
+    private String actionId;
+
     public String getClusterId() {
         return clusterId;
     }
 
-    public GetAccessEndpointsByClusterIdRequest setClusterId(String clusterId) {
+    public GetActionRequest setClusterId(String clusterId) {
         this.clusterId = clusterId;
+        return this;
+    }
+
+    public String getActionId() {
+        return actionId;
+    }
+
+    public GetActionRequest setActionId(String actionId) {
+        this.actionId = actionId;
         return this;
     }
 

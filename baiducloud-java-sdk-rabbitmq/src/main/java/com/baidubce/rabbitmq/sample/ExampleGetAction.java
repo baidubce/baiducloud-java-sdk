@@ -4,10 +4,10 @@ import com.baidubce.BceClientConfiguration;
 import com.baidubce.BceClientException;
 import com.baidubce.auth.BceApiKeyCredentials;
 import com.baidubce.rabbitmq.RabbitmqClient;
-import com.baidubce.rabbitmq.models.GetNodesByClusterRequest;
-import com.baidubce.rabbitmq.models.GetNodesByClusterResponse;
+import com.baidubce.rabbitmq.models.GetActionRequest;
+import com.baidubce.rabbitmq.models.GetActionResponse;
 
-public class ExampleGetNodesByCluster {
+public class ExampleGetAction {
     public static void main(String[] args) {
         String endpoint = "Your Endpoint";
         BceClientConfiguration bceClientConfig = new BceClientConfiguration();
@@ -28,13 +28,11 @@ public class ExampleGetNodesByCluster {
         bceClientConfig.setCredentials(new BceApiKeyCredentials(apiKey));
 
         RabbitmqClient client = new RabbitmqClient(bceClientConfig);
-        GetNodesByClusterRequest getNodesByClusterRequest = new GetNodesByClusterRequest();
-        getNodesByClusterRequest.setClusterId("");
-        getNodesByClusterRequest.setMarker("");
-        getNodesByClusterRequest.setMaxKeys(0);
-        getNodesByClusterRequest.setState("");
+        GetActionRequest getActionRequest = new GetActionRequest();
+        getActionRequest.setClusterId("");
+        getActionRequest.setActionId("");
         try {
-            GetNodesByClusterResponse response = client.getNodesByCluster(getNodesByClusterRequest);
+            GetActionResponse response = client.getAction(getActionRequest);
             System.out.println(response.toJsonString());
         } catch (BceClientException e) {
             System.out.println(e.getMessage());

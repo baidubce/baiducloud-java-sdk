@@ -4,7 +4,7 @@ import com.baidubce.common.BaseBceResponse;
 import com.fasterxml.jackson.annotation.JsonInclude;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class UpdatebrokerDiskCapacityResponse extends BaseBceResponse {
+public class ExpandBrokerDiskCapacityResponse extends BaseBceResponse {
 
     /**
     * 本次变更的集群 ID。
@@ -20,7 +20,7 @@ public class UpdatebrokerDiskCapacityResponse extends BaseBceResponse {
         return clusterId;
     }
 
-    public UpdatebrokerDiskCapacityResponse setClusterId(String clusterId) {
+    public ExpandBrokerDiskCapacityResponse setClusterId(String clusterId) {
         this.clusterId = clusterId;
         return this;
     }
@@ -29,14 +29,14 @@ public class UpdatebrokerDiskCapacityResponse extends BaseBceResponse {
         return actionId;
     }
 
-    public UpdatebrokerDiskCapacityResponse setActionId(String actionId) {
+    public ExpandBrokerDiskCapacityResponse setActionId(String actionId) {
         this.actionId = actionId;
         return this;
     }
 
     @Override
     public String toString() {
-        return "UpdatebrokerDiskCapacityResponse{" + "clusterId=" + clusterId + "\n" + "actionId=" + actionId + "\n" + "}";
+        return "ExpandBrokerDiskCapacityResponse{" + "clusterId=" + clusterId + "\n" + "actionId=" + actionId + "\n" + "}";
     }
 
 }

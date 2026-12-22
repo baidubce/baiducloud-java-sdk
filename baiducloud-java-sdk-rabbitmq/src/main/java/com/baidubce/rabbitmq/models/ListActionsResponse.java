@@ -5,10 +5,10 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class GetNodesByClusterResponse extends BaseBceResponse {
+public class ListActionsResponse extends BaseBceResponse {
 
     /**
-    * 本页起始节点 ID。首个请求省略 `marker` 时，此字段不返回。
+    * 本页起始任务 ID。首个请求省略 `marker` 时，此字段不返回。
     */
     private String marker;
 
@@ -18,7 +18,7 @@ public class GetNodesByClusterResponse extends BaseBceResponse {
     private Boolean isTruncated;
 
     /**
-    * 下一页第一条记录的节点 ID，仅在 `isTruncated` 为 `true` 时返回。
+    * 下一页第一条记录的任务 ID，仅在 `isTruncated` 为 `true` 时返回。
     */
     private String nextMarker;
 
@@ -28,15 +28,15 @@ public class GetNodesByClusterResponse extends BaseBceResponse {
     private Integer maxKeys;
 
     /**
-    * 当前页的节点列表。没有匹配的记录时返回空数组。
+    * 当前页的任务列表。没有匹配的记录时返回空数组。
     */
-    private List<Object> nodes;
+    private List<Object> actions;
 
     public String getMarker() {
         return marker;
     }
 
-    public GetNodesByClusterResponse setMarker(String marker) {
+    public ListActionsResponse setMarker(String marker) {
         this.marker = marker;
         return this;
     }
@@ -45,7 +45,7 @@ public class GetNodesByClusterResponse extends BaseBceResponse {
         return isTruncated;
     }
 
-    public GetNodesByClusterResponse setIsTruncated(Boolean isTruncated) {
+    public ListActionsResponse setIsTruncated(Boolean isTruncated) {
         this.isTruncated = isTruncated;
         return this;
     }
@@ -54,7 +54,7 @@ public class GetNodesByClusterResponse extends BaseBceResponse {
         return nextMarker;
     }
 
-    public GetNodesByClusterResponse setNextMarker(String nextMarker) {
+    public ListActionsResponse setNextMarker(String nextMarker) {
         this.nextMarker = nextMarker;
         return this;
     }
@@ -63,24 +63,24 @@ public class GetNodesByClusterResponse extends BaseBceResponse {
         return maxKeys;
     }
 
-    public GetNodesByClusterResponse setMaxKeys(Integer maxKeys) {
+    public ListActionsResponse setMaxKeys(Integer maxKeys) {
         this.maxKeys = maxKeys;
         return this;
     }
 
-    public List<Object> getNodes() {
-        return nodes;
+    public List<Object> getActions() {
+        return actions;
     }
 
-    public GetNodesByClusterResponse setNodes(List<Object> nodes) {
-        this.nodes = nodes;
+    public ListActionsResponse setActions(List<Object> actions) {
+        this.actions = actions;
         return this;
     }
 
     @Override
     public String toString() {
-        return "GetNodesByClusterResponse{" + "marker=" + marker + "\n" + "isTruncated=" + isTruncated + "\n" + "nextMarker=" + nextMarker + "\n" + "maxKeys=" + maxKeys + "\n"
-                + "nodes=" + nodes + "\n" + "}";
+        return "ListActionsResponse{" + "marker=" + marker + "\n" + "isTruncated=" + isTruncated + "\n" + "nextMarker=" + nextMarker + "\n" + "maxKeys=" + maxKeys + "\n"
+                + "actions=" + actions + "\n" + "}";
     }
 
 }

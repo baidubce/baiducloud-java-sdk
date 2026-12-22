@@ -4,10 +4,10 @@ import com.baidubce.BceClientConfiguration;
 import com.baidubce.BceClientException;
 import com.baidubce.auth.BceApiKeyCredentials;
 import com.baidubce.rabbitmq.RabbitmqClient;
-import com.baidubce.rabbitmq.models.SwitchEipRequest;
-import com.baidubce.rabbitmq.models.SwitchEipResponse;
+import com.baidubce.rabbitmq.models.GetOperationRequest;
+import com.baidubce.rabbitmq.models.GetOperationResponse;
 
-public class ExampleSwitchEip {
+public class ExampleGetOperation {
     public static void main(String[] args) {
         String endpoint = "Your Endpoint";
         BceClientConfiguration bceClientConfig = new BceClientConfiguration();
@@ -28,11 +28,12 @@ public class ExampleSwitchEip {
         bceClientConfig.setCredentials(new BceApiKeyCredentials(apiKey));
 
         RabbitmqClient client = new RabbitmqClient(bceClientConfig);
-        SwitchEipRequest switchEipRequest = new SwitchEipRequest();
-        switchEipRequest.setClusterId("");
-        switchEipRequest.setPublicIpEnabled(false);
+        GetOperationRequest getOperationRequest = new GetOperationRequest();
+        getOperationRequest.setClusterId("");
+        getOperationRequest.setActionId("");
+        getOperationRequest.setOperationId("");
         try {
-            SwitchEipResponse response = client.switchEip(switchEipRequest);
+            GetOperationResponse response = client.getOperation(getOperationRequest);
             System.out.println(response.toJsonString());
         } catch (BceClientException e) {
             System.out.println(e.getMessage());

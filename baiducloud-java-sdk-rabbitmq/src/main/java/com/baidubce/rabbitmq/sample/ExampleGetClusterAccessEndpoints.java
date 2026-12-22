@@ -4,11 +4,10 @@ import com.baidubce.BceClientConfiguration;
 import com.baidubce.BceClientException;
 import com.baidubce.auth.BceApiKeyCredentials;
 import com.baidubce.rabbitmq.RabbitmqClient;
-import com.baidubce.rabbitmq.models.UpdateBrokerCountRequest;
-import com.baidubce.rabbitmq.models.UpdateBrokerCountResponse;
-import java.util.ArrayList;
+import com.baidubce.rabbitmq.models.GetClusterAccessEndpointsRequest;
+import com.baidubce.rabbitmq.models.GetClusterAccessEndpointsResponse;
 
-public class ExampleUpdateBrokerCount {
+public class ExampleGetClusterAccessEndpoints {
     public static void main(String[] args) {
         String endpoint = "Your Endpoint";
         BceClientConfiguration bceClientConfig = new BceClientConfiguration();
@@ -29,13 +28,10 @@ public class ExampleUpdateBrokerCount {
         bceClientConfig.setCredentials(new BceApiKeyCredentials(apiKey));
 
         RabbitmqClient client = new RabbitmqClient(bceClientConfig);
-        UpdateBrokerCountRequest updateBrokerCountRequest = new UpdateBrokerCountRequest();
-        updateBrokerCountRequest.setClusterId("");
-        updateBrokerCountRequest.setNumberOfBrokerNodes(0);
-        updateBrokerCountRequest.setCouponIds(new ArrayList<>());
-        updateBrokerCountRequest.setIsAutoPay(false);
+        GetClusterAccessEndpointsRequest getClusterAccessEndpointsRequest = new GetClusterAccessEndpointsRequest();
+        getClusterAccessEndpointsRequest.setClusterId("");
         try {
-            UpdateBrokerCountResponse response = client.updateBrokerCount(updateBrokerCountRequest);
+            GetClusterAccessEndpointsResponse response = client.getClusterAccessEndpoints(getClusterAccessEndpointsRequest);
             System.out.println(response.toJsonString());
         } catch (BceClientException e) {
             System.out.println(e.getMessage());

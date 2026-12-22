@@ -5,7 +5,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class GetNodesByClusterRequest extends BaseBceRequest {
+public class ListActionsRequest extends BaseBceRequest {
 
     /**
     * clusterId
@@ -26,16 +26,16 @@ public class GetNodesByClusterRequest extends BaseBceRequest {
     private Integer maxKeys;
 
     /**
-    * state
+    * name
     */
     @JsonIgnore
-    private String state;
+    private String name;
 
     public String getClusterId() {
         return clusterId;
     }
 
-    public GetNodesByClusterRequest setClusterId(String clusterId) {
+    public ListActionsRequest setClusterId(String clusterId) {
         this.clusterId = clusterId;
         return this;
     }
@@ -44,7 +44,7 @@ public class GetNodesByClusterRequest extends BaseBceRequest {
         return marker;
     }
 
-    public GetNodesByClusterRequest setMarker(String marker) {
+    public ListActionsRequest setMarker(String marker) {
         this.marker = marker;
         return this;
     }
@@ -53,17 +53,17 @@ public class GetNodesByClusterRequest extends BaseBceRequest {
         return maxKeys;
     }
 
-    public GetNodesByClusterRequest setMaxKeys(Integer maxKeys) {
+    public ListActionsRequest setMaxKeys(Integer maxKeys) {
         this.maxKeys = maxKeys;
         return this;
     }
 
-    public String getState() {
-        return state;
+    public String getName() {
+        return name;
     }
 
-    public GetNodesByClusterRequest setState(String state) {
-        this.state = state;
+    public ListActionsRequest setName(String name) {
+        this.name = name;
         return this;
     }
 
