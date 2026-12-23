@@ -246,7 +246,7 @@ public class RabbitmqClientTest {
     public void switchClusterPublicAccessTest() {
         SwitchClusterPublicAccessRequest switchClusterPublicAccessRequest = new SwitchClusterPublicAccessRequest();
         switchClusterPublicAccessRequest.setClusterId("");
-        switchClusterPublicAccessRequest.setPublicIpEnabled(false);
+        switchClusterPublicAccessRequest.setPublicAccessEnabled(false);
         SwitchClusterPublicAccessResponse response = rabbitmqClient.switchClusterPublicAccess(switchClusterPublicAccessRequest);
         System.out.println(response);
     }

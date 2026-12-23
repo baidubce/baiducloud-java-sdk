@@ -34,18 +34,18 @@ public class CreateClusterRequest extends BaseBceRequest {
     private Object provisioned;
 
     /**
-    * 绑定到集群的标签列表。
+    * 绑定到集群的标签列表。每个标签必须同时包含 `tagKey` 和 `tagValue`。
     */
     private List<Object> tags;
 
     /**
-    * 标签键，不能为空或仅包含空白字符。
+    * 标签键。传入标签时必填，不能为空字符串或仅包含空白字符。
     */
     @JsonProperty("tags[].tagKey")
     private String tagsTagKey;
 
     /**
-    * 标签值，不能为 `null`。
+    * 标签值。传入标签时必填，允许空字符串，不能为 `null`。
     */
     @JsonProperty("tags[].tagValue")
     private String tagsTagValue;

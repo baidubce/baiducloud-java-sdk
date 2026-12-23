@@ -16,7 +16,7 @@ public class SwitchClusterPublicAccessRequest extends BaseBceRequest {
     /**
     * `true` 表示开启公网，`false` 表示关闭公网。
     */
-    private Boolean publicIpEnabled;
+    private Boolean publicAccessEnabled;
 
     public String getClusterId() {
         return clusterId;
@@ -27,12 +27,12 @@ public class SwitchClusterPublicAccessRequest extends BaseBceRequest {
         return this;
     }
 
-    public Boolean getPublicIpEnabled() {
-        return publicIpEnabled;
+    public Boolean getPublicAccessEnabled() {
+        return publicAccessEnabled;
     }
 
-    public SwitchClusterPublicAccessRequest setPublicIpEnabled(Boolean publicIpEnabled) {
-        this.publicIpEnabled = publicIpEnabled;
+    public SwitchClusterPublicAccessRequest setPublicAccessEnabled(Boolean publicAccessEnabled) {
+        this.publicAccessEnabled = publicAccessEnabled;
         return this;
     }
 

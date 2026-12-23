@@ -30,7 +30,7 @@ public class ExampleSwitchClusterPublicAccess {
         RabbitmqClient client = new RabbitmqClient(bceClientConfig);
         SwitchClusterPublicAccessRequest switchClusterPublicAccessRequest = new SwitchClusterPublicAccessRequest();
         switchClusterPublicAccessRequest.setClusterId("");
-        switchClusterPublicAccessRequest.setPublicIpEnabled(false);
+        switchClusterPublicAccessRequest.setPublicAccessEnabled(false);
         try {
             SwitchClusterPublicAccessResponse response = client.switchClusterPublicAccess(switchClusterPublicAccessRequest);
             System.out.println(response.toJsonString());

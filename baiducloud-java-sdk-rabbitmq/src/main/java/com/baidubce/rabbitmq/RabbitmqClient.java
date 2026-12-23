@@ -61,7 +61,7 @@ public class RabbitmqClient extends AbstractBceClient {
     private static final String CONSTANT_ACCESS_ENDPOINTS = "access-endpoints";
     private static final String CONSTANT_NODES = "nodes";
     private static final String CONSTANT_UPDATE_BROKER_NODE_TYPE = "update-broker-node-type";
-    private static final String CONSTANT_EIPS = "eips";
+    private static final String CONSTANT_PUBLIC_ACCESS = "public-access";
     private static final String CONSTANT_SWITCH = "switch";
     private static final String CONSTANT_OPERATIONS = "operations";
     private static final String CONSTANT_STOP = "stop";
@@ -295,7 +295,8 @@ public class RabbitmqClient extends AbstractBceClient {
      * @return SwitchClusterPublicAccessResponse
      */
     public SwitchClusterPublicAccessResponse switchClusterPublicAccess(SwitchClusterPublicAccessRequest request) {
-        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.PUT, VERSION_V2, CONSTANT_CLUSTERS, request.getClusterId(), CONSTANT_EIPS, CONSTANT_SWITCH);
+        InternalRequest internalRequest =
+                this.createRequest(request, HttpMethodName.PUT, VERSION_V2, CONSTANT_CLUSTERS, request.getClusterId(), CONSTANT_PUBLIC_ACCESS, CONSTANT_SWITCH);
         RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
         return invokeHttpClient(internalRequest, SwitchClusterPublicAccessResponse.class);
     }
