@@ -109,6 +109,12 @@ public class FinanceClient extends AbstractBceClient {
      */
     public QueryCostShareBillResponse queryCostShareBill(QueryCostShareBillRequest request) {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_BILL, CONSTANT_SHARE, CONSTANT_BILL);
+        if (request.getPageNo() != null) {
+            internalRequest.addParameter("pageNo", String.valueOf(request.getPageNo()));
+        }
+        if (request.getPageSize() != null) {
+            internalRequest.addParameter("pageSize", String.valueOf(request.getPageSize()));
+        }
         if (request.getMonth() != null) {
             internalRequest.addParameter("month", request.getMonth());
         }
@@ -136,12 +142,6 @@ public class FinanceClient extends AbstractBceClient {
         if (request.getDisplaySystemUnit() != null) {
             internalRequest.addParameter("displaySystemUnit", request.getDisplaySystemUnit());
         }
-        if (request.getPageNo() != null) {
-            internalRequest.addParameter("pageNo", String.valueOf(request.getPageNo()));
-        }
-        if (request.getPageSize() != null) {
-            internalRequest.addParameter("pageSize", String.valueOf(request.getPageSize()));
-        }
         return invokeHttpClient(internalRequest, QueryCostShareBillResponse.class);
     }
 
@@ -153,6 +153,12 @@ public class FinanceClient extends AbstractBceClient {
      */
     public QueryCostSplitBillResponse queryCostSplitBill(QueryCostSplitBillRequest request) {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_BILL, CONSTANT_COST, CONSTANT_SPLIT, CONSTANT_BILL, CONSTANT_LIST);
+        if (request.getPageNo() != null) {
+            internalRequest.addParameter("pageNo", String.valueOf(request.getPageNo()));
+        }
+        if (request.getPageSize() != null) {
+            internalRequest.addParameter("pageSize", String.valueOf(request.getPageSize()));
+        }
         if (request.getMonth() != null) {
             internalRequest.addParameter("month", request.getMonth());
         }
@@ -173,12 +179,6 @@ public class FinanceClient extends AbstractBceClient {
         }
         if (request.getInstanceId() != null) {
             internalRequest.addParameter("instanceId", request.getInstanceId());
-        }
-        if (request.getPageNo() != null) {
-            internalRequest.addParameter("pageNo", String.valueOf(request.getPageNo()));
-        }
-        if (request.getPageSize() != null) {
-            internalRequest.addParameter("pageSize", String.valueOf(request.getPageSize()));
         }
         return invokeHttpClient(internalRequest, QueryCostSplitBillResponse.class);
     }

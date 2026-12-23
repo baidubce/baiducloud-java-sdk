@@ -20,6 +20,8 @@ public class ExampleQueryCostShareBill {
 
         FinanceClient client = new FinanceClient(bceClientConfig);
         QueryCostShareBillRequest queryCostShareBillRequest = new QueryCostShareBillRequest();
+        queryCostShareBillRequest.setPageNo(0);
+        queryCostShareBillRequest.setPageSize(0);
         queryCostShareBillRequest.setMonth("");
         queryCostShareBillRequest.setStartDay("");
         queryCostShareBillRequest.setEndDay("");
@@ -29,8 +31,6 @@ public class ExampleQueryCostShareBill {
         queryCostShareBillRequest.setShowDeductPrice(false);
         queryCostShareBillRequest.setShowControversial(false);
         queryCostShareBillRequest.setDisplaySystemUnit("");
-        queryCostShareBillRequest.setPageNo(0);
-        queryCostShareBillRequest.setPageSize(0);
         try {
             QueryCostShareBillResponse response = client.queryCostShareBill(queryCostShareBillRequest);
             System.out.println(response.toJsonString());

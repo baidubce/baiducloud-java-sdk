@@ -20,6 +20,8 @@ public class ExampleQueryCostSplitBill {
 
         FinanceClient client = new FinanceClient(bceClientConfig);
         QueryCostSplitBillRequest queryCostSplitBillRequest = new QueryCostSplitBillRequest();
+        queryCostSplitBillRequest.setPageNo(0);
+        queryCostSplitBillRequest.setPageSize(0);
         queryCostSplitBillRequest.setMonth("");
         queryCostSplitBillRequest.setStartDay("");
         queryCostSplitBillRequest.setEndDay("");
@@ -27,8 +29,6 @@ public class ExampleQueryCostSplitBill {
         queryCostSplitBillRequest.setProductType("");
         queryCostSplitBillRequest.setServiceType("");
         queryCostSplitBillRequest.setInstanceId("");
-        queryCostSplitBillRequest.setPageNo(0);
-        queryCostSplitBillRequest.setPageSize(0);
         try {
             QueryCostSplitBillResponse response = client.queryCostSplitBill(queryCostSplitBillRequest);
             System.out.println(response.toJsonString());

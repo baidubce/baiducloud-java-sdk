@@ -94,6 +94,8 @@ public class FinanceClientTest {
     @Test
     public void queryCostShareBillTest() {
         QueryCostShareBillRequest queryCostShareBillRequest = new QueryCostShareBillRequest();
+        queryCostShareBillRequest.setPageNo(0);
+        queryCostShareBillRequest.setPageSize(0);
         queryCostShareBillRequest.setMonth("");
         queryCostShareBillRequest.setStartDay("");
         queryCostShareBillRequest.setEndDay("");
@@ -103,8 +105,6 @@ public class FinanceClientTest {
         queryCostShareBillRequest.setShowDeductPrice(false);
         queryCostShareBillRequest.setShowControversial(false);
         queryCostShareBillRequest.setDisplaySystemUnit("");
-        queryCostShareBillRequest.setPageNo(0);
-        queryCostShareBillRequest.setPageSize(0);
         QueryCostShareBillResponse response = financeClient.queryCostShareBill(queryCostShareBillRequest);
         System.out.println(response);
     }
@@ -115,6 +115,8 @@ public class FinanceClientTest {
     @Test
     public void queryCostSplitBillTest() {
         QueryCostSplitBillRequest queryCostSplitBillRequest = new QueryCostSplitBillRequest();
+        queryCostSplitBillRequest.setPageNo(0);
+        queryCostSplitBillRequest.setPageSize(0);
         queryCostSplitBillRequest.setMonth("");
         queryCostSplitBillRequest.setStartDay("");
         queryCostSplitBillRequest.setEndDay("");
@@ -122,8 +124,6 @@ public class FinanceClientTest {
         queryCostSplitBillRequest.setProductType("");
         queryCostSplitBillRequest.setServiceType("");
         queryCostSplitBillRequest.setInstanceId("");
-        queryCostSplitBillRequest.setPageNo(0);
-        queryCostSplitBillRequest.setPageSize(0);
         QueryCostSplitBillResponse response = financeClient.queryCostSplitBill(queryCostSplitBillRequest);
         System.out.println(response);
     }
