@@ -18,17 +18,34 @@ import com.baidubce.common.BaseBceResponse;
 import com.baidubce.finance.models.CreateRenewResourceRuleRequest;
 import com.baidubce.finance.models.GetRenewResourceListRequest;
 import com.baidubce.finance.models.GetRenewResourceListResponse;
+import com.baidubce.finance.models.QueryChargeItemBillRequest;
+import com.baidubce.finance.models.QueryChargeItemBillResponse;
+import com.baidubce.finance.models.QueryCostShareBillRequest;
+import com.baidubce.finance.models.QueryCostShareBillResponse;
+import com.baidubce.finance.models.QueryCostSplitBillRequest;
+import com.baidubce.finance.models.QueryCostSplitBillResponse;
+import com.baidubce.finance.models.QueryMonthlyProductBillRequest;
+import com.baidubce.finance.models.QueryMonthlyProductBillResponse;
+import com.baidubce.finance.models.QueryResourceMonthBillRequest;
+import com.baidubce.finance.models.QueryResourceMonthBillResponse;
 
 public class FinanceClient extends AbstractBceClient {
 
     private static final String[] HEADERS_TO_SIGN = {"host", "x-bce-date"};
 
     private static final String VERSION_V1 = "v1";
-    private static final String CONSTANT_RENEW = "renew";
+    private static final String CONSTANT_BILL = "bill";
+    private static final String CONSTANT_SHARE = "share";
     private static final String CONSTANT_RESOURCE = "resource";
+    private static final String CONSTANT_MONTH = "month";
+    private static final String CONSTANT_RENEW = "renew";
     private static final String CONSTANT_LIST = "list";
+    private static final String CONSTANT_SUMMARY = "summary";
+    private static final String CONSTANT_COST = "cost";
+    private static final String CONSTANT_SPLIT = "split";
     private static final String CONSTANT_RULE = "rule";
     private static final String CONSTANT_CREATE = "create";
+    private static final String CONSTANT_CHARGEITEM = "chargeitem";
 
     /**
     * Responsible for handling httpResponses from all service calls.
@@ -70,6 +87,176 @@ public class FinanceClient extends AbstractBceClient {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, VERSION_V1, CONSTANT_RENEW, CONSTANT_RESOURCE, CONSTANT_LIST);
         RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
         return invokeHttpClient(internalRequest, GetRenewResourceListResponse.class);
+    }
+
+    /**
+     * queryChargeItemBill
+     * 
+     * @param request 入参结构体
+     * @return QueryChargeItemBillResponse
+     */
+    public QueryChargeItemBillResponse queryChargeItemBill(QueryChargeItemBillRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, VERSION_V1, CONSTANT_BILL, CONSTANT_RESOURCE, CONSTANT_CHARGEITEM);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, QueryChargeItemBillResponse.class);
+    }
+
+    /**
+     * queryCostShareBill
+     * 
+     * @param request 入参结构体
+     * @return QueryCostShareBillResponse
+     */
+    public QueryCostShareBillResponse queryCostShareBill(QueryCostShareBillRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_BILL, CONSTANT_SHARE, CONSTANT_BILL);
+        if (request.getMonth() != null) {
+            internalRequest.addParameter("month", request.getMonth());
+        }
+        if (request.getStartDay() != null) {
+            internalRequest.addParameter("startDay", request.getStartDay());
+        }
+        if (request.getEndDay() != null) {
+            internalRequest.addParameter("endDay", request.getEndDay());
+        }
+        if (request.getQueryAccountId() != null) {
+            internalRequest.addParameter("queryAccountId", request.getQueryAccountId());
+        }
+        if (request.getProductType() != null) {
+            internalRequest.addParameter("productType", request.getProductType());
+        }
+        if (request.getServiceType() != null) {
+            internalRequest.addParameter("serviceType", request.getServiceType());
+        }
+        if (request.getShowDeductPrice() != null) {
+            internalRequest.addParameter("showDeductPrice", String.valueOf(request.getShowDeductPrice()));
+        }
+        if (request.getShowControversial() != null) {
+            internalRequest.addParameter("showControversial", String.valueOf(request.getShowControversial()));
+        }
+        if (request.getDisplaySystemUnit() != null) {
+            internalRequest.addParameter("displaySystemUnit", request.getDisplaySystemUnit());
+        }
+        if (request.getPageNo() != null) {
+            internalRequest.addParameter("pageNo", String.valueOf(request.getPageNo()));
+        }
+        if (request.getPageSize() != null) {
+            internalRequest.addParameter("pageSize", String.valueOf(request.getPageSize()));
+        }
+        return invokeHttpClient(internalRequest, QueryCostShareBillResponse.class);
+    }
+
+    /**
+     * queryCostSplitBill
+     * 
+     * @param request 入参结构体
+     * @return QueryCostSplitBillResponse
+     */
+    public QueryCostSplitBillResponse queryCostSplitBill(QueryCostSplitBillRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_BILL, CONSTANT_COST, CONSTANT_SPLIT, CONSTANT_BILL, CONSTANT_LIST);
+        if (request.getMonth() != null) {
+            internalRequest.addParameter("month", request.getMonth());
+        }
+        if (request.getStartDay() != null) {
+            internalRequest.addParameter("startDay", request.getStartDay());
+        }
+        if (request.getEndDay() != null) {
+            internalRequest.addParameter("endDay", request.getEndDay());
+        }
+        if (request.getQueryAccountId() != null) {
+            internalRequest.addParameter("queryAccountId", request.getQueryAccountId());
+        }
+        if (request.getProductType() != null) {
+            internalRequest.addParameter("productType", request.getProductType());
+        }
+        if (request.getServiceType() != null) {
+            internalRequest.addParameter("serviceType", request.getServiceType());
+        }
+        if (request.getInstanceId() != null) {
+            internalRequest.addParameter("instanceId", request.getInstanceId());
+        }
+        if (request.getPageNo() != null) {
+            internalRequest.addParameter("pageNo", String.valueOf(request.getPageNo()));
+        }
+        if (request.getPageSize() != null) {
+            internalRequest.addParameter("pageSize", String.valueOf(request.getPageSize()));
+        }
+        return invokeHttpClient(internalRequest, QueryCostSplitBillResponse.class);
+    }
+
+    /**
+     * queryMonthlyProductBill
+     * 
+     * @param request 入参结构体
+     * @return QueryMonthlyProductBillResponse
+     */
+    public QueryMonthlyProductBillResponse queryMonthlyProductBill(QueryMonthlyProductBillRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_BILL, CONSTANT_MONTH, CONSTANT_SUMMARY);
+        if (request.getBillMonth() != null) {
+            internalRequest.addParameter("billMonth", request.getBillMonth());
+        }
+        if (request.getStartDay() != null) {
+            internalRequest.addParameter("startDay", request.getStartDay());
+        }
+        if (request.getEndDay() != null) {
+            internalRequest.addParameter("endDay", request.getEndDay());
+        }
+        if (request.getServiceType() != null) {
+            internalRequest.addParameter("serviceType", request.getServiceType());
+        }
+        if (request.getProductType() != null) {
+            internalRequest.addParameter("productType", request.getProductType());
+        }
+        if (request.getQueryAccountId() != null) {
+            internalRequest.addParameter("queryAccountId", request.getQueryAccountId());
+        }
+        return invokeHttpClient(internalRequest, QueryMonthlyProductBillResponse.class);
+    }
+
+    /**
+     * queryResourceMonthBill
+     * 
+     * @param request 入参结构体
+     * @return QueryResourceMonthBillResponse
+     */
+    public QueryResourceMonthBillResponse queryResourceMonthBill(QueryResourceMonthBillRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_BILL, CONSTANT_RESOURCE, CONSTANT_MONTH);
+        if (request.getProductType() != null) {
+            internalRequest.addParameter("productType", request.getProductType());
+        }
+        if (request.getMonth() != null) {
+            internalRequest.addParameter("month", request.getMonth());
+        }
+        if (request.getBeginTime() != null) {
+            internalRequest.addParameter("beginTime", request.getBeginTime());
+        }
+        if (request.getEndTime() != null) {
+            internalRequest.addParameter("endTime", request.getEndTime());
+        }
+        if (request.getGranularity() != null) {
+            internalRequest.addParameter("granularity", request.getGranularity());
+        }
+        if (request.getServiceType() != null) {
+            internalRequest.addParameter("serviceType", request.getServiceType());
+        }
+        if (request.getInstanceId() != null) {
+            internalRequest.addParameter("instanceId", request.getInstanceId());
+        }
+        if (request.getQueryAccountId() != null) {
+            internalRequest.addParameter("queryAccountId", request.getQueryAccountId());
+        }
+        if (request.getShowControversial() != null) {
+            internalRequest.addParameter("showControversial", String.valueOf(request.getShowControversial()));
+        }
+        if (request.getDisplaySystemUnit() != null) {
+            internalRequest.addParameter("displaySystemUnit", request.getDisplaySystemUnit());
+        }
+        if (request.getPageNo() != null) {
+            internalRequest.addParameter("pageNo", String.valueOf(request.getPageNo()));
+        }
+        if (request.getPageSize() != null) {
+            internalRequest.addParameter("pageSize", String.valueOf(request.getPageSize()));
+        }
+        return invokeHttpClient(internalRequest, QueryResourceMonthBillResponse.class);
     }
 
     /**
