@@ -14,7 +14,7 @@ public class SwitchClusterPublicAccessRequest extends BaseBceRequest {
     private String clusterId;
 
     /**
-    * `true` 表示开启公网，`false` 表示关闭公网。
+    * 是否开启公网访问。`true` 表示开启，`false` 表示关闭。
     */
     private Boolean publicAccessEnabled;
 

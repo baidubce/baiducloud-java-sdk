@@ -7,15 +7,15 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 public class GetOperationResponse extends BaseBceResponse {
 
     /**
-    * 操作详情。
+    * operation
     */
-    private Object operation;
+    private OperationDetail operation;
 
-    public Object getOperation() {
+    public OperationDetail getOperation() {
         return operation;
     }
 
-    public GetOperationResponse setOperation(Object operation) {
+    public GetOperationResponse setOperation(OperationDetail operation) {
         this.operation = operation;
         return this;
     }

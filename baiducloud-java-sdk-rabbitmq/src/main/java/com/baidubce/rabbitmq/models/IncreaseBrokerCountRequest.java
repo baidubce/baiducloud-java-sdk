@@ -15,17 +15,17 @@ public class IncreaseBrokerCountRequest extends BaseBceRequest {
     private String clusterId;
 
     /**
-    * 扩容后的节点总数。必须为大于当前节点数的奇数，取值范围以当前地域的配置为准。
+    * 扩容后的节点总数，须为大于当前节点数的奇数。可选范围以当前地域为准。
     */
     private Integer numberOfBrokerNodes;
 
     /**
-    * 代金券 ID 列表。若使用代金券，请指定可用于本次变更的代金券。
+    * 本次变更使用的代金券 ID 列表。不使用代金券时可省略。
     */
     private List<String> couponIds;
 
     /**
-    * 是否自动支付。默认为 `false`。如需手动支付，请及时完成订单支付。
+    * 是否自动支付本次预付费变更订单，默认值为 `false`。如有待支付金额且未开启自动支付，请及时完成支付。
     */
     private Boolean isAutoPay;
 

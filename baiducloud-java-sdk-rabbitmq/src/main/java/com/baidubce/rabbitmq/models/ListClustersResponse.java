@@ -8,29 +8,29 @@ import java.util.List;
 public class ListClustersResponse extends BaseBceResponse {
 
     /**
-    * 请求中传入的起始集群 ID。首次查询未传入时省略。
+    * 本次请求传入的分页游标。请求中省略 `marker` 时不返回。
     */
     private String marker;
 
     /**
-    * 是否还有下一页。`true` 表示有下一页，`false` 表示已到末页。
+    * 是否还有下一页。为 `false` 时结束翻页。
     */
     private Boolean isTruncated;
 
     /**
-    * 下一页第一条记录的集群 ID。仅在 `isTruncated` 为 `true` 时返回。
+    * 下一页的分页游标，仅在 `isTruncated` 为 `true` 时返回。
     */
     private String nextMarker;
 
     /**
-    * 本次查询的每页数量上限。当前页实际返回数量为 `clusters` 数组长度。
+    * 本次请求指定的每页数量上限，未指定时为 `1000`。
     */
     private Integer maxKeys;
 
     /**
-    * 当前页的集群列表，每个元素的字段如下表所示。
+    * 当前页的集群列表。没有匹配的集群时返回空数组。
     */
-    private List<Object> clusters;
+    private List<Cluster> clusters;
 
     public String getMarker() {
         return marker;
@@ -68,11 +68,11 @@ public class ListClustersResponse extends BaseBceResponse {
         return this;
     }
 
-    public List<Object> getClusters() {
+    public List<Cluster> getClusters() {
         return clusters;
     }
 
-    public ListClustersResponse setClusters(List<Object> clusters) {
+    public ListClustersResponse setClusters(List<Cluster> clusters) {
         this.clusters = clusters;
         return this;
     }

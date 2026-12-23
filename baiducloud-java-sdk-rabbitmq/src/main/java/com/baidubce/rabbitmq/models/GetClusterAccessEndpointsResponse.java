@@ -8,15 +8,15 @@ import java.util.List;
 public class GetClusterAccessEndpointsResponse extends BaseBceResponse {
 
     /**
-    * 集群的接入点列表。新建集群尚未生成认证信息时返回空数组。
+    * 集群的接入点列表。新建集群的接入点尚未就绪时，可能返回空数组，请稍后重试。
     */
-    private List<Object> accessEndpoints;
+    private List<AccessEndpoint> accessEndpoints;
 
-    public List<Object> getAccessEndpoints() {
+    public List<AccessEndpoint> getAccessEndpoints() {
         return accessEndpoints;
     }
 
-    public GetClusterAccessEndpointsResponse setAccessEndpoints(List<Object> accessEndpoints) {
+    public GetClusterAccessEndpointsResponse setAccessEndpoints(List<AccessEndpoint> accessEndpoints) {
         this.accessEndpoints = accessEndpoints;
         return this;
     }

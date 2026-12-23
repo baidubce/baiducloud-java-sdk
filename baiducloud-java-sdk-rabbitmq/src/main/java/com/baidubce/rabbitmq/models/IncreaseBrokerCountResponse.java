@@ -12,7 +12,7 @@ public class IncreaseBrokerCountResponse extends BaseBceResponse {
     private String clusterId;
 
     /**
-    * 扩节点任务的 ID。可传给[获取任务详情](../任务管理/获取任务详情.md)查询进度。
+    * 增加节点数量的任务 ID。可用此 ID 调用「获取任务详情」查询进度。
     */
     private String actionId;
 

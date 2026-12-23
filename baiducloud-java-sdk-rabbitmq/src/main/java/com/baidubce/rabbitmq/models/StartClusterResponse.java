@@ -12,7 +12,7 @@ public class StartClusterResponse extends BaseBceResponse {
     private String clusterId;
 
     /**
-    * 启动任务的 ID。可传给[获取任务详情](../任务管理/获取任务详情.md)查询进度。
+    * 启动任务的 ID。可用此 ID 调用「获取任务详情」查询进度。
     */
     private String actionId;
 

@@ -7,15 +7,15 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 public class GetActionResponse extends BaseBceResponse {
 
     /**
-    * 指定任务的详情。
+    * action
     */
-    private Object action;
+    private Action action;
 
-    public Object getAction() {
+    public Action getAction() {
         return action;
     }
 
-    public GetActionResponse setAction(Object action) {
+    public GetActionResponse setAction(Action action) {
         this.action = action;
         return this;
     }

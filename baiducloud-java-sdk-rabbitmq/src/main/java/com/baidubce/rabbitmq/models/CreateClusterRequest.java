@@ -3,7 +3,6 @@ package com.baidubce.rabbitmq.models;
 import com.baidubce.common.BaseBceRequest;
 import java.util.List;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class CreateClusterRequest extends BaseBceRequest {
@@ -24,31 +23,19 @@ public class CreateClusterRequest extends BaseBceRequest {
     private String mode;
 
     /**
-    * 集群类型。当前仅支持 `PROVISIONED`，默认值为 `PROVISIONED`。
+    * 集群类型，当前仅支持 `PROVISIONED`，可省略。
     */
     private String type;
 
     /**
-    * 集群配置，详见下表。
+    * provisioned
     */
-    private Object provisioned;
+    private Provisioned provisioned;
 
     /**
-    * 绑定到集群的标签列表。每个标签必须同时包含 `tagKey` 和 `tagValue`。
+    * 要绑定的标签列表。每个标签都必须提供 `tagKey` 和 `tagValue`。
     */
-    private List<Object> tags;
-
-    /**
-    * 标签键。传入标签时必填，不能为空字符串或仅包含空白字符。
-    */
-    @JsonProperty("tags[].tagKey")
-    private String tagsTagKey;
-
-    /**
-    * 标签值。传入标签时必填，允许空字符串，不能为 `null`。
-    */
-    @JsonProperty("tags[].tagValue")
-    private String tagsTagValue;
+    private List<Tag> tags;
 
     public String getName() {
         return name;
@@ -86,39 +73,21 @@ public class CreateClusterRequest extends BaseBceRequest {
         return this;
     }
 
-    public Object getProvisioned() {
+    public Provisioned getProvisioned() {
         return provisioned;
     }
 
-    public CreateClusterRequest setProvisioned(Object provisioned) {
+    public CreateClusterRequest setProvisioned(Provisioned provisioned) {
         this.provisioned = provisioned;
         return this;
     }
 
-    public List<Object> getTags() {
+    public List<Tag> getTags() {
         return tags;
     }
 
-    public CreateClusterRequest setTags(List<Object> tags) {
+    public CreateClusterRequest setTags(List<Tag> tags) {
         this.tags = tags;
-        return this;
-    }
-
-    public String getTagsTagKey() {
-        return tagsTagKey;
-    }
-
-    public CreateClusterRequest setTagsTagKey(String tagsTagKey) {
-        this.tagsTagKey = tagsTagKey;
-        return this;
-    }
-
-    public String getTagsTagValue() {
-        return tagsTagValue;
-    }
-
-    public CreateClusterRequest setTagsTagValue(String tagsTagValue) {
-        this.tagsTagValue = tagsTagValue;
         return this;
     }
 

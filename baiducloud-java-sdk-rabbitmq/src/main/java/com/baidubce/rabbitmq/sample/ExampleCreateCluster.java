@@ -5,6 +5,8 @@ import com.baidubce.BceClientException;
 import com.baidubce.auth.BceApiKeyCredentials;
 import com.baidubce.rabbitmq.RabbitmqClient;
 import com.baidubce.rabbitmq.models.CreateClusterRequest;
+import com.baidubce.rabbitmq.models.Billing;
+import com.baidubce.rabbitmq.models.Provisioned;
 import com.baidubce.rabbitmq.models.CreateClusterResponse;
 import java.util.ArrayList;
 
@@ -29,15 +31,38 @@ public class ExampleCreateCluster {
         bceClientConfig.setCredentials(new BceApiKeyCredentials(apiKey));
 
         RabbitmqClient client = new RabbitmqClient(bceClientConfig);
+        Provisioned provisioned = new Provisioned();
+        provisioned.setRabbitmqVersion("");
+        provisioned.setVpcId("");
+        provisioned.setSubnetIds(new ArrayList<>());
+        provisioned.setSecurityGroupIds(new ArrayList<>());
+        provisioned.setNodeType("");
+        provisioned.setNumberOfBrokerNodes(0);
+        provisioned.setDeploySetEnabled(false);
+        provisioned.setStorageType("");
+        provisioned.setStorageSize(0);
+        provisioned.setPublicAccessEnabled(false);
+        provisioned.setEncryptionInTransit(new ArrayList<>());
+        provisioned.setAdminPassword("");
+        Billing billing = new Billing();
+        billing.setPayment("");
+        billing.setTimeLength(0);
+        billing.setTimeUnit("");
+        billing.setAutoRenewEnabled(false);
+        billing.setAutoRenewTimeLength(0);
+        billing.setAutoRenewTimeUnit("");
+        billing.setCouponIds(new ArrayList<>());
+        billing.setIsAutoPay(false);
+
+        provisioned.setBilling(billing);
+
         CreateClusterRequest createClusterRequest = new CreateClusterRequest();
         createClusterRequest.setName("");
         createClusterRequest.setDescription("");
         createClusterRequest.setMode("");
         createClusterRequest.setType("");
-        createClusterRequest.setProvisioned(null);
+        createClusterRequest.setProvisioned(provisioned);
         createClusterRequest.setTags(new ArrayList<>());
-        createClusterRequest.setTagsTagKey("");
-        createClusterRequest.setTagsTagValue("");
         try {
             CreateClusterResponse response = client.createCluster(createClusterRequest);
             System.out.println(response.toJsonString());

@@ -7,15 +7,15 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 public class GetClusterDetailResponse extends BaseBceResponse {
 
     /**
-    * 集群详情。部分可选字段在没有对应信息时省略。
+    * cluster
     */
-    private Object cluster;
+    private ClusterDetail cluster;
 
-    public Object getCluster() {
+    public ClusterDetail getCluster() {
         return cluster;
     }
 
-    public GetClusterDetailResponse setCluster(Object cluster) {
+    public GetClusterDetailResponse setCluster(ClusterDetail cluster) {
         this.cluster = cluster;
         return this;
     }

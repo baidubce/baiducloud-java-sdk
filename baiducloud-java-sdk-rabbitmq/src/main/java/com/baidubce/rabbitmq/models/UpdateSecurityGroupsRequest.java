@@ -15,7 +15,7 @@ public class UpdateSecurityGroupsRequest extends BaseBceRequest {
     private String clusterId;
 
     /**
-    * 变更后的完整安全组 ID 列表。每个 ID 由 `g-` 和 12 位英文字母或数字组成。列表不能为空，不能有空值或重复 ID，且安全组集合需要与当前集合不同。
+    * 更新后要绑定的全部安全组 ID，可在 VPC 控制台查询。请选择集群所在 VPC 下的安全组。列表不能为空，不能包含空值或重复的 ID。
     */
     private List<String> securityGroupIds;
 

@@ -78,8 +78,6 @@ public class RabbitmqClientTest {
         createClusterRequest.setType("");
         createClusterRequest.setProvisioned(null);
         createClusterRequest.setTags(new ArrayList<>());
-        createClusterRequest.setTagsTagKey("");
-        createClusterRequest.setTagsTagValue("");
         CreateClusterResponse response = rabbitmqClient.createCluster(createClusterRequest);
         System.out.println(response);
     }

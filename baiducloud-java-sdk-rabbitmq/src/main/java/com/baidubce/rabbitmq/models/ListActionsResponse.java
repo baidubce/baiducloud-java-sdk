@@ -8,29 +8,29 @@ import java.util.List;
 public class ListActionsResponse extends BaseBceResponse {
 
     /**
-    * 本页起始任务 ID。首个请求省略 `marker` 时，此字段不返回。
+    * 本次请求传入的分页游标。请求中省略 `marker` 时不返回。
     */
     private String marker;
 
     /**
-    * 是否还有下一页。
+    * 是否还有下一页。为 `false` 时结束翻页。
     */
     private Boolean isTruncated;
 
     /**
-    * 下一页第一条记录的任务 ID，仅在 `isTruncated` 为 `true` 时返回。
+    * 下一页的分页游标，仅在 `isTruncated` 为 `true` 时返回。
     */
     private String nextMarker;
 
     /**
-    * 本次请求的每页数量上限。
+    * 本次请求指定的每页数量上限，未指定时为 `1000`。
     */
     private Integer maxKeys;
 
     /**
     * 当前页的任务列表。没有匹配的记录时返回空数组。
     */
-    private List<Object> actions;
+    private List<Action> actions;
 
     public String getMarker() {
         return marker;
@@ -68,11 +68,11 @@ public class ListActionsResponse extends BaseBceResponse {
         return this;
     }
 
-    public List<Object> getActions() {
+    public List<Action> getActions() {
         return actions;
     }
 
-    public ListActionsResponse setActions(List<Object> actions) {
+    public ListActionsResponse setActions(List<Action> actions) {
         this.actions = actions;
         return this;
     }

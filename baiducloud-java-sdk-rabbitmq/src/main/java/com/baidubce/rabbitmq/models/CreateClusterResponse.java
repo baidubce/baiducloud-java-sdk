@@ -7,7 +7,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 public class CreateClusterResponse extends BaseBceResponse {
 
     /**
-    * 新创建的集群 ID。可调用[获取集群详情](获取集群详情.md)查看部署进度。
+    * 新创建的集群 ID。可调用「获取集群详情」查看部署进度。
     */
     private String clusterId;
 
