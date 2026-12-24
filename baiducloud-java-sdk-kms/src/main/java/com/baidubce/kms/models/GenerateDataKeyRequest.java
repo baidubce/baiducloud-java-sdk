@@ -2,27 +2,23 @@ package com.baidubce.kms.models;
 
 import com.baidubce.common.BaseBceRequest;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class GenerateDataKeyRequest extends BaseBceRequest {
 
     /**
-     * CMK ID。
-     */
-    @JsonProperty("keyId")
+    * CMK ID。
+    */
     private String keyId;
 
     /**
-     * 数据密钥规格；官网列出 {@code AES_128}、{@code AES_256}。
-     */
-    @JsonProperty("keySpec")
+    * 数据密钥规格；官网列出 `AES_128`、`AES_256`。
+    */
     private String keySpec;
 
     /**
-     * 数据密钥字节数；与 {@code keySpec} 同时指定时以此字段为准。
-     */
-    @JsonProperty("numberOfBytes")
+    * 数据密钥字节数；与 `keySpec` 同时指定时以此字段为准。
+    */
     private Integer numberOfBytes;
 
     public String getKeyId() {
@@ -51,4 +47,5 @@ public class GenerateDataKeyRequest extends BaseBceRequest {
         this.numberOfBytes = numberOfBytes;
         return this;
     }
+
 }

@@ -2,21 +2,18 @@ package com.baidubce.kms.models;
 
 import com.baidubce.common.BaseBceResponse;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class ScheduleKeyDeletionResponse extends BaseBceResponse {
 
     /**
-     * CMK ID。
-     */
-    @JsonProperty("keyId")
+    * CMK ID。
+    */
     private String keyId;
 
     /**
-     * 计划删除的具体时间。
-     */
-    @JsonProperty("deletionDate")
+    * 计划删除的具体时间。
+    */
     private String deletionDate;
 
     public String getKeyId() {
@@ -36,4 +33,10 @@ public class ScheduleKeyDeletionResponse extends BaseBceResponse {
         this.deletionDate = deletionDate;
         return this;
     }
+
+    @Override
+    public String toString() {
+        return "ScheduleKeyDeletionResponse{" + "keyId=" + keyId + "\n" + "deletionDate=" + deletionDate + "\n" + "}";
+    }
+
 }

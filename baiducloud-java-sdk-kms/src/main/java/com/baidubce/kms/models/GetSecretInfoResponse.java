@@ -9,104 +9,122 @@ import java.util.List;
 public class GetSecretInfoResponse extends BaseBceResponse {
 
     /**
-     * 凭据 ID。
-     */
+    * 凭据 ID。
+    */
     @JsonProperty("SecretId")
     private String secretId;
 
     /**
-     * 凭据名称。
-     */
+    * 凭据名称。
+    */
     @JsonProperty("SecretName")
     private String secretName;
 
     /**
-     * {@code Generic}、{@code RDS} 或 {@code BCC}。
-     */
+    * `Generic`、`RDS` 或 `BCC`。
+    */
     @JsonProperty("SecretType")
     private String secretType;
 
     /**
-     * {@code Enabled}、{@code Disabled} 或 {@code PendingDeletion}。
-     */
+    * `Enabled`、`Disabled` 或 `PendingDeletion`。
+    */
     @JsonProperty("SecretStatus")
     private String secretStatus;
 
     /**
-     * 密钥 ID；空字符串表示系统托管密钥。
-     */
+    * 密钥 ID；空字符串表示系统托管密钥。
+    */
     @JsonProperty("KmsKeyId")
     private String kmsKeyId;
 
     /**
-     * 凭据描述。
-     */
+    * 凭据描述。
+    */
     @JsonProperty("Description")
     private String description;
 
     /**
-     * 创建时间。
-     */
+    * 创建时间。
+    */
     @JsonProperty("CreateTime")
     private String createTime;
 
     /**
-     * 最近更新时间。
-     */
+    * 最近更新时间。
+    */
     @JsonProperty("UpdateTime")
     private String updateTime;
 
     /**
-     * 最近一次轮转时间；官网示例未轮转时为 {@code -}。
-     */
+    * 最近一次轮转时间；官网示例未轮转时为 `-`。
+    */
     @JsonProperty("PrevRotateTime")
     private String prevRotateTime;
 
     /**
-     * 关联的 BCC 实例 ID，BCC 类型时返回。
-     */
+    * 关联的 BCC 实例 ID，BCC 类型时返回。
+    */
     @JsonProperty("BccInstanceId")
     private String bccInstanceId;
 
     /**
-     * 关联的 RDS 实例 ID，RDS 类型时返回。
-     */
+    * 关联的 RDS 实例 ID，RDS 类型时返回。
+    */
     @JsonProperty("RdsInstanceId")
     private String rdsInstanceId;
 
     /**
-     * 账号模式：{@code 0} 不区分、{@code 1} 单账号、{@code 2} 双账号。
-     */
+    * 账号模式：`0` 不区分、`1` 单账号、`2` 双账号。
+    */
     @JsonProperty("AccountMode")
     private Integer accountMode;
 
     /**
-     * 通用凭据版本列表。
-     */
+    * 通用凭据版本列表。
+    */
     @JsonProperty("GenericSecretList")
-    private List<GenericSecretInfo> genericSecretList;
+    private List<Object> genericSecretList;
 
     /**
-     * BCC 凭据列表。
-     */
+    * 通用凭据版本。
+    */
+    @JsonProperty("GenericSecretList[].version")
+    private String genericSecretListVersion;
+
+    /**
+    * `Current`（当前）、`Previous`（上一版本）或 `-`（其他）。
+    */
+    @JsonProperty("GenericSecretList[].status")
+    private String genericSecretListStatus;
+
+    /**
+    * 该版本的创建时间。
+    */
+    @JsonProperty("GenericSecretList[].createTime")
+    private String genericSecretListCreateTime;
+
+    /**
+    * BCC 凭据列表。
+    */
     @JsonProperty("BccSecretList")
     private List<String> bccSecretList;
 
     /**
-     * RDS 凭据列表。
-     */
+    * RDS 凭据列表。
+    */
     @JsonProperty("RdsSecretList")
     private List<String> rdsSecretList;
 
     /**
-     * 轮转开关；此字段见官网响应示例，未列入官网参数表。
-     */
+    * 轮转开关；此字段见官网响应示例，未列入官网参数表。
+    */
     @JsonProperty("RotateEnabled")
     private Boolean rotateEnabled;
 
     /**
-     * 轮转周期；此字段见官网响应示例，未列入官网参数表。
-     */
+    * 轮转周期；此字段见官网响应示例，未列入官网参数表。
+    */
     @JsonProperty("RotateInterval")
     private Integer rotateInterval;
 
@@ -218,12 +236,39 @@ public class GetSecretInfoResponse extends BaseBceResponse {
         return this;
     }
 
-    public List<GenericSecretInfo> getGenericSecretList() {
+    public List<Object> getGenericSecretList() {
         return genericSecretList;
     }
 
-    public GetSecretInfoResponse setGenericSecretList(List<GenericSecretInfo> genericSecretList) {
+    public GetSecretInfoResponse setGenericSecretList(List<Object> genericSecretList) {
         this.genericSecretList = genericSecretList;
+        return this;
+    }
+
+    public String getGenericSecretListVersion() {
+        return genericSecretListVersion;
+    }
+
+    public GetSecretInfoResponse setGenericSecretListVersion(String genericSecretListVersion) {
+        this.genericSecretListVersion = genericSecretListVersion;
+        return this;
+    }
+
+    public String getGenericSecretListStatus() {
+        return genericSecretListStatus;
+    }
+
+    public GetSecretInfoResponse setGenericSecretListStatus(String genericSecretListStatus) {
+        this.genericSecretListStatus = genericSecretListStatus;
+        return this;
+    }
+
+    public String getGenericSecretListCreateTime() {
+        return genericSecretListCreateTime;
+    }
+
+    public GetSecretInfoResponse setGenericSecretListCreateTime(String genericSecretListCreateTime) {
+        this.genericSecretListCreateTime = genericSecretListCreateTime;
         return this;
     }
 
@@ -262,4 +307,15 @@ public class GetSecretInfoResponse extends BaseBceResponse {
         this.rotateInterval = rotateInterval;
         return this;
     }
+
+    @Override
+    public String toString() {
+        return "GetSecretInfoResponse{" + "secretId=" + secretId + "\n" + "secretName=" + secretName + "\n" + "secretType=" + secretType + "\n" + "secretStatus=" + secretStatus
+                + "\n" + "kmsKeyId=" + kmsKeyId + "\n" + "description=" + description + "\n" + "createTime=" + createTime + "\n" + "updateTime=" + updateTime + "\n"
+                + "prevRotateTime=" + prevRotateTime + "\n" + "bccInstanceId=" + bccInstanceId + "\n" + "rdsInstanceId=" + rdsInstanceId + "\n" + "accountMode=" + accountMode
+                + "\n" + "genericSecretList=" + genericSecretList + "\n" + "genericSecretListVersion=" + genericSecretListVersion + "\n" + "genericSecretListStatus="
+                + genericSecretListStatus + "\n" + "genericSecretListCreateTime=" + genericSecretListCreateTime + "\n" + "bccSecretList=" + bccSecretList + "\n" + "rdsSecretList="
+                + rdsSecretList + "\n" + "rotateEnabled=" + rotateEnabled + "\n" + "rotateInterval=" + rotateInterval + "\n" + "}";
+    }
+
 }

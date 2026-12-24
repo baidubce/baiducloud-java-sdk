@@ -2,27 +2,23 @@ package com.baidubce.kms.models;
 
 import com.baidubce.common.BaseBceResponse;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class GenerateDataKeyResponse extends BaseBceResponse {
 
     /**
-     * CMK ID。
-     */
-    @JsonProperty("keyId")
+    * CMK ID。
+    */
     private String keyId;
 
     /**
-     * 数据密钥明文，Base64 编码。
-     */
-    @JsonProperty("plaintext")
+    * 数据密钥明文，Base64 编码。
+    */
     private String plaintext;
 
     /**
-     * 数据密钥密文，Base64 编码。官网参数表将此字段标成 Integer，但示例和语义均为 Base64 密文字符串。
-     */
-    @JsonProperty("ciphertext")
+    * 数据密钥密文，Base64 编码。官网参数表将此字段标成 Integer，但示例和语义均为 Base64 密文字符串。
+    */
     private String ciphertext;
 
     public String getKeyId() {
@@ -51,4 +47,10 @@ public class GenerateDataKeyResponse extends BaseBceResponse {
         this.ciphertext = ciphertext;
         return this;
     }
+
+    @Override
+    public String toString() {
+        return "GenerateDataKeyResponse{" + "keyId=" + keyId + "\n" + "plaintext=" + plaintext + "\n" + "ciphertext=" + ciphertext + "\n" + "}";
+    }
+
 }

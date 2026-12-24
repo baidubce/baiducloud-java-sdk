@@ -1,17 +1,34 @@
 package com.baidubce.kms.sample;
 
+import com.baidubce.BceClientConfiguration;
+import com.baidubce.BceClientException;
+import com.baidubce.auth.DefaultBceCredentials;
+import com.baidubce.kms.KmsClient;
 import com.baidubce.kms.models.GetParametersForImportRequest;
 import com.baidubce.kms.models.GetParametersForImportResponse;
 
 public class ExampleGetParametersForImport {
     public static void main(String[] args) {
-        KmsSample.run(client -> {
-            GetParametersForImportRequest request = new GetParametersForImportRequest()
-                    .setKeyId(KmsSample.required("KMS_KEY_ID"))
-                    .setWrappingAlgorithm("RSAES_PKCS1_V1_5")
-                    .setWrappingKeySpec("RSA_2048");
-            GetParametersForImportResponse response = client.getParametersForImport(request);
-            System.out.println("GetParametersForImport succeeded: " + (response.getPublicKey() != null));
-        });
+        String endpoint = "Your Endpoint";
+        BceClientConfiguration bceClientConfig = new BceClientConfiguration();
+        bceClientConfig.setEndpoint(endpoint);
+
+        // ==== AK/SK 鉴权 ====
+        String ak = "Your Ak";
+        String sk = "Your Sk";
+        bceClientConfig.setCredentials(new DefaultBceCredentials(ak, sk));
+
+        KmsClient client = new KmsClient(bceClientConfig);
+        GetParametersForImportRequest getParametersForImportRequest = new GetParametersForImportRequest();
+        getParametersForImportRequest.setKeyId("");
+        getParametersForImportRequest.setWrappingAlgorithm("");
+        getParametersForImportRequest.setWrappingKeySpec("");
+        getParametersForImportRequest.setPublicKeyEncoding("");
+        try {
+            GetParametersForImportResponse response = client.getParametersForImport(getParametersForImportRequest);
+            System.out.println(response.toJsonString());
+        } catch (BceClientException e) {
+            System.out.println(e.getMessage());
+        }
     }
 }

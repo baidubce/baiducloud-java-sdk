@@ -2,33 +2,28 @@ package com.baidubce.kms.models;
 
 import com.baidubce.common.BaseBceResponse;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class GetParametersForImportResponse extends BaseBceResponse {
 
     /**
-     * CMK ID。
-     */
-    @JsonProperty("keyId")
+    * CMK ID。
+    */
     private String keyId;
 
     /**
-     * 导入令牌。
-     */
-    @JsonProperty("importToken")
+    * 导入令牌。
+    */
     private String importToken;
 
     /**
-     * 令牌有效截止时间（UTC）。
-     */
-    @JsonProperty("tokenValidTill")
+    * 令牌有效截止时间（UTC）。
+    */
     private String tokenValidTill;
 
     /**
-     * 按 {@code publicKeyEncoding} 编码的包装公钥。
-     */
-    @JsonProperty("publicKey")
+    * 按 `publicKeyEncoding` 编码的包装公钥。
+    */
     private String publicKey;
 
     public String getKeyId() {
@@ -66,4 +61,11 @@ public class GetParametersForImportResponse extends BaseBceResponse {
         this.publicKey = publicKey;
         return this;
     }
+
+    @Override
+    public String toString() {
+        return "GetParametersForImportResponse{" + "keyId=" + keyId + "\n" + "importToken=" + importToken + "\n" + "tokenValidTill=" + tokenValidTill + "\n" + "publicKey="
+                + publicKey + "\n" + "}";
+    }
+
 }

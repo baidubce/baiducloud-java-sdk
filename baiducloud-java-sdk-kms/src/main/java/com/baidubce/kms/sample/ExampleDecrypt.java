@@ -1,16 +1,33 @@
 package com.baidubce.kms.sample;
 
+import com.baidubce.BceClientConfiguration;
+import com.baidubce.BceClientException;
+import com.baidubce.auth.DefaultBceCredentials;
+import com.baidubce.kms.KmsClient;
 import com.baidubce.kms.models.DecryptRequest;
 import com.baidubce.kms.models.DecryptResponse;
 
 public class ExampleDecrypt {
     public static void main(String[] args) {
-        KmsSample.run(client -> {
-            DecryptRequest request = new DecryptRequest()
-                    .setKeyId(KmsSample.required("KMS_KEY_ID"))
-                    .setCiphertext(KmsSample.required("KMS_CIPHERTEXT"));
-            DecryptResponse response = client.decrypt(request);
-            System.out.println("Decrypt succeeded: " + (response.getPlaintext() != null));
-        });
+        String endpoint = "Your Endpoint";
+        BceClientConfiguration bceClientConfig = new BceClientConfiguration();
+        bceClientConfig.setEndpoint(endpoint);
+
+        // ==== AK/SK 鉴权 ====
+        String ak = "Your Ak";
+        String sk = "Your Sk";
+        bceClientConfig.setCredentials(new DefaultBceCredentials(ak, sk));
+
+        KmsClient client = new KmsClient(bceClientConfig);
+        DecryptRequest decryptRequest = new DecryptRequest();
+        decryptRequest.setKeyId("");
+        decryptRequest.setCiphertext("");
+        decryptRequest.setAlgorithmMode("");
+        try {
+            DecryptResponse response = client.decrypt(decryptRequest);
+            System.out.println(response.toJsonString());
+        } catch (BceClientException e) {
+            System.out.println(e.getMessage());
+        }
     }
 }

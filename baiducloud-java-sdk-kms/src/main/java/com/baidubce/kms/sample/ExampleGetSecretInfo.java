@@ -1,15 +1,31 @@
 package com.baidubce.kms.sample;
 
+import com.baidubce.BceClientConfiguration;
+import com.baidubce.BceClientException;
+import com.baidubce.auth.DefaultBceCredentials;
+import com.baidubce.kms.KmsClient;
 import com.baidubce.kms.models.GetSecretInfoRequest;
 import com.baidubce.kms.models.GetSecretInfoResponse;
 
 public class ExampleGetSecretInfo {
     public static void main(String[] args) {
-        KmsSample.run(client -> {
-            GetSecretInfoRequest request = new GetSecretInfoRequest()
-                    .setSecretId(KmsSample.required("KMS_SECRET_ID"));
-            GetSecretInfoResponse response = client.getSecretInfo(request);
-            System.out.println(response.getSecretStatus());
-        });
+        String endpoint = "Your Endpoint";
+        BceClientConfiguration bceClientConfig = new BceClientConfiguration();
+        bceClientConfig.setEndpoint(endpoint);
+
+        // ==== AK/SK 鉴权 ====
+        String ak = "Your Ak";
+        String sk = "Your Sk";
+        bceClientConfig.setCredentials(new DefaultBceCredentials(ak, sk));
+
+        KmsClient client = new KmsClient(bceClientConfig);
+        GetSecretInfoRequest getSecretInfoRequest = new GetSecretInfoRequest();
+        getSecretInfoRequest.setSecretId("");
+        try {
+            GetSecretInfoResponse response = client.getSecretInfo(getSecretInfoRequest);
+            System.out.println(response.toJsonString());
+        } catch (BceClientException e) {
+            System.out.println(e.getMessage());
+        }
     }
 }

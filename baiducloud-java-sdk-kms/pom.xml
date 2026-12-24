@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.baidubce</groupId>
     <artifactId>baiducloud-java-sdk-kms</artifactId>
-    <version>0.0.1</version>
+    <version>0.0.2</version>
     <name>baiducloud-java-sdk-kms</name>
     <description>Baidu Cloud SDK for Java</description>
     <url>https://github.com/baidubce/baiducloud-java-sdk</url>
@@ -59,7 +59,7 @@
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
-                <version>0.8.14</version>
+                <version>0.7.9</version>
                 <executions>
                     <execution>
                         <goals>

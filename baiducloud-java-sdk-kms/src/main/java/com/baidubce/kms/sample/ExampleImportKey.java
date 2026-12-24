@@ -1,18 +1,34 @@
 package com.baidubce.kms.sample;
 
+import com.baidubce.BceClientConfiguration;
+import com.baidubce.BceClientException;
+import com.baidubce.auth.DefaultBceCredentials;
+import com.baidubce.kms.KmsClient;
 import com.baidubce.kms.models.ImportKeyRequest;
 
 public class ExampleImportKey {
     public static void main(String[] args) {
-        KmsSample.run(client -> {
-            ImportKeyRequest request = new ImportKeyRequest()
-                    .setKeyId(KmsSample.required("KMS_KEY_ID"))
-                    .setImportToken(KmsSample.required("KMS_IMPORT_TOKEN"))
-                    .setEncryptedKey(KmsSample.required("KMS_ENCRYPTED_KEY"))
-                    .setKeySpec("AES_256")
-                    .setKeyUsage("ENCRYPT_DECRYPT");
-            client.importKey(request);
-            System.out.println("ImportKey completed");
-        });
+        String endpoint = "Your Endpoint";
+        BceClientConfiguration bceClientConfig = new BceClientConfiguration();
+        bceClientConfig.setEndpoint(endpoint);
+
+        // ==== AK/SK 鉴权 ====
+        String ak = "Your Ak";
+        String sk = "Your Sk";
+        bceClientConfig.setCredentials(new DefaultBceCredentials(ak, sk));
+
+        KmsClient client = new KmsClient(bceClientConfig);
+        ImportKeyRequest importKeyRequest = new ImportKeyRequest();
+        importKeyRequest.setKeyId("");
+        importKeyRequest.setImportToken("");
+        importKeyRequest.setEncryptedKey("");
+        importKeyRequest.setKeySpec("");
+        importKeyRequest.setKeyUsage("");
+        try {
+            client.importKey(importKeyRequest);
+        } catch (BceClientException e) {
+            // 此处仅做打印展示，请谨慎对待异常处理，在工程项目中切勿直接忽略异常。
+            System.out.println(e.getMessage());
+        }
     }
 }

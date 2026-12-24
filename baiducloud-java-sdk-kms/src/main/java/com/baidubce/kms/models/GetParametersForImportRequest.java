@@ -2,33 +2,28 @@ package com.baidubce.kms.models;
 
 import com.baidubce.common.BaseBceRequest;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class GetParametersForImportRequest extends BaseBceRequest {
 
     /**
-     * 已创建且等待导入材料的 CMK ID。
-     */
-    @JsonProperty("keyId")
+    * 已创建且等待导入材料的 CMK ID。
+    */
     private String keyId;
 
     /**
-     * 包装算法；官网示例为 {@code RSAES_PKCS1_V1_5}。
-     */
-    @JsonProperty("wrappingAlgorithm")
+    * 包装算法；官网示例为 `RSAES_PKCS1_V1_5`。
+    */
     private String wrappingAlgorithm;
 
     /**
-     * 包装公钥规格；官网示例为 {@code RSA_2048}。
-     */
-    @JsonProperty("wrappingKeySpec")
+    * 包装公钥规格；官网示例为 `RSA_2048`。
+    */
     private String wrappingKeySpec;
 
     /**
-     * 公钥编码：{@code RAW_HEX}（官网默认）、{@code BASE64} 或 {@code PEM}。CLI schema 不设置默认值。
-     */
-    @JsonProperty("publicKeyEncoding")
+    * 公钥编码：`RAW_HEX`（官网默认）、`BASE64` 或 `PEM`。CLI schema 不设置默认值。
+    */
     private String publicKeyEncoding;
 
     public String getKeyId() {
@@ -66,4 +61,5 @@ public class GetParametersForImportRequest extends BaseBceRequest {
         this.publicKeyEncoding = publicKeyEncoding;
         return this;
     }
+
 }

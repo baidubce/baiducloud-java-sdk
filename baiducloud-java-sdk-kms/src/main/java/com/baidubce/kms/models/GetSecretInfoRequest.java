@@ -8,8 +8,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 public class GetSecretInfoRequest extends BaseBceRequest {
 
     /**
-     * 凭据 ID。
-     */
+    * 凭据 ID。
+    */
     @JsonProperty("SecretId")
     private String secretId;
 
@@ -21,4 +21,5 @@ public class GetSecretInfoRequest extends BaseBceRequest {
         this.secretId = secretId;
         return this;
     }
+
 }

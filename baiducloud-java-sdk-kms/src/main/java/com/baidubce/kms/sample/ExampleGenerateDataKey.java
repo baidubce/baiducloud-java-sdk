@@ -1,16 +1,33 @@
 package com.baidubce.kms.sample;
 
+import com.baidubce.BceClientConfiguration;
+import com.baidubce.BceClientException;
+import com.baidubce.auth.DefaultBceCredentials;
+import com.baidubce.kms.KmsClient;
 import com.baidubce.kms.models.GenerateDataKeyRequest;
 import com.baidubce.kms.models.GenerateDataKeyResponse;
 
 public class ExampleGenerateDataKey {
     public static void main(String[] args) {
-        KmsSample.run(client -> {
-            GenerateDataKeyRequest request = new GenerateDataKeyRequest()
-                    .setKeyId(KmsSample.required("KMS_KEY_ID"))
-                    .setNumberOfBytes(16);
-            GenerateDataKeyResponse response = client.generateDataKey(request);
-            System.out.println("GenerateDataKey succeeded: " + (response.getCiphertext() != null));
-        });
+        String endpoint = "Your Endpoint";
+        BceClientConfiguration bceClientConfig = new BceClientConfiguration();
+        bceClientConfig.setEndpoint(endpoint);
+
+        // ==== AK/SK 鉴权 ====
+        String ak = "Your Ak";
+        String sk = "Your Sk";
+        bceClientConfig.setCredentials(new DefaultBceCredentials(ak, sk));
+
+        KmsClient client = new KmsClient(bceClientConfig);
+        GenerateDataKeyRequest generateDataKeyRequest = new GenerateDataKeyRequest();
+        generateDataKeyRequest.setKeyId("");
+        generateDataKeyRequest.setKeySpec("");
+        generateDataKeyRequest.setNumberOfBytes(0);
+        try {
+            GenerateDataKeyResponse response = client.generateDataKey(generateDataKeyRequest);
+            System.out.println(response.toJsonString());
+        } catch (BceClientException e) {
+            System.out.println(e.getMessage());
+        }
     }
 }

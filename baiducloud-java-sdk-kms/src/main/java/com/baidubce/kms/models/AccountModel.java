@@ -34,4 +34,10 @@ public class AccountModel {
     public String getPassword() {
         return this.password;
     }
+
+    @Override
+    public String toString() {
+        return "AccountModel{" + "account=" + account + "\n" + "password=" + password + "\n" + "}";
+    }
+
 }

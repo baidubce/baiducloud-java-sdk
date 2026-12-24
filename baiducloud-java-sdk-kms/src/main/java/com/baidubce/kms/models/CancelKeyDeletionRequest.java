@@ -2,15 +2,13 @@ package com.baidubce.kms.models;
 
 import com.baidubce.common.BaseBceRequest;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class CancelKeyDeletionRequest extends BaseBceRequest {
 
     /**
-     * CMK ID。
-     */
-    @JsonProperty("keyId")
+    * CMK ID。
+    */
     private String keyId;
 
     public String getKeyId() {
@@ -21,4 +19,5 @@ public class CancelKeyDeletionRequest extends BaseBceRequest {
         this.keyId = keyId;
         return this;
     }
+
 }

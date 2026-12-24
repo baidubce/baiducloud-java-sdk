@@ -79,4 +79,11 @@ public class SecretBccModel {
     public String getFingerPrint() {
         return this.fingerPrint;
     }
+
+    @Override
+    public String toString() {
+        return "SecretBccModel{" + "userName=" + userName + "\n" + "password=" + password + "\n" + "privateKey=" + privateKey + "\n" + "publicKey=" + publicKey + "\n"
+                + "fingerPrint=" + fingerPrint + "\n" + "}";
+    }
+
 }

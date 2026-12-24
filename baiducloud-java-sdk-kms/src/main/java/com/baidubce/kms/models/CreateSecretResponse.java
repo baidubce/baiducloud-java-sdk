@@ -8,14 +8,14 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 public class CreateSecretResponse extends BaseBceResponse {
 
     /**
-     * 操作是否成功。
-     */
+    * 操作是否成功。
+    */
     @JsonProperty("Success")
     private Boolean success;
 
     /**
-     * 新建凭据 ID。
-     */
+    * 新建凭据 ID。
+    */
     @JsonProperty("SecretId")
     private String secretId;
 
@@ -36,4 +36,10 @@ public class CreateSecretResponse extends BaseBceResponse {
         this.secretId = secretId;
         return this;
     }
+
+    @Override
+    public String toString() {
+        return "CreateSecretResponse{" + "success=" + success + "\n" + "secretId=" + secretId + "\n" + "}";
+    }
+
 }

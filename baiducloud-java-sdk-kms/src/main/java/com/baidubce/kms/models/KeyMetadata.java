@@ -1,94 +1,61 @@
 package com.baidubce.kms.models;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class KeyMetadata {
-
     /**
      * 密钥 ID
      */
-    @JsonProperty("keyId")
     private String keyId;
 
     /**
      * 创建时间
      */
-    @JsonProperty("creationDate")
     private String creationDate;
 
     /**
      * 密钥状态
      */
-    @JsonProperty("keyState")
     private String keyState;
 
     /**
      * 密钥描述
      */
-    @JsonProperty("description")
     private String description;
 
     /**
      * 区域
      */
-    @JsonProperty("region")
     private String region;
 
     /**
      * 密钥来源
      */
-    @JsonProperty("origin")
     private String origin;
 
     /**
      * 密钥类型
      */
-    @JsonProperty("keySpec")
     private String keySpec;
 
     /**
      * 密钥用途
      */
-    @JsonProperty("keyUsage")
     private String keyUsage;
 
     /**
      * 保护级别
      */
-    @JsonProperty("protectedBy")
     private String protectedBy;
-
-    /**
-     * 计划删除时间。
-     */
-    @JsonProperty("deletionDate")
-    private String deletionDate;
-
-    /**
-     * 轮转周期，单位为天。
-     */
-    @JsonProperty("rotateCycle")
-    private Integer rotateCycle;
-
-    /**
-     * 下次轮转时间。
-     */
-    @JsonProperty("nextRotateTime")
-    private String nextRotateTime;
-
-    public String getKeyId() {
-        return keyId;
-    }
 
     public KeyMetadata setKeyId(String keyId) {
         this.keyId = keyId;
         return this;
     }
 
-    public String getCreationDate() {
-        return creationDate;
+    public String getKeyId() {
+        return this.keyId;
     }
 
     public KeyMetadata setCreationDate(String creationDate) {
@@ -96,8 +63,8 @@ public class KeyMetadata {
         return this;
     }
 
-    public String getKeyState() {
-        return keyState;
+    public String getCreationDate() {
+        return this.creationDate;
     }
 
     public KeyMetadata setKeyState(String keyState) {
@@ -105,8 +72,8 @@ public class KeyMetadata {
         return this;
     }
 
-    public String getDescription() {
-        return description;
+    public String getKeyState() {
+        return this.keyState;
     }
 
     public KeyMetadata setDescription(String description) {
@@ -114,8 +81,8 @@ public class KeyMetadata {
         return this;
     }
 
-    public String getRegion() {
-        return region;
+    public String getDescription() {
+        return this.description;
     }
 
     public KeyMetadata setRegion(String region) {
@@ -123,8 +90,8 @@ public class KeyMetadata {
         return this;
     }
 
-    public String getOrigin() {
-        return origin;
+    public String getRegion() {
+        return this.region;
     }
 
     public KeyMetadata setOrigin(String origin) {
@@ -132,8 +99,8 @@ public class KeyMetadata {
         return this;
     }
 
-    public String getKeySpec() {
-        return keySpec;
+    public String getOrigin() {
+        return this.origin;
     }
 
     public KeyMetadata setKeySpec(String keySpec) {
@@ -141,8 +108,8 @@ public class KeyMetadata {
         return this;
     }
 
-    public String getKeyUsage() {
-        return keyUsage;
+    public String getKeySpec() {
+        return this.keySpec;
     }
 
     public KeyMetadata setKeyUsage(String keyUsage) {
@@ -150,8 +117,8 @@ public class KeyMetadata {
         return this;
     }
 
-    public String getProtectedBy() {
-        return protectedBy;
+    public String getKeyUsage() {
+        return this.keyUsage;
     }
 
     public KeyMetadata setProtectedBy(String protectedBy) {
@@ -159,30 +126,14 @@ public class KeyMetadata {
         return this;
     }
 
-    public String getDeletionDate() {
-        return deletionDate;
+    public String getProtectedBy() {
+        return this.protectedBy;
     }
 
-    public KeyMetadata setDeletionDate(String deletionDate) {
-        this.deletionDate = deletionDate;
-        return this;
+    @Override
+    public String toString() {
+        return "KeyMetadata{" + "keyId=" + keyId + "\n" + "creationDate=" + creationDate + "\n" + "keyState=" + keyState + "\n" + "description=" + description + "\n" + "region="
+                + region + "\n" + "origin=" + origin + "\n" + "keySpec=" + keySpec + "\n" + "keyUsage=" + keyUsage + "\n" + "protectedBy=" + protectedBy + "\n" + "}";
     }
 
-    public Integer getRotateCycle() {
-        return rotateCycle;
-    }
-
-    public KeyMetadata setRotateCycle(Integer rotateCycle) {
-        this.rotateCycle = rotateCycle;
-        return this;
-    }
-
-    public String getNextRotateTime() {
-        return nextRotateTime;
-    }
-
-    public KeyMetadata setNextRotateTime(String nextRotateTime) {
-        this.nextRotateTime = nextRotateTime;
-        return this;
-    }
 }

@@ -2,45 +2,38 @@ package com.baidubce.kms.models;
 
 import com.baidubce.common.BaseBceRequest;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class VerifyRequest extends BaseBceRequest {
 
     /**
-     * 非对称 CMK ID。
-     */
-    @JsonProperty("keyId")
+    * 非对称 CMK ID。
+    */
     private String keyId;
 
     /**
-     * 验签算法；官网列出 {@code RSA_PKCS1_SHA_256}、{@code SM2DSA} 等。
-     */
-    @JsonProperty("algorithm")
+    * 验签算法；官网列出 `RSA_PKCS1_SHA_256`、`SM2DSA` 等。
+    */
     private String algorithm;
 
     /**
-     * Base64 编码签名值。官网参数表使用 {@code signature}，但请求示例写成 {@code signatureValue}；本版本 CLI schema 使用 {@code signature}。
-     */
-    @JsonProperty("signature")
+    * Base64 编码签名值。官网参数表使用 `signature`，但请求示例写成 `signatureValue`；本版本 CLI schema 使用 `signature`。
+    */
     private String signature;
 
     /**
-     * Base64 编码的消息原文或摘要；长度规则同 {@code Sign}。
-     */
-    @JsonProperty("message")
+    * Base64 编码的消息原文或摘要；长度规则同 `Sign`。
+    */
     private String message;
 
     /**
-     * 密钥版本；不传则使用当前版本。
-     */
-    @JsonProperty("keyVersion")
+    * 密钥版本；不传则使用当前版本。
+    */
     private String keyVersion;
 
     /**
-     * {@code RAW} 或 {@code DIGEST}；不传默认为 {@code RAW}。
-     */
-    @JsonProperty("messageType")
+    * `RAW` 或 `DIGEST`；不传默认为 `RAW`。
+    */
     private String messageType;
 
     public String getKeyId() {
@@ -96,4 +89,5 @@ public class VerifyRequest extends BaseBceRequest {
         this.messageType = messageType;
         return this;
     }
+
 }

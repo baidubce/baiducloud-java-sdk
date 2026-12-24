@@ -2,45 +2,38 @@ package com.baidubce.kms.models;
 
 import com.baidubce.common.BaseBceRequest;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class CalculateDigestRequest extends BaseBceRequest {
 
     /**
-     * CMK ID。
-     */
-    @JsonProperty("keyId")
+    * CMK ID。
+    */
     private String keyId;
 
     /**
-     * Base64 编码消息，官网说明长度不超过 4096。
-     */
-    @JsonProperty("message")
+    * Base64 编码消息，官网说明长度不超过 4096。
+    */
     private String message;
 
     /**
-     * 杂凑算法；官网当前仅支持 {@code SM3}。
-     */
-    @JsonProperty("algorithm")
+    * 杂凑算法；官网当前仅支持 `SM3`。
+    */
     private String algorithm;
 
     /**
-     * 当前数据包编号。
-     */
-    @JsonProperty("messageNum")
+    * 当前数据包编号。
+    */
     private Integer messageNum;
 
     /**
-     * 数据包总数。
-     */
-    @JsonProperty("messageSum")
+    * 数据包总数。
+    */
     private Integer messageSum;
 
     /**
-     * 上一个数据包返回的上下文。
-     */
-    @JsonProperty("hashContextIn")
+    * 上一个数据包返回的上下文。
+    */
     private String hashContextIn;
 
     public String getKeyId() {
@@ -96,4 +89,5 @@ public class CalculateDigestRequest extends BaseBceRequest {
         this.hashContextIn = hashContextIn;
         return this;
     }
+
 }

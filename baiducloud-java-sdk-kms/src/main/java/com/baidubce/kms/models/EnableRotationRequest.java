@@ -2,21 +2,18 @@ package com.baidubce.kms.models;
 
 import com.baidubce.common.BaseBceRequest;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class EnableRotationRequest extends BaseBceRequest {
 
     /**
-     * CMK ID。
-     */
-    @JsonProperty("keyId")
+    * CMK ID。
+    */
     private String keyId;
 
     /**
-     * {@code 0} 表示关闭；7–365 表示轮转周期（天）。
-     */
-    @JsonProperty("rotateCycle")
+    * `0` 表示关闭；7–365 表示轮转周期（天）。
+    */
     private Integer rotateCycle;
 
     public String getKeyId() {
@@ -36,4 +33,5 @@ public class EnableRotationRequest extends BaseBceRequest {
         this.rotateCycle = rotateCycle;
         return this;
     }
+
 }

@@ -2,15 +2,13 @@ package com.baidubce.kms.models;
 
 import com.baidubce.common.BaseBceResponse;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class CreateKeyResponse extends BaseBceResponse {
 
     /**
-     * CMK 元数据。
-     */
-    @JsonProperty("keyMetadata")
+    * keyMetadata
+    */
     private KeyMetadata keyMetadata;
 
     public KeyMetadata getKeyMetadata() {
@@ -21,4 +19,10 @@ public class CreateKeyResponse extends BaseBceResponse {
         this.keyMetadata = keyMetadata;
         return this;
     }
+
+    @Override
+    public String toString() {
+        return "CreateKeyResponse{" + "keyMetadata=" + keyMetadata + "\n" + "}";
+    }
+
 }

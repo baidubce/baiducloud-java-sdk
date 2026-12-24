@@ -34,4 +34,10 @@ public class SecretRdsModel {
     public String getPassword() {
         return this.password;
     }
+
+    @Override
+    public String toString() {
+        return "SecretRdsModel{" + "account=" + account + "\n" + "password=" + password + "\n" + "}";
+    }
+
 }

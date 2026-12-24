@@ -2,39 +2,33 @@ package com.baidubce.kms.models;
 
 import com.baidubce.common.BaseBceRequest;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class ImportKeyRequest extends BaseBceRequest {
 
     /**
-     * CMK ID。
-     */
-    @JsonProperty("keyId")
+    * CMK ID。
+    */
     private String keyId;
 
     /**
-     * {@code GetParametersForImport} 返回的导入令牌。
-     */
-    @JsonProperty("importToken")
+    * `GetParametersForImport` 返回的导入令牌。
+    */
     private String importToken;
 
     /**
-     * 使用包装公钥加密后的密钥材料，Base64 编码。
-     */
-    @JsonProperty("encryptedKey")
+    * 使用包装公钥加密后的密钥材料，Base64 编码。
+    */
     private String encryptedKey;
 
     /**
-     * 密钥规格；官网列出 {@code AES_128}、{@code AES_256}、{@code SM1}、{@code SM4}。
-     */
-    @JsonProperty("keySpec")
+    * 密钥规格；官网列出 `AES_128`、`AES_256`、`SM1`、`SM4`。
+    */
     private String keySpec;
 
     /**
-     * 密钥用途；官网列出 {@code ENCRYPT_DECRYPT}。
-     */
-    @JsonProperty("keyUsage")
+    * 密钥用途；官网列出 `ENCRYPT_DECRYPT`。
+    */
     private String keyUsage;
 
     public String getKeyId() {
@@ -81,4 +75,5 @@ public class ImportKeyRequest extends BaseBceRequest {
         this.keyUsage = keyUsage;
         return this;
     }
+
 }

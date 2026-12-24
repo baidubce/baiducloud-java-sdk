@@ -1,18 +1,20 @@
 package com.baidubce.kms;
 
 import com.baidubce.AbstractBceClient;
-import com.baidubce.BceClientConfiguration;
-import com.baidubce.BceServiceException;
-import com.baidubce.auth.SignOptions;
-import com.baidubce.common.BaseBceResponse;
-import com.baidubce.http.BceHttpResponse;
-import com.baidubce.http.Headers;
-import com.baidubce.http.HttpMethodName;
+import com.baidubce.http.handler.HttpResponseHandler;
 import com.baidubce.http.handler.BceErrorResponseHandler;
 import com.baidubce.http.handler.BceJsonResponseHandler;
 import com.baidubce.http.handler.BceMetadataResponseHandler;
-import com.baidubce.http.handler.HttpResponseHandler;
+import com.baidubce.BceClientConfiguration;
 import com.baidubce.internal.InternalRequest;
+import com.baidubce.http.HttpMethodName;
+import com.baidubce.model.AbstractBceRequest;
+import com.baidubce.auth.SignOptions;
+import com.baidubce.util.RequestBodyUtils;
+import java.util.Arrays;
+import java.util.HashSet;
+import com.baidubce.common.BaseBceResponse;
+
 import com.baidubce.kms.models.CalculateDigestRequest;
 import com.baidubce.kms.models.CalculateDigestResponse;
 import com.baidubce.kms.models.CancelKeyDeletionRequest;
@@ -50,155 +52,321 @@ import com.baidubce.kms.models.SignRequest;
 import com.baidubce.kms.models.SignResponse;
 import com.baidubce.kms.models.VerifyRequest;
 import com.baidubce.kms.models.VerifyResponse;
-import com.baidubce.model.AbstractBceRequest;
-import com.baidubce.model.AbstractBceResponse;
-import com.baidubce.util.RequestBodyUtils;
 
-import java.util.Arrays;
-import java.util.HashSet;
-
-/** Client for KMS key management and secret management operations. */
 public class KmsClient extends AbstractBceClient {
-    private static final String SSM = "ssm";
-    private static final HttpResponseHandler[] CLIENT_HANDLERS = {
-            new BceMetadataResponseHandler(), new KmsErrorResponseHandler(), new BceJsonResponseHandler()
-    };
+
+    private static final String[] HEADERS_TO_SIGN = {"host", "x-bce-date"};
+
+    private static final String CONSTANT_SSM = "ssm";
+
+    /**
+    * Responsible for handling httpResponses from all service calls.
+    */
+    private static final HttpResponseHandler[] CLIENT_HANDLERS =
+            new HttpResponseHandler[]{new BceMetadataResponseHandler(), new BceErrorResponseHandler(), new BceJsonResponseHandler()};
 
     public KmsClient() {
         this(new BceClientConfiguration());
     }
 
+    /**
+    * Constructs a new InstanceClient to invoke service methods on eip instance.
+    *
+    * @param clientConfiguration The BCE client configuration options.
+    */
     public KmsClient(BceClientConfiguration clientConfiguration) {
         super(clientConfiguration, CLIENT_HANDLERS);
     }
 
-    /** 计算消息摘要。 */
+    /**
+     * calculateDigest
+     * 
+     * @param request 入参结构体
+     * @return CalculateDigestResponse
+     */
     public CalculateDigestResponse calculateDigest(CalculateDigestRequest request) {
-        return invoke(request, "CalculateDigest", CalculateDigestResponse.class);
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, null);
+        internalRequest.addParameter("action", "CalculateDigest");
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, CalculateDigestResponse.class);
     }
 
-    /** 取消主密钥的删除计划。 */
+    /**
+     * cancelKeyDeletion
+     * 
+     * @param request 入参结构体
+     */
     public void cancelKeyDeletion(CancelKeyDeletionRequest request) {
-        invoke(request, "CancelKeyDeletion", BaseBceResponse.class);
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, null);
+        internalRequest.addParameter("action", "CancelKeyDeletion");
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        invokeHttpClient(internalRequest, BaseBceResponse.class);
     }
 
-    /** 创建主密钥。 */
+    /**
+     * createKey
+     * 
+     * @param request 入参结构体
+     * @return CreateKeyResponse
+     */
     public CreateKeyResponse createKey(CreateKeyRequest request) {
-        return invoke(request, "CreateKey", CreateKeyResponse.class);
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, null);
+        internalRequest.addParameter("action", "CreateKey");
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, CreateKeyResponse.class);
     }
 
-    /** 创建凭据。 */
+    /**
+     * createSecret
+     * 
+     * @param request 入参结构体
+     * @return CreateSecretResponse
+     */
     public CreateSecretResponse createSecret(CreateSecretRequest request) {
-        return invoke(request, "CreateSecret", CreateSecretResponse.class, SSM);
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_SSM);
+        internalRequest.addParameter("action", "CreateSecret");
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, CreateSecretResponse.class);
     }
 
-    /** 解密密文。请勿记录返回的明文。 */
+    /**
+     * decrypt
+     * 
+     * @param request 入参结构体
+     * @return DecryptResponse
+     */
     public DecryptResponse decrypt(DecryptRequest request) {
-        return invoke(request, "Decrypt", DecryptResponse.class);
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, null);
+        internalRequest.addParameter("action", "Decrypt");
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, DecryptResponse.class);
     }
 
-    /** 查询主密钥的元数据和当前状态。 */
+    /**
+     * describeKey
+     * 
+     * @param request 入参结构体
+     * @return DescribeKeyResponse
+     */
     public DescribeKeyResponse describeKey(DescribeKeyRequest request) {
-        return invoke(request, "DescribeKey", DescribeKeyResponse.class);
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, null);
+        internalRequest.addParameter("action", "DescribeKey");
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, DescribeKeyResponse.class);
     }
 
-    /** 禁用主密钥。 */
+    /**
+     * disableKey
+     * 
+     * @param request 入参结构体
+     */
     public void disableKey(DisableKeyRequest request) {
-        invoke(request, "DisableKey", BaseBceResponse.class);
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, null);
+        internalRequest.addParameter("action", "DisableKey");
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        invokeHttpClient(internalRequest, BaseBceResponse.class);
     }
 
-    /** 启用主密钥。 */
+    /**
+     * enableKey
+     * 
+     * @param request 入参结构体
+     */
     public void enableKey(EnableKeyRequest request) {
-        invoke(request, "EnableKey", BaseBceResponse.class);
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, null);
+        internalRequest.addParameter("action", "EnableKey");
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        invokeHttpClient(internalRequest, BaseBceResponse.class);
     }
 
-    /** 设置主密钥轮转周期。周期为零时关闭轮转。 */
+    /**
+     * enableRotation
+     * 
+     * @param request 入参结构体
+     * @return EnableRotationResponse
+     */
     public EnableRotationResponse enableRotation(EnableRotationRequest request) {
-        return invoke(request, "EnableRotation", EnableRotationResponse.class);
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, null);
+        internalRequest.addParameter("action", "EnableRotation");
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, EnableRotationResponse.class);
     }
 
-    /** 使用主密钥加密数据。 */
+    /**
+     * encrypt
+     * 
+     * @param request 入参结构体
+     * @return EncryptResponse
+     */
     public EncryptResponse encrypt(EncryptRequest request) {
-        return invoke(request, "Encrypt", EncryptResponse.class);
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, null);
+        internalRequest.addParameter("action", "Encrypt");
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, EncryptResponse.class);
     }
 
-    /** 生成数据密钥。请勿记录返回的明文密钥。 */
+    /**
+     * generateDataKey
+     * 
+     * @param request 入参结构体
+     * @return GenerateDataKeyResponse
+     */
     public GenerateDataKeyResponse generateDataKey(GenerateDataKeyRequest request) {
-        return invoke(request, "GenerateDataKey", GenerateDataKeyResponse.class);
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, null);
+        internalRequest.addParameter("action", "GenerateDataKey");
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, GenerateDataKeyResponse.class);
     }
 
-    /** 获取密钥材料导入所需的包装公钥和令牌。 */
+    /**
+     * getParametersForImport
+     * 
+     * @param request 入参结构体
+     * @return GetParametersForImportResponse
+     */
     public GetParametersForImportResponse getParametersForImport(GetParametersForImportRequest request) {
-        return invoke(request, "GetParametersForImport", GetParametersForImportResponse.class);
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, null);
+        internalRequest.addParameter("action", "GetParametersForImport");
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, GetParametersForImportResponse.class);
     }
 
-    /** 查询凭据的元数据和版本信息。 */
+    /**
+     * getSecretInfo
+     * 
+     * @param request 入参结构体
+     * @return GetSecretInfoResponse
+     */
     public GetSecretInfoResponse getSecretInfo(GetSecretInfoRequest request) {
-        return invoke(request, "GetSecretInfo", GetSecretInfoResponse.class, SSM);
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_SSM);
+        internalRequest.addParameter("action", "GetSecretInfo");
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, GetSecretInfoResponse.class);
     }
 
-    /** 读取指定版本的凭据。请勿记录返回的凭据内容。 */
+    /**
+     * getSecretValue
+     * 
+     * @param request 入参结构体
+     * @return GetSecretValueResponse
+     */
     public GetSecretValueResponse getSecretValue(GetSecretValueRequest request) {
-        return invoke(request, "GetSecretValue", GetSecretValueResponse.class, SSM);
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_SSM);
+        internalRequest.addParameter("action", "GetSecretValue");
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, GetSecretValueResponse.class);
     }
 
-    /** 导入加密的非对称密钥材料。 */
+    /**
+     * importAsymmetricKey
+     * 
+     * @param request 入参结构体
+     */
     public void importAsymmetricKey(ImportAsymmetricKeyRequest request) {
-        invoke(request, "ImportAsymmetricKey", BaseBceResponse.class);
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, null);
+        internalRequest.addParameter("action", "ImportAsymmetricKey");
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        invokeHttpClient(internalRequest, BaseBceResponse.class);
     }
 
-    /** 导入加密的对称密钥材料。 */
+    /**
+     * importKey
+     * 
+     * @param request 入参结构体
+     */
     public void importKey(ImportKeyRequest request) {
-        invoke(request, "ImportKey", BaseBceResponse.class);
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, null);
+        internalRequest.addParameter("action", "ImportKey");
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        invokeHttpClient(internalRequest, BaseBceResponse.class);
     }
 
-    /** 按过滤条件分页查询凭据。 */
+    /**
+     * listSecrets
+     * 
+     * @param request 入参结构体
+     * @return ListSecretsResponse
+     */
     public ListSecretsResponse listSecrets(ListSecretsRequest request) {
-        return invoke(request, "ListSecrets", ListSecretsResponse.class, SSM);
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_SSM);
+        internalRequest.addParameter("action", "ListSecrets");
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, ListSecretsResponse.class);
     }
 
-    /** 写入新版本的通用凭据。 */
+    /**
+     * putSecretValue
+     * 
+     * @param request 入参结构体
+     * @return PutSecretValueResponse
+     */
     public PutSecretValueResponse putSecretValue(PutSecretValueRequest request) {
-        return invoke(request, "PutSecretValue", PutSecretValueResponse.class, SSM);
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_SSM);
+        internalRequest.addParameter("action", "PutSecretValue");
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, PutSecretValueResponse.class);
     }
 
-    /** 设置主密钥的计划删除时间。 */
+    /**
+     * scheduleKeyDeletion
+     * 
+     * @param request 入参结构体
+     * @return ScheduleKeyDeletionResponse
+     */
     public ScheduleKeyDeletionResponse scheduleKeyDeletion(ScheduleKeyDeletionRequest request) {
-        return invoke(request, "ScheduleKeyDeletion", ScheduleKeyDeletionResponse.class);
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, null);
+        internalRequest.addParameter("action", "ScheduleKeyDeletion");
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, ScheduleKeyDeletionResponse.class);
     }
 
-    /** 对消息或摘要进行签名。 */
+    /**
+     * sign
+     * 
+     * @param request 入参结构体
+     * @return SignResponse
+     */
     public SignResponse sign(SignRequest request) {
-        return invoke(request, "Sign", SignResponse.class);
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, null);
+        internalRequest.addParameter("action", "Sign");
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, SignResponse.class);
     }
 
-    /** 验证签名。通过返回值中的 signatureValid 判断签名是否有效。 */
+    /**
+     * verify
+     * 
+     * @param request 入参结构体
+     * @return VerifyResponse
+     */
     public VerifyResponse verify(VerifyRequest request) {
-        return invoke(request, "Verify", VerifyResponse.class);
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, null);
+        internalRequest.addParameter("action", "Verify");
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, VerifyResponse.class);
     }
 
-    private <T extends AbstractBceResponse> T invoke(AbstractBceRequest request, String action,
-                                                      Class<T> responseType, String... path) {
-        SignOptions options = new SignOptions();
-        options.setHeadersToSign(new HashSet<String>(Arrays.asList("host", "x-bce-date")));
-        InternalRequest internal = super.createRequest(request, HttpMethodName.POST, options, path);
-        internal.addParameter("action", action);
-        RequestBodyUtils.fillPayloadAsJson(internal, request);
-        return invokeHttpClient(internal, responseType);
+    /**
+    * Creates and initializes a new request object for the specified resource.
+    *
+    * @param bceRequest    The original BCE request created by the user.
+    * @param httpMethod    The HTTP method to use when sending the request.
+    * @param pathVariables The optional variables used in the URI path.
+    * @return A new request object populated with endpoint, resource path and specific
+    *         parameters to send.
+    */
+    protected InternalRequest createRequest(AbstractBceRequest bceRequest, HttpMethodName httpMethod, String... pathVariables) {
+        return super.createRequest(bceRequest, httpMethod, createSignOptions(), pathVariables);
     }
 
-    // Some SSM errors carry the request ID only in the HTTP header.
-    private static final class KmsErrorResponseHandler extends BceErrorResponseHandler {
-        @Override
-        public boolean handle(BceHttpResponse httpResponse, AbstractBceResponse response) throws Exception {
-            try {
-                return super.handle(httpResponse, response);
-            } catch (BceServiceException e) {
-                if (e.getRequestId() == null || e.getRequestId().isEmpty()) {
-                    e.setRequestId(httpResponse.getHeader(Headers.BCE_REQUEST_ID));
-                }
-                throw e;
-            }
-        }
+    /**
+    * 创建签名选项
+    *
+    * @return 配置了服务所需签名头的 SignOptions
+    */
+    private SignOptions createSignOptions() {
+        SignOptions signOptions = new SignOptions();
+        signOptions.setHeadersToSign(new HashSet<String>(Arrays.asList(HEADERS_TO_SIGN)));
+        return signOptions;
     }
 }

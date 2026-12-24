@@ -2,27 +2,23 @@ package com.baidubce.kms.models;
 
 import com.baidubce.common.BaseBceResponse;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class VerifyResponse extends BaseBceResponse {
 
     /**
-     * CMK ID。
-     */
-    @JsonProperty("keyId")
+    * CMK ID。
+    */
     private String keyId;
 
     /**
-     * 实际使用的密钥版本。
-     */
-    @JsonProperty("keyVersion")
+    * 实际使用的密钥版本。
+    */
     private String keyVersion;
 
     /**
-     * 签名是否有效。
-     */
-    @JsonProperty("signatureValid")
+    * 签名是否有效。
+    */
     private Boolean signatureValid;
 
     public String getKeyId() {
@@ -51,4 +47,10 @@ public class VerifyResponse extends BaseBceResponse {
         this.signatureValid = signatureValid;
         return this;
     }
+
+    @Override
+    public String toString() {
+        return "VerifyResponse{" + "keyId=" + keyId + "\n" + "keyVersion=" + keyVersion + "\n" + "signatureValid=" + signatureValid + "\n" + "}";
+    }
+
 }

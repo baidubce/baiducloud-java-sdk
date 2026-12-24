@@ -8,20 +8,20 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 public class PutSecretValueRequest extends BaseBceRequest {
 
     /**
-     * 通用凭据 ID。
-     */
+    * 通用凭据 ID。
+    */
     @JsonProperty("SecretId")
     private String secretId;
 
     /**
-     * 新版本，不可与该凭据的已有版本重复。
-     */
+    * 新版本，不可与该凭据的已有版本重复。
+    */
     @JsonProperty("SecretVersion")
     private String secretVersion;
 
     /**
-     * 新的通用凭据值。
-     */
+    * 新的通用凭据值。
+    */
     @JsonProperty("SecretData")
     private String secretData;
 
@@ -51,4 +51,5 @@ public class PutSecretValueRequest extends BaseBceRequest {
         this.secretData = secretData;
         return this;
     }
+
 }

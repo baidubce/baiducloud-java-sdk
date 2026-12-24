@@ -2,27 +2,23 @@ package com.baidubce.kms.models;
 
 import com.baidubce.common.BaseBceRequest;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class DecryptRequest extends BaseBceRequest {
 
     /**
-     * CMK ID。
-     */
-    @JsonProperty("keyId")
+    * CMK ID。
+    */
     private String keyId;
 
     /**
-     * Base64 编码密文。
-     */
-    @JsonProperty("ciphertext")
+    * Base64 编码密文。
+    */
     private String ciphertext;
 
     /**
-     * {@code CBC} 或 {@code GCM}；不传时官网称默认为 {@code CBC}。
-     */
-    @JsonProperty("algorithmMode")
+    * `CBC` 或 `GCM`；不传时官网称默认为 `CBC`。
+    */
     private String algorithmMode;
 
     public String getKeyId() {
@@ -51,4 +47,5 @@ public class DecryptRequest extends BaseBceRequest {
         this.algorithmMode = algorithmMode;
         return this;
     }
+
 }

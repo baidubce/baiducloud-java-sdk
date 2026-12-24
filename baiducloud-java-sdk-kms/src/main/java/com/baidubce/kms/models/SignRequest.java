@@ -2,39 +2,33 @@ package com.baidubce.kms.models;
 
 import com.baidubce.common.BaseBceRequest;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class SignRequest extends BaseBceRequest {
 
     /**
-     * 非对称 CMK ID。
-     */
-    @JsonProperty("keyId")
+    * 非对称 CMK ID。
+    */
     private String keyId;
 
     /**
-     * 签名算法；官网列出 {@code RSA_PKCS1_SHA_256}、{@code SM2DSA} 等。
-     */
-    @JsonProperty("algorithm")
+    * 签名算法；官网列出 `RSA_PKCS1_SHA_256`、`SM2DSA` 等。
+    */
     private String algorithm;
 
     /**
-     * Base64 编码的消息原文或摘要。原文 Base64 编码后不超过 4096 字节；摘要 Base64 编码前须为 32 字节。
-     */
-    @JsonProperty("message")
+    * Base64 编码的消息原文或摘要。原文 Base64 编码后不超过 4096 字节；摘要 Base64 编码前须为 32 字节。
+    */
     private String message;
 
     /**
-     * 密钥版本；不传则使用当前版本。
-     */
-    @JsonProperty("keyVersion")
+    * 密钥版本；不传则使用当前版本。
+    */
     private String keyVersion;
 
     /**
-     * {@code RAW} 或 {@code DIGEST}；不传默认为 {@code RAW}。
-     */
-    @JsonProperty("messageType")
+    * `RAW` 或 `DIGEST`；不传默认为 `RAW`。
+    */
     private String messageType;
 
     public String getKeyId() {
@@ -81,4 +75,5 @@ public class SignRequest extends BaseBceRequest {
         this.messageType = messageType;
         return this;
     }
+
 }

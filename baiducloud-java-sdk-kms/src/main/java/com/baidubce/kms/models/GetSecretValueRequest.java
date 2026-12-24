@@ -8,20 +8,20 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 public class GetSecretValueRequest extends BaseBceRequest {
 
     /**
-     * 凭据 ID。
-     */
+    * 凭据 ID。
+    */
     @JsonProperty("SecretId")
     private String secretId;
 
     /**
-     * 凭据版本；未指定版本时官网说明默认取最新版本。
-     */
+    * 凭据版本；未指定版本时官网说明默认取最新版本。
+    */
     @JsonProperty("SecretVersion")
     private String secretVersion;
 
     /**
-     * 通用凭据的版本阶段；官网列出 {@code current}、{@code previous}。
-     */
+    * 通用凭据的版本阶段；官网列出 `current`、`previous`。
+    */
     @JsonProperty("SecretStage")
     private String secretStage;
 
@@ -51,4 +51,5 @@ public class GetSecretValueRequest extends BaseBceRequest {
         this.secretStage = secretStage;
         return this;
     }
+
 }
