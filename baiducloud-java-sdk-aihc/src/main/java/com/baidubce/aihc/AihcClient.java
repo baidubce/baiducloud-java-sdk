@@ -21,18 +21,28 @@ import com.baidubce.aihc.models.CreateDatasetRequest;
 import com.baidubce.aihc.models.CreateDatasetResponse;
 import com.baidubce.aihc.models.CreateDatasetVersionRequest;
 import com.baidubce.aihc.models.CreateDatasetVersionResponse;
+import com.baidubce.aihc.models.CreateGroupServiceRequest;
+import com.baidubce.aihc.models.CreateGroupServiceResponse;
 import com.baidubce.aihc.models.CreateJobRequest;
 import com.baidubce.aihc.models.CreateJobResponse;
 import com.baidubce.aihc.models.CreateModelRequest;
 import com.baidubce.aihc.models.CreateModelResponse;
 import com.baidubce.aihc.models.CreateModelVersionRequest;
 import com.baidubce.aihc.models.CreateModelVersionResponse;
+import com.baidubce.aihc.models.CreateServiceRequest;
+import com.baidubce.aihc.models.CreateServiceResponse;
 import com.baidubce.aihc.models.DeleteDatasetRequest;
 import com.baidubce.aihc.models.DeleteDatasetVersionRequest;
+import com.baidubce.aihc.models.DeleteGroupServiceRequest;
+import com.baidubce.aihc.models.DeleteGroupServiceResponse;
 import com.baidubce.aihc.models.DeleteJobRequest;
 import com.baidubce.aihc.models.DeleteJobResponse;
 import com.baidubce.aihc.models.DeleteModelRequest;
 import com.baidubce.aihc.models.DeleteModelVersionRequest;
+import com.baidubce.aihc.models.DeleteServicePodRequest;
+import com.baidubce.aihc.models.DeleteServicePodResponse;
+import com.baidubce.aihc.models.DeleteServiceRequest;
+import com.baidubce.aihc.models.DeleteServiceResponse;
 import com.baidubce.aihc.models.DescribeDatasetRequest;
 import com.baidubce.aihc.models.DescribeDatasetResponse;
 import com.baidubce.aihc.models.DescribeDatasetVersionRequest;
@@ -41,6 +51,12 @@ import com.baidubce.aihc.models.DescribeDatasetVersionsRequest;
 import com.baidubce.aihc.models.DescribeDatasetVersionsResponse;
 import com.baidubce.aihc.models.DescribeDatasetsRequest;
 import com.baidubce.aihc.models.DescribeDatasetsResponse;
+import com.baidubce.aihc.models.DescribeGroupServiceAccessRequest;
+import com.baidubce.aihc.models.DescribeGroupServiceAccessResponse;
+import com.baidubce.aihc.models.DescribeGroupServiceRequest;
+import com.baidubce.aihc.models.DescribeGroupServiceResponse;
+import com.baidubce.aihc.models.DescribeGroupServicesRequest;
+import com.baidubce.aihc.models.DescribeGroupServicesResponse;
 import com.baidubce.aihc.models.DescribeJobEventsRequest;
 import com.baidubce.aihc.models.DescribeJobEventsResponse;
 import com.baidubce.aihc.models.DescribeJobLogsRequest;
@@ -65,10 +81,36 @@ import com.baidubce.aihc.models.DescribeModelsRequest;
 import com.baidubce.aihc.models.DescribeModelsResponse;
 import com.baidubce.aihc.models.DescribePodEventsRequest;
 import com.baidubce.aihc.models.DescribePodEventsResponse;
+import com.baidubce.aihc.models.DescribeServiceChangelogRequest;
+import com.baidubce.aihc.models.DescribeServiceChangelogResponse;
+import com.baidubce.aihc.models.DescribeServiceChangelogsRequest;
+import com.baidubce.aihc.models.DescribeServiceChangelogsResponse;
+import com.baidubce.aihc.models.DescribeServiceLogsRequest;
+import com.baidubce.aihc.models.DescribeServiceLogsResponse;
+import com.baidubce.aihc.models.DescribeServicePodGroupsRequest;
+import com.baidubce.aihc.models.DescribeServicePodGroupsResponse;
+import com.baidubce.aihc.models.DescribeServicePodsRequest;
+import com.baidubce.aihc.models.DescribeServicePodsResponse;
+import com.baidubce.aihc.models.DescribeServiceRequest;
+import com.baidubce.aihc.models.DescribeServiceResponse;
+import com.baidubce.aihc.models.DescribeServiceStatusRequest;
+import com.baidubce.aihc.models.DescribeServiceStatusResponse;
+import com.baidubce.aihc.models.DescribeServiceWebterminalRequest;
+import com.baidubce.aihc.models.DescribeServiceWebterminalResponse;
+import com.baidubce.aihc.models.DescribeServicesRequest;
+import com.baidubce.aihc.models.DescribeServicesResponse;
+import com.baidubce.aihc.models.DisableServicePodRequest;
+import com.baidubce.aihc.models.DisableServicePodResponse;
 import com.baidubce.aihc.models.ModifyDatasetRequest;
 import com.baidubce.aihc.models.ModifyJobRequest;
 import com.baidubce.aihc.models.ModifyJobResponse;
 import com.baidubce.aihc.models.ModifyModelRequest;
+import com.baidubce.aihc.models.ModifyServiceNetConfigRequest;
+import com.baidubce.aihc.models.ModifyServiceNetConfigResponse;
+import com.baidubce.aihc.models.ModifyServiceReplicasRequest;
+import com.baidubce.aihc.models.ModifyServiceReplicasResponse;
+import com.baidubce.aihc.models.ModifyServiceRequest;
+import com.baidubce.aihc.models.ModifyServiceResponse;
 import com.baidubce.aihc.models.StopJobRequest;
 import com.baidubce.aihc.models.StopJobResponse;
 
@@ -142,6 +184,23 @@ public class AihcClient extends AbstractBceClient {
     }
 
     /**
+     * createGroupService
+     * 
+     * @param request 入参结构体
+     * @return CreateGroupServiceResponse
+     */
+    public CreateGroupServiceResponse createGroupService(CreateGroupServiceRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, null);
+        internalRequest.addParameter("action", "CreateGroupService");
+        if (request.getClientToken() != null) {
+            internalRequest.addParameter("clientToken", request.getClientToken());
+        }
+        internalRequest.addHeader("Version", "v2");
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, CreateGroupServiceResponse.class);
+    }
+
+    /**
      * createJob
      * 
      * @param request 入参结构体
@@ -188,6 +247,23 @@ public class AihcClient extends AbstractBceClient {
     }
 
     /**
+     * createService
+     * 
+     * @param request 入参结构体
+     * @return CreateServiceResponse
+     */
+    public CreateServiceResponse createService(CreateServiceRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, null);
+        internalRequest.addParameter("action", "CreateService");
+        if (request.getClientToken() != null) {
+            internalRequest.addParameter("clientToken", request.getClientToken());
+        }
+        internalRequest.addHeader("Version", "v2");
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, CreateServiceResponse.class);
+    }
+
+    /**
      * deleteDataset
      * 
      * @param request 入参结构体
@@ -218,6 +294,22 @@ public class AihcClient extends AbstractBceClient {
         }
         internalRequest.addHeader("Version", "v2");
         invokeHttpClient(internalRequest, BaseBceResponse.class);
+    }
+
+    /**
+     * deleteGroupService
+     * 
+     * @param request 入参结构体
+     * @return DeleteGroupServiceResponse
+     */
+    public DeleteGroupServiceResponse deleteGroupService(DeleteGroupServiceRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, null);
+        internalRequest.addParameter("action", "DeleteGroupService");
+        if (request.getServiceGroupId() != null) {
+            internalRequest.addParameter("serviceGroupId", request.getServiceGroupId());
+        }
+        internalRequest.addHeader("Version", "v2");
+        return invokeHttpClient(internalRequest, DeleteGroupServiceResponse.class);
     }
 
     /**
@@ -266,6 +358,41 @@ public class AihcClient extends AbstractBceClient {
         }
         internalRequest.addHeader("Version", "v2");
         invokeHttpClient(internalRequest, BaseBceResponse.class);
+    }
+
+    /**
+     * deleteService
+     * 
+     * @param request 入参结构体
+     * @return DeleteServiceResponse
+     */
+    public DeleteServiceResponse deleteService(DeleteServiceRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, null);
+        internalRequest.addParameter("action", "DeleteService");
+        if (request.getServiceId() != null) {
+            internalRequest.addParameter("serviceId", request.getServiceId());
+        }
+        internalRequest.addHeader("Version", "v2");
+        return invokeHttpClient(internalRequest, DeleteServiceResponse.class);
+    }
+
+    /**
+     * deleteServicePod
+     * 
+     * @param request 入参结构体
+     * @return DeleteServicePodResponse
+     */
+    public DeleteServicePodResponse deleteServicePod(DeleteServicePodRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, null);
+        internalRequest.addParameter("action", "DeleteServicePod");
+        if (request.getServiceId() != null) {
+            internalRequest.addParameter("serviceId", request.getServiceId());
+        }
+        if (request.getInstanceId() != null) {
+            internalRequest.addParameter("instanceId", request.getInstanceId());
+        }
+        internalRequest.addHeader("Version", "v2");
+        return invokeHttpClient(internalRequest, DeleteServicePodResponse.class);
     }
 
     /**
@@ -354,6 +481,55 @@ public class AihcClient extends AbstractBceClient {
         }
         internalRequest.addHeader("Version", "v2");
         return invokeHttpClient(internalRequest, DescribeDatasetsResponse.class);
+    }
+
+    /**
+     * describeGroupService
+     * 
+     * @param request 入参结构体
+     * @return DescribeGroupServiceResponse
+     */
+    public DescribeGroupServiceResponse describeGroupService(DescribeGroupServiceRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, null);
+        internalRequest.addParameter("action", "DescribeGroupService");
+        if (request.getServiceGroupId() != null) {
+            internalRequest.addParameter("serviceGroupId", request.getServiceGroupId());
+        }
+        internalRequest.addHeader("Version", "v2");
+        return invokeHttpClient(internalRequest, DescribeGroupServiceResponse.class);
+    }
+
+    /**
+     * describeGroupServiceAccess
+     * 
+     * @param request 入参结构体
+     * @return DescribeGroupServiceAccessResponse
+     */
+    public DescribeGroupServiceAccessResponse describeGroupServiceAccess(DescribeGroupServiceAccessRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, null);
+        internalRequest.addParameter("action", "DescribeGroupServiceAccess");
+        if (request.getServiceGroupId() != null) {
+            internalRequest.addParameter("serviceGroupId", request.getServiceGroupId());
+        }
+        internalRequest.addHeader("Version", "v2");
+        return invokeHttpClient(internalRequest, DescribeGroupServiceAccessResponse.class);
+    }
+
+    /**
+     * describeGroupServices
+     * 
+     * @param request 入参结构体
+     * @return DescribeGroupServicesResponse
+     */
+    public DescribeGroupServicesResponse describeGroupServices(DescribeGroupServicesRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, null);
+        internalRequest.addParameter("action", "DescribeGroupServices");
+        if (request.getDescription() != null) {
+            internalRequest.addParameter("description", request.getDescription());
+        }
+        internalRequest.addHeader("Version", "v2");
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, DescribeGroupServicesResponse.class);
     }
 
     /**
@@ -558,6 +734,198 @@ public class AihcClient extends AbstractBceClient {
     }
 
     /**
+     * describeService
+     * 
+     * @param request 入参结构体
+     * @return DescribeServiceResponse
+     */
+    public DescribeServiceResponse describeService(DescribeServiceRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, null);
+        internalRequest.addParameter("action", "DescribeService");
+        if (request.getServiceId() != null) {
+            internalRequest.addParameter("serviceId", request.getServiceId());
+        }
+        internalRequest.addHeader("Version", "v2");
+        return invokeHttpClient(internalRequest, DescribeServiceResponse.class);
+    }
+
+    /**
+     * describeServiceChangelog
+     * 
+     * @param request 入参结构体
+     * @return DescribeServiceChangelogResponse
+     */
+    public DescribeServiceChangelogResponse describeServiceChangelog(DescribeServiceChangelogRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, null);
+        internalRequest.addParameter("action", "DescribeServiceChangelog");
+        if (request.getChangeId() != null) {
+            internalRequest.addParameter("changeId", request.getChangeId());
+        }
+        internalRequest.addHeader("Version", "v2");
+        return invokeHttpClient(internalRequest, DescribeServiceChangelogResponse.class);
+    }
+
+    /**
+     * describeServiceChangelogs
+     * 
+     * @param request 入参结构体
+     * @return DescribeServiceChangelogsResponse
+     */
+    public DescribeServiceChangelogsResponse describeServiceChangelogs(DescribeServiceChangelogsRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, null);
+        internalRequest.addParameter("action", "DescribeServiceChangelogs");
+        if (request.getServiceId() != null) {
+            internalRequest.addParameter("serviceId", request.getServiceId());
+        }
+        if (request.getChangeType() != null) {
+            internalRequest.addParameter("changeType", String.valueOf(request.getChangeType()));
+        }
+        if (request.getOrder() != null) {
+            internalRequest.addParameter("order", request.getOrder());
+        }
+        if (request.getOrderBy() != null) {
+            internalRequest.addParameter("orderBy", request.getOrderBy());
+        }
+        if (request.getPageNumber() != null) {
+            internalRequest.addParameter("pageNumber", String.valueOf(request.getPageNumber()));
+        }
+        if (request.getPageSize() != null) {
+            internalRequest.addParameter("pageSize", String.valueOf(request.getPageSize()));
+        }
+        internalRequest.addHeader("Version", "v2");
+        return invokeHttpClient(internalRequest, DescribeServiceChangelogsResponse.class);
+    }
+
+    /**
+     * describeServiceLogs
+     * 
+     * @param request 入参结构体
+     * @return DescribeServiceLogsResponse
+     */
+    public DescribeServiceLogsResponse describeServiceLogs(DescribeServiceLogsRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, null);
+        internalRequest.addParameter("action", "DescribeServiceLogs");
+        internalRequest.addHeader("Version", "v2");
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, DescribeServiceLogsResponse.class);
+    }
+
+    /**
+     * describeServicePodGroups
+     * 
+     * @param request 入参结构体
+     * @return DescribeServicePodGroupsResponse
+     */
+    public DescribeServicePodGroupsResponse describeServicePodGroups(DescribeServicePodGroupsRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, null);
+        internalRequest.addParameter("action", "DescribeServicePodGroups");
+        if (request.getServiceId() != null) {
+            internalRequest.addParameter("serviceId", request.getServiceId());
+        }
+        internalRequest.addHeader("Version", "v2");
+        return invokeHttpClient(internalRequest, DescribeServicePodGroupsResponse.class);
+    }
+
+    /**
+     * describeServicePods
+     * 
+     * @param request 入参结构体
+     * @return DescribeServicePodsResponse
+     */
+    public DescribeServicePodsResponse describeServicePods(DescribeServicePodsRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, null);
+        internalRequest.addParameter("action", "DescribeServicePods");
+        if (request.getServiceId() != null) {
+            internalRequest.addParameter("serviceId", request.getServiceId());
+        }
+        internalRequest.addHeader("Version", "v2");
+        return invokeHttpClient(internalRequest, DescribeServicePodsResponse.class);
+    }
+
+    /**
+     * describeServiceStatus
+     * 
+     * @param request 入参结构体
+     * @return DescribeServiceStatusResponse
+     */
+    public DescribeServiceStatusResponse describeServiceStatus(DescribeServiceStatusRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, null);
+        internalRequest.addParameter("action", "DescribeServiceStatus");
+        if (request.getServiceId() != null) {
+            internalRequest.addParameter("serviceId", request.getServiceId());
+        }
+        internalRequest.addHeader("Version", "v2");
+        return invokeHttpClient(internalRequest, DescribeServiceStatusResponse.class);
+    }
+
+    /**
+     * describeServiceWebterminal
+     * 
+     * @param request 入参结构体
+     * @return DescribeServiceWebterminalResponse
+     */
+    public DescribeServiceWebterminalResponse describeServiceWebterminal(DescribeServiceWebterminalRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, null);
+        internalRequest.addParameter("action", "DescribeServiceWebterminal");
+        internalRequest.addHeader("Version", "v2");
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, DescribeServiceWebterminalResponse.class);
+    }
+
+    /**
+     * describeServices
+     * 
+     * @param request 入参结构体
+     * @return DescribeServicesResponse
+     */
+    public DescribeServicesResponse describeServices(DescribeServicesRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, null);
+        internalRequest.addParameter("action", "DescribeServices");
+        if (request.getPageNumber() != null) {
+            internalRequest.addParameter("pageNumber", String.valueOf(request.getPageNumber()));
+        }
+        if (request.getPageSize() != null) {
+            internalRequest.addParameter("pageSize", String.valueOf(request.getPageSize()));
+        }
+        if (request.getOrderBy() != null) {
+            internalRequest.addParameter("orderBy", request.getOrderBy());
+        }
+        if (request.getOrder() != null) {
+            internalRequest.addParameter("order", request.getOrder());
+        }
+        if (request.getKeyword() != null) {
+            internalRequest.addParameter("keyword", request.getKeyword());
+        }
+        if (request.getDescription() != null) {
+            internalRequest.addParameter("description", request.getDescription());
+        }
+        internalRequest.addHeader("Version", "v2");
+        return invokeHttpClient(internalRequest, DescribeServicesResponse.class);
+    }
+
+    /**
+     * disableServicePod
+     * 
+     * @param request 入参结构体
+     * @return DisableServicePodResponse
+     */
+    public DisableServicePodResponse disableServicePod(DisableServicePodRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, null);
+        internalRequest.addParameter("action", "DisableServicePod");
+        if (request.getServiceId() != null) {
+            internalRequest.addParameter("serviceId", request.getServiceId());
+        }
+        if (request.getInstanceId() != null) {
+            internalRequest.addParameter("instanceId", request.getInstanceId());
+        }
+        if (request.getBlock() != null) {
+            internalRequest.addParameter("block", String.valueOf(request.getBlock()));
+        }
+        internalRequest.addHeader("Version", "v2");
+        return invokeHttpClient(internalRequest, DisableServicePodResponse.class);
+    }
+
+    /**
      * modifyDataset
      * 
      * @param request 入参结构体
@@ -602,6 +970,67 @@ public class AihcClient extends AbstractBceClient {
         internalRequest.addHeader("Version", "v2");
         RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
         invokeHttpClient(internalRequest, BaseBceResponse.class);
+    }
+
+    /**
+     * modifyService
+     * 
+     * @param request 入参结构体
+     * @return ModifyServiceResponse
+     */
+    public ModifyServiceResponse modifyService(ModifyServiceRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, null);
+        internalRequest.addParameter("action", "ModifyService");
+        if (request.getServiceId() != null) {
+            internalRequest.addParameter("serviceId", request.getServiceId());
+        }
+        if (request.getDescription() != null) {
+            internalRequest.addParameter("description", request.getDescription());
+        }
+        internalRequest.addHeader("Version", "v2");
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, ModifyServiceResponse.class);
+    }
+
+    /**
+     * modifyServiceNetConfig
+     * 
+     * @param request 入参结构体
+     * @return ModifyServiceNetConfigResponse
+     */
+    public ModifyServiceNetConfigResponse modifyServiceNetConfig(ModifyServiceNetConfigRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, null);
+        internalRequest.addParameter("action", "ModifyServiceNetConfig");
+        if (request.getServiceId() != null) {
+            internalRequest.addParameter("serviceId", request.getServiceId());
+        }
+        if (request.getPublicAccess() != null) {
+            internalRequest.addParameter("publicAccess", String.valueOf(request.getPublicAccess()));
+        }
+        if (request.getEip() != null) {
+            internalRequest.addParameter("eip", request.getEip());
+        }
+        internalRequest.addHeader("Version", "v2");
+        return invokeHttpClient(internalRequest, ModifyServiceNetConfigResponse.class);
+    }
+
+    /**
+     * modifyServiceReplicas
+     * 
+     * @param request 入参结构体
+     * @return ModifyServiceReplicasResponse
+     */
+    public ModifyServiceReplicasResponse modifyServiceReplicas(ModifyServiceReplicasRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, null);
+        internalRequest.addParameter("action", "ModifyServiceReplicas");
+        if (request.getServiceId() != null) {
+            internalRequest.addParameter("serviceId", request.getServiceId());
+        }
+        if (request.getInstanceCount() != null) {
+            internalRequest.addParameter("instanceCount", String.valueOf(request.getInstanceCount()));
+        }
+        internalRequest.addHeader("Version", "v2");
+        return invokeHttpClient(internalRequest, ModifyServiceReplicasResponse.class);
     }
 
     /**

@@ -3,6 +3,7 @@ package com.baidubce.aihc.models;
 import com.baidubce.common.BaseBceRequest;
 import java.util.List;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class BatchStopTrainingTasksV2Request extends BaseBceRequest {
@@ -15,6 +16,7 @@ public class BatchStopTrainingTasksV2Request extends BaseBceRequest {
     /**
     * 单个任务的唯一标识，非空且唯一
     */
+    @JsonProperty("jobList[].jobId")
     private String jobListJobId;
 
     public List<Object> getJobList() {

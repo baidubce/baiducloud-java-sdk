@@ -1,6 +1,7 @@
 package com.baidubce.aihc.models;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AdvancedSettings {
@@ -12,6 +13,7 @@ public class AdvancedSettings {
     /**
      * 否
      */
+    @JsonProperty("SubmitterBackoffLimit")
     private Integer submitterBackoffLimit;
 
     public AdvancedSettings setRuntimeEnv(String runtimeEnv) {

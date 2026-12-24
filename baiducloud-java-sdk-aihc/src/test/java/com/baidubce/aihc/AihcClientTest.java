@@ -6,18 +6,28 @@ import com.baidubce.aihc.models.CreateDatasetRequest;
 import com.baidubce.aihc.models.CreateDatasetResponse;
 import com.baidubce.aihc.models.CreateDatasetVersionRequest;
 import com.baidubce.aihc.models.CreateDatasetVersionResponse;
+import com.baidubce.aihc.models.CreateGroupServiceRequest;
+import com.baidubce.aihc.models.CreateGroupServiceResponse;
 import com.baidubce.aihc.models.CreateJobRequest;
 import com.baidubce.aihc.models.CreateJobResponse;
 import com.baidubce.aihc.models.CreateModelRequest;
 import com.baidubce.aihc.models.CreateModelResponse;
 import com.baidubce.aihc.models.CreateModelVersionRequest;
 import com.baidubce.aihc.models.CreateModelVersionResponse;
+import com.baidubce.aihc.models.CreateServiceRequest;
+import com.baidubce.aihc.models.CreateServiceResponse;
 import com.baidubce.aihc.models.DeleteDatasetRequest;
 import com.baidubce.aihc.models.DeleteDatasetVersionRequest;
+import com.baidubce.aihc.models.DeleteGroupServiceRequest;
+import com.baidubce.aihc.models.DeleteGroupServiceResponse;
 import com.baidubce.aihc.models.DeleteJobRequest;
 import com.baidubce.aihc.models.DeleteJobResponse;
 import com.baidubce.aihc.models.DeleteModelRequest;
 import com.baidubce.aihc.models.DeleteModelVersionRequest;
+import com.baidubce.aihc.models.DeleteServicePodRequest;
+import com.baidubce.aihc.models.DeleteServicePodResponse;
+import com.baidubce.aihc.models.DeleteServiceRequest;
+import com.baidubce.aihc.models.DeleteServiceResponse;
 import com.baidubce.aihc.models.DescribeDatasetRequest;
 import com.baidubce.aihc.models.DescribeDatasetResponse;
 import com.baidubce.aihc.models.DescribeDatasetVersionRequest;
@@ -26,6 +36,12 @@ import com.baidubce.aihc.models.DescribeDatasetVersionsRequest;
 import com.baidubce.aihc.models.DescribeDatasetVersionsResponse;
 import com.baidubce.aihc.models.DescribeDatasetsRequest;
 import com.baidubce.aihc.models.DescribeDatasetsResponse;
+import com.baidubce.aihc.models.DescribeGroupServiceAccessRequest;
+import com.baidubce.aihc.models.DescribeGroupServiceAccessResponse;
+import com.baidubce.aihc.models.DescribeGroupServiceRequest;
+import com.baidubce.aihc.models.DescribeGroupServiceResponse;
+import com.baidubce.aihc.models.DescribeGroupServicesRequest;
+import com.baidubce.aihc.models.DescribeGroupServicesResponse;
 import com.baidubce.aihc.models.DescribeJobEventsRequest;
 import com.baidubce.aihc.models.DescribeJobEventsResponse;
 import com.baidubce.aihc.models.DescribeJobLogsRequest;
@@ -50,10 +66,36 @@ import com.baidubce.aihc.models.DescribeModelsRequest;
 import com.baidubce.aihc.models.DescribeModelsResponse;
 import com.baidubce.aihc.models.DescribePodEventsRequest;
 import com.baidubce.aihc.models.DescribePodEventsResponse;
+import com.baidubce.aihc.models.DescribeServiceChangelogRequest;
+import com.baidubce.aihc.models.DescribeServiceChangelogResponse;
+import com.baidubce.aihc.models.DescribeServiceChangelogsRequest;
+import com.baidubce.aihc.models.DescribeServiceChangelogsResponse;
+import com.baidubce.aihc.models.DescribeServiceLogsRequest;
+import com.baidubce.aihc.models.DescribeServiceLogsResponse;
+import com.baidubce.aihc.models.DescribeServicePodGroupsRequest;
+import com.baidubce.aihc.models.DescribeServicePodGroupsResponse;
+import com.baidubce.aihc.models.DescribeServicePodsRequest;
+import com.baidubce.aihc.models.DescribeServicePodsResponse;
+import com.baidubce.aihc.models.DescribeServiceRequest;
+import com.baidubce.aihc.models.DescribeServiceResponse;
+import com.baidubce.aihc.models.DescribeServiceStatusRequest;
+import com.baidubce.aihc.models.DescribeServiceStatusResponse;
+import com.baidubce.aihc.models.DescribeServiceWebterminalRequest;
+import com.baidubce.aihc.models.DescribeServiceWebterminalResponse;
+import com.baidubce.aihc.models.DescribeServicesRequest;
+import com.baidubce.aihc.models.DescribeServicesResponse;
+import com.baidubce.aihc.models.DisableServicePodRequest;
+import com.baidubce.aihc.models.DisableServicePodResponse;
 import com.baidubce.aihc.models.ModifyDatasetRequest;
 import com.baidubce.aihc.models.ModifyJobRequest;
 import com.baidubce.aihc.models.ModifyJobResponse;
 import com.baidubce.aihc.models.ModifyModelRequest;
+import com.baidubce.aihc.models.ModifyServiceNetConfigRequest;
+import com.baidubce.aihc.models.ModifyServiceNetConfigResponse;
+import com.baidubce.aihc.models.ModifyServiceReplicasRequest;
+import com.baidubce.aihc.models.ModifyServiceReplicasResponse;
+import com.baidubce.aihc.models.ModifyServiceRequest;
+import com.baidubce.aihc.models.ModifyServiceResponse;
 import com.baidubce.aihc.models.StopJobRequest;
 import com.baidubce.aihc.models.StopJobResponse;
 import org.junit.Test;
@@ -74,7 +116,10 @@ public class AihcClientTest {
     @Before
     public void setUp() {
         BceClientConfiguration config = new BceClientConfiguration();
+
+        // ==== AK/SK 鉴权 ====
         config.setCredentials(new DefaultBceCredentials(AK, SK));
+
         aihcClient = new AihcClient(config);
     }
 
@@ -122,6 +167,23 @@ public class AihcClientTest {
         createDatasetVersionRequest.setStoragePath("");
         createDatasetVersionRequest.setMountPath("");
         CreateDatasetVersionResponse response = aihcClient.createDatasetVersion(createDatasetVersionRequest);
+        System.out.println(response);
+    }
+    /**
+     * createGroupService
+     *
+     */
+    @Test
+    public void createGroupServiceTest() {
+        CreateGroupServiceRequest createGroupServiceRequest = new CreateGroupServiceRequest();
+        createGroupServiceRequest.setClientToken("");
+        createGroupServiceRequest.setGroupName("");
+        createGroupServiceRequest.setAiGateway(null);
+        createGroupServiceRequest.setRoles(new ArrayList<>());
+        createGroupServiceRequest.setLlmScheduler(null);
+        createGroupServiceRequest.setDescription("");
+        createGroupServiceRequest.setPublicModel(null);
+        CreateGroupServiceResponse response = aihcClient.createGroupService(createGroupServiceRequest);
         System.out.println(response);
     }
     /**
@@ -182,6 +244,34 @@ public class AihcClientTest {
         System.out.println(response);
     }
     /**
+     * createService
+     *
+     */
+    @Test
+    public void createServiceTest() {
+        CreateServiceRequest createServiceRequest = new CreateServiceRequest();
+        createServiceRequest.setClientToken("");
+        createServiceRequest.setLog(null);
+        createServiceRequest.setInstanceCount(0);
+        createServiceRequest.setMisc(null);
+        createServiceRequest.setResourcePool(null);
+        createServiceRequest.setDeploy(null);
+        createServiceRequest.setName("");
+        createServiceRequest.setAcceleratorType("");
+        createServiceRequest.setWorkloadType("");
+        createServiceRequest.setContainers(new ArrayList<>());
+        createServiceRequest.setStorage(null);
+        createServiceRequest.setAccess(null);
+        createServiceRequest.setHpa(null);
+        createServiceRequest.setLlmScheduler(null);
+        createServiceRequest.setAlertConf(null);
+        createServiceRequest.setGroupName("");
+        createServiceRequest.setRoleName("");
+        createServiceRequest.setDescription("");
+        CreateServiceResponse response = aihcClient.createService(createServiceRequest);
+        System.out.println(response);
+    }
+    /**
      * deleteDataset
      *
      */
@@ -201,6 +291,17 @@ public class AihcClientTest {
         deleteDatasetVersionRequest.setDatasetId("");
         deleteDatasetVersionRequest.setVersionId("");
         aihcClient.deleteDatasetVersion(deleteDatasetVersionRequest);
+    }
+    /**
+     * deleteGroupService
+     *
+     */
+    @Test
+    public void deleteGroupServiceTest() {
+        DeleteGroupServiceRequest deleteGroupServiceRequest = new DeleteGroupServiceRequest();
+        deleteGroupServiceRequest.setServiceGroupId("");
+        DeleteGroupServiceResponse response = aihcClient.deleteGroupService(deleteGroupServiceRequest);
+        System.out.println(response);
     }
     /**
      * deleteJob
@@ -233,6 +334,29 @@ public class AihcClientTest {
         deleteModelVersionRequest.setModelId("");
         deleteModelVersionRequest.setVersionId("");
         aihcClient.deleteModelVersion(deleteModelVersionRequest);
+    }
+    /**
+     * deleteService
+     *
+     */
+    @Test
+    public void deleteServiceTest() {
+        DeleteServiceRequest deleteServiceRequest = new DeleteServiceRequest();
+        deleteServiceRequest.setServiceId("");
+        DeleteServiceResponse response = aihcClient.deleteService(deleteServiceRequest);
+        System.out.println(response);
+    }
+    /**
+     * deleteServicePod
+     *
+     */
+    @Test
+    public void deleteServicePodTest() {
+        DeleteServicePodRequest deleteServicePodRequest = new DeleteServicePodRequest();
+        deleteServicePodRequest.setServiceId("");
+        deleteServicePodRequest.setInstanceId("");
+        DeleteServicePodResponse response = aihcClient.deleteServicePod(deleteServicePodRequest);
+        System.out.println(response);
     }
     /**
      * describeDataset
@@ -284,6 +408,44 @@ public class AihcClientTest {
         describeDatasetsRequest.setPageNumber(0);
         describeDatasetsRequest.setPageSize(0);
         DescribeDatasetsResponse response = aihcClient.describeDatasets(describeDatasetsRequest);
+        System.out.println(response);
+    }
+    /**
+     * describeGroupService
+     *
+     */
+    @Test
+    public void describeGroupServiceTest() {
+        DescribeGroupServiceRequest describeGroupServiceRequest = new DescribeGroupServiceRequest();
+        describeGroupServiceRequest.setServiceGroupId("");
+        DescribeGroupServiceResponse response = aihcClient.describeGroupService(describeGroupServiceRequest);
+        System.out.println(response);
+    }
+    /**
+     * describeGroupServiceAccess
+     *
+     */
+    @Test
+    public void describeGroupServiceAccessTest() {
+        DescribeGroupServiceAccessRequest describeGroupServiceAccessRequest = new DescribeGroupServiceAccessRequest();
+        describeGroupServiceAccessRequest.setServiceGroupId("");
+        DescribeGroupServiceAccessResponse response = aihcClient.describeGroupServiceAccess(describeGroupServiceAccessRequest);
+        System.out.println(response);
+    }
+    /**
+     * describeGroupServices
+     *
+     */
+    @Test
+    public void describeGroupServicesTest() {
+        DescribeGroupServicesRequest describeGroupServicesRequest = new DescribeGroupServicesRequest();
+        describeGroupServicesRequest.setDescription("");
+        describeGroupServicesRequest.setPageNumber(0);
+        describeGroupServicesRequest.setPageSize(0);
+        describeGroupServicesRequest.setKeyword("");
+        describeGroupServicesRequest.setOrderBy("");
+        describeGroupServicesRequest.setOrder("");
+        DescribeGroupServicesResponse response = aihcClient.describeGroupServices(describeGroupServicesRequest);
         System.out.println(response);
     }
     /**
@@ -453,6 +615,142 @@ public class AihcClientTest {
         System.out.println(response);
     }
     /**
+     * describeService
+     *
+     */
+    @Test
+    public void describeServiceTest() {
+        DescribeServiceRequest describeServiceRequest = new DescribeServiceRequest();
+        describeServiceRequest.setServiceId("");
+        DescribeServiceResponse response = aihcClient.describeService(describeServiceRequest);
+        System.out.println(response);
+    }
+    /**
+     * describeServiceChangelog
+     *
+     */
+    @Test
+    public void describeServiceChangelogTest() {
+        DescribeServiceChangelogRequest describeServiceChangelogRequest = new DescribeServiceChangelogRequest();
+        describeServiceChangelogRequest.setChangeId("");
+        DescribeServiceChangelogResponse response = aihcClient.describeServiceChangelog(describeServiceChangelogRequest);
+        System.out.println(response);
+    }
+    /**
+     * describeServiceChangelogs
+     *
+     */
+    @Test
+    public void describeServiceChangelogsTest() {
+        DescribeServiceChangelogsRequest describeServiceChangelogsRequest = new DescribeServiceChangelogsRequest();
+        describeServiceChangelogsRequest.setServiceId("");
+        describeServiceChangelogsRequest.setChangeType(0);
+        describeServiceChangelogsRequest.setOrder("");
+        describeServiceChangelogsRequest.setOrderBy("");
+        describeServiceChangelogsRequest.setPageNumber(0);
+        describeServiceChangelogsRequest.setPageSize(0);
+        DescribeServiceChangelogsResponse response = aihcClient.describeServiceChangelogs(describeServiceChangelogsRequest);
+        System.out.println(response);
+    }
+    /**
+     * describeServiceLogs
+     *
+     */
+    @Test
+    public void describeServiceLogsTest() {
+        DescribeServiceLogsRequest describeServiceLogsRequest = new DescribeServiceLogsRequest();
+        describeServiceLogsRequest.setServiceId("");
+        describeServiceLogsRequest.setInstanceId("");
+        describeServiceLogsRequest.setStartTime("");
+        describeServiceLogsRequest.setEndTime("");
+        describeServiceLogsRequest.setKeywords("");
+        describeServiceLogsRequest.setSort("");
+        describeServiceLogsRequest.setMaxLines(0);
+        describeServiceLogsRequest.setMarker("");
+        DescribeServiceLogsResponse response = aihcClient.describeServiceLogs(describeServiceLogsRequest);
+        System.out.println(response);
+    }
+    /**
+     * describeServicePodGroups
+     *
+     */
+    @Test
+    public void describeServicePodGroupsTest() {
+        DescribeServicePodGroupsRequest describeServicePodGroupsRequest = new DescribeServicePodGroupsRequest();
+        describeServicePodGroupsRequest.setServiceId("");
+        DescribeServicePodGroupsResponse response = aihcClient.describeServicePodGroups(describeServicePodGroupsRequest);
+        System.out.println(response);
+    }
+    /**
+     * describeServicePods
+     *
+     */
+    @Test
+    public void describeServicePodsTest() {
+        DescribeServicePodsRequest describeServicePodsRequest = new DescribeServicePodsRequest();
+        describeServicePodsRequest.setServiceId("");
+        DescribeServicePodsResponse response = aihcClient.describeServicePods(describeServicePodsRequest);
+        System.out.println(response);
+    }
+    /**
+     * describeServiceStatus
+     *
+     */
+    @Test
+    public void describeServiceStatusTest() {
+        DescribeServiceStatusRequest describeServiceStatusRequest = new DescribeServiceStatusRequest();
+        describeServiceStatusRequest.setServiceId("");
+        DescribeServiceStatusResponse response = aihcClient.describeServiceStatus(describeServiceStatusRequest);
+        System.out.println(response);
+    }
+    /**
+     * describeServiceWebterminal
+     *
+     */
+    @Test
+    public void describeServiceWebterminalTest() {
+        DescribeServiceWebterminalRequest describeServiceWebterminalRequest = new DescribeServiceWebterminalRequest();
+        describeServiceWebterminalRequest.setServiceId("");
+        describeServiceWebterminalRequest.setInstanceId("");
+        describeServiceWebterminalRequest.setResourcePoolId("");
+        describeServiceWebterminalRequest.setQueue("");
+        describeServiceWebterminalRequest.setResourcePoolType("");
+        describeServiceWebterminalRequest.setCommandType("");
+        describeServiceWebterminalRequest.setHandshakeTimeoutSecond(0);
+        describeServiceWebterminalRequest.setPingTimeoutSecond(0);
+        DescribeServiceWebterminalResponse response = aihcClient.describeServiceWebterminal(describeServiceWebterminalRequest);
+        System.out.println(response);
+    }
+    /**
+     * describeServices
+     *
+     */
+    @Test
+    public void describeServicesTest() {
+        DescribeServicesRequest describeServicesRequest = new DescribeServicesRequest();
+        describeServicesRequest.setPageNumber(0);
+        describeServicesRequest.setPageSize(0);
+        describeServicesRequest.setOrderBy("");
+        describeServicesRequest.setOrder("");
+        describeServicesRequest.setKeyword("");
+        describeServicesRequest.setDescription("");
+        DescribeServicesResponse response = aihcClient.describeServices(describeServicesRequest);
+        System.out.println(response);
+    }
+    /**
+     * disableServicePod
+     *
+     */
+    @Test
+    public void disableServicePodTest() {
+        DisableServicePodRequest disableServicePodRequest = new DisableServicePodRequest();
+        disableServicePodRequest.setServiceId("");
+        disableServicePodRequest.setInstanceId("");
+        disableServicePodRequest.setBlock(false);
+        DisableServicePodResponse response = aihcClient.disableServicePod(disableServicePodRequest);
+        System.out.println(response);
+    }
+    /**
      * modifyDataset
      *
      */
@@ -490,6 +788,59 @@ public class AihcClientTest {
         modifyModelRequest.setName("");
         modifyModelRequest.setDescription("");
         aihcClient.modifyModel(modifyModelRequest);
+    }
+    /**
+     * modifyService
+     *
+     */
+    @Test
+    public void modifyServiceTest() {
+        ModifyServiceRequest modifyServiceRequest = new ModifyServiceRequest();
+        modifyServiceRequest.setServiceId("");
+        modifyServiceRequest.setDescription("");
+        modifyServiceRequest.setName("");
+        modifyServiceRequest.setAcceleratorType("");
+        modifyServiceRequest.setWorkloadType("");
+        modifyServiceRequest.setInstanceCount(0);
+        modifyServiceRequest.setResourcePool(null);
+        modifyServiceRequest.setStorage(null);
+        modifyServiceRequest.setContainers(new ArrayList<>());
+        modifyServiceRequest.setAccess(null);
+        modifyServiceRequest.setLog(null);
+        modifyServiceRequest.setDeploy(null);
+        modifyServiceRequest.setMisc(null);
+        modifyServiceRequest.setHpa(null);
+        modifyServiceRequest.setLlmScheduler(null);
+        modifyServiceRequest.setAlertConf(null);
+        modifyServiceRequest.setGroupName("");
+        modifyServiceRequest.setRoleName("");
+        ModifyServiceResponse response = aihcClient.modifyService(modifyServiceRequest);
+        System.out.println(response);
+    }
+    /**
+     * modifyServiceNetConfig
+     *
+     */
+    @Test
+    public void modifyServiceNetConfigTest() {
+        ModifyServiceNetConfigRequest modifyServiceNetConfigRequest = new ModifyServiceNetConfigRequest();
+        modifyServiceNetConfigRequest.setServiceId("");
+        modifyServiceNetConfigRequest.setPublicAccess(false);
+        modifyServiceNetConfigRequest.setEip("");
+        ModifyServiceNetConfigResponse response = aihcClient.modifyServiceNetConfig(modifyServiceNetConfigRequest);
+        System.out.println(response);
+    }
+    /**
+     * modifyServiceReplicas
+     *
+     */
+    @Test
+    public void modifyServiceReplicasTest() {
+        ModifyServiceReplicasRequest modifyServiceReplicasRequest = new ModifyServiceReplicasRequest();
+        modifyServiceReplicasRequest.setServiceId("");
+        modifyServiceReplicasRequest.setInstanceCount(0);
+        ModifyServiceReplicasResponse response = aihcClient.modifyServiceReplicas(modifyServiceReplicasRequest);
+        System.out.println(response);
     }
     /**
      * stopJob

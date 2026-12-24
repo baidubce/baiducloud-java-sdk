@@ -3,6 +3,7 @@ package com.baidubce.aihc.models;
 import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class JobItem {
@@ -44,6 +45,7 @@ public class JobItem {
     /**
      * job
      */
+    @JsonProperty("Job")
     private JobSpec job;
 
     /**
