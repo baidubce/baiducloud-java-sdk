@@ -10,11 +10,18 @@ import com.baidubce.internal.InternalRequest;
 import com.baidubce.http.HttpMethodName;
 import com.baidubce.model.AbstractBceRequest;
 import com.baidubce.auth.SignOptions;
+import com.baidubce.util.RequestBodyUtils;
 import java.util.Arrays;
 import java.util.HashSet;
 
+import com.baidubce.waf.models.CustomRuleListRequest;
+import com.baidubce.waf.models.CustomRuleListResponse;
+import com.baidubce.waf.models.DomainListRequest;
+import com.baidubce.waf.models.DomainListResponse;
 import com.baidubce.waf.models.InstanceListRequest;
 import com.baidubce.waf.models.InstanceListResponse;
+import com.baidubce.waf.models.WhiteRuleListRequest;
+import com.baidubce.waf.models.WhiteRuleListResponse;
 
 public class WafClient extends AbstractBceClient {
 
@@ -22,8 +29,11 @@ public class WafClient extends AbstractBceClient {
 
     private static final String VERSION_V1 = "v1";
     private static final String CONSTANT_WAF = "waf";
-    private static final String CONSTANT_INSTANCE = "instance";
+    private static final String CONSTANT_CUSTOM_RULES = "customRules";
     private static final String CONSTANT_LIST = "list";
+    private static final String CONSTANT_DOMAIN = "domain";
+    private static final String CONSTANT_INSTANCE = "instance";
+    private static final String CONSTANT_WHITE_RULES = "whiteRules";
 
     /**
     * Responsible for handling httpResponses from all service calls.
@@ -42,6 +52,30 @@ public class WafClient extends AbstractBceClient {
     */
     public WafClient(BceClientConfiguration clientConfiguration) {
         super(clientConfiguration, CLIENT_HANDLERS);
+    }
+
+    /**
+     * customRuleList
+     * 
+     * @param request 入参结构体
+     * @return CustomRuleListResponse
+     */
+    public CustomRuleListResponse customRuleList(CustomRuleListRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, VERSION_V1, CONSTANT_WAF, CONSTANT_CUSTOM_RULES, CONSTANT_LIST);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, CustomRuleListResponse.class);
+    }
+
+    /**
+     * domainList
+     * 
+     * @param request 入参结构体
+     * @return DomainListResponse
+     */
+    public DomainListResponse domainList(DomainListRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, VERSION_V1, CONSTANT_WAF, CONSTANT_DOMAIN, CONSTANT_LIST);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, DomainListResponse.class);
     }
 
     /**
@@ -74,6 +108,18 @@ public class WafClient extends AbstractBceClient {
             internalRequest.addParameter("wafType", request.getWafType());
         }
         return invokeHttpClient(internalRequest, InstanceListResponse.class);
+    }
+
+    /**
+     * whiteRuleList
+     * 
+     * @param request 入参结构体
+     * @return WhiteRuleListResponse
+     */
+    public WhiteRuleListResponse whiteRuleList(WhiteRuleListRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, VERSION_V1, CONSTANT_WAF, CONSTANT_WHITE_RULES, CONSTANT_LIST);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, WhiteRuleListResponse.class);
     }
 
     /**
