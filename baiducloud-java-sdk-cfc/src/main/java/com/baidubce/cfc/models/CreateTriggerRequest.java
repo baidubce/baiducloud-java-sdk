@@ -8,19 +8,19 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 public class CreateTriggerRequest extends BaseBceRequest {
 
     /**
-    * 函数BRN
+    * 被触发函数的 BRN。API Gateway 触发器须使用 $LATEST 版本。
     */
     @JsonProperty("Target")
     private String target;
 
     /**
-    * 触发源
+    * 触发源。API Gateway 格式为 api-gateway/分组ID/API名称。
     */
     @JsonProperty("Source")
     private String source;
 
     /**
-    * 触发器参数配置
+    * data
     */
     @JsonProperty("Data")
     private RelationConfiguration data;

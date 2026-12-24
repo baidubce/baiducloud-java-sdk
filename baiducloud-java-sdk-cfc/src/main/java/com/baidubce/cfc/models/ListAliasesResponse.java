@@ -9,11 +9,14 @@ import java.util.List;
 public class ListAliasesResponse extends BaseBceResponse {
 
     /**
-    * aliases
+    * 符合条件的别名列表。
     */
     @JsonProperty("Aliases")
     private List<AliasConfiguration> aliases;
 
+    /**
+    * 下一页起始偏移量。返回值中没有该字段时，说明没有下一页。
+    */
     @JsonProperty("NextMarker")
     private String nextMarker;
 

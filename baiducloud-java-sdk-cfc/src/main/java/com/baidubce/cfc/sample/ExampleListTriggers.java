@@ -21,6 +21,7 @@ public class ExampleListTriggers {
         CfcClient client = new CfcClient(bceClientConfig);
         ListTriggersRequest listTriggersRequest = new ListTriggersRequest();
         listTriggersRequest.setFunctionBrn("");
+        listTriggersRequest.setScopeType("");
         try {
             ListTriggersResponse response = client.listTriggers(listTriggersRequest);
             System.out.println(response.toJsonString());

@@ -7,42 +7,42 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 public class StopExecutionResponse extends BaseBceResponse {
 
     /**
-    * 执行的输入数据
+    * 本次执行的输入，以字符串返回。
     */
     private String input;
 
     /**
-    * 执行的输出信息，若还未执行完则为空字符串
+    * 本次执行的输出，尚无输出时可为空。
     */
     private String output;
 
     /**
-    * 执行的开始时间戳
+    * 执行开始的 Unix 时间戳，单位为毫秒。
     */
     private Long startedTime;
 
     /**
-    * 执行的结束时间戳，若未执行完则为0
+    * 执行结束的 Unix 时间戳，单位为毫秒。
     */
     private Long stoppedTime;
 
     /**
-    * 执行所属的工作流的名称
+    * 本次执行所属的工作流名称。
     */
     private String flowName;
 
     /**
-    * 执行的名称
+    * 执行名称，对应请求中的 executionName。
     */
     private String name;
 
     /**
-    * 执行的状态，可能的值有Fail/Succeed/Running/Stopped/Timeout
+    * 执行状态，可取 Running、Succeed、Fail、Stopped 或 Timeout。
     */
     private String status;
 
     /**
-    * 执行的工作流的定义
+    * 本次执行使用的工作流定义。
     */
     private String flowDefinition;
 

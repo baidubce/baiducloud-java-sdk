@@ -5,6 +5,7 @@ import com.baidubce.BceClientException;
 import com.baidubce.auth.DefaultBceCredentials;
 import com.baidubce.cfc.CfcClient;
 import com.baidubce.cfc.models.CreateFunctionRequest;
+import com.baidubce.cfc.models.CreateFunctionResponse;
 import com.baidubce.cfc.models.VpcConfig;
 import com.baidubce.cfc.models.Environment;
 import com.baidubce.cfc.models.Code;
@@ -24,7 +25,6 @@ public class ExampleCreateFunction {
         CfcClient client = new CfcClient(bceClientConfig);
         Code code = new Code();
         code.setZipFile("");
-        code.setPublish(false);
         code.setBosBucket("");
         code.setBosObject("");
 
@@ -37,22 +37,27 @@ public class ExampleCreateFunction {
         vpcConfig.setSecurityGroupIds(new ArrayList<>());
 
         CreateFunctionRequest createFunctionRequest = new CreateFunctionRequest();
-        createFunctionRequest.setCode(code);
-        createFunctionRequest.setDescription("");
-        createFunctionRequest.setEnvironment(environment);
         createFunctionRequest.setFunctionName("");
+        createFunctionRequest.setRuntime("");
+        createFunctionRequest.setCode(code);
+        createFunctionRequest.setPublish(false);
+        createFunctionRequest.setDescription("");
         createFunctionRequest.setHandler("");
         createFunctionRequest.setMemorySize(0);
-        createFunctionRequest.setRuntime("");
         createFunctionRequest.setTimeout(0);
+        createFunctionRequest.setEnvironment(environment);
+        createFunctionRequest.setRole("");
         createFunctionRequest.setLogType("");
         createFunctionRequest.setLogBosDir("");
-        createFunctionRequest.setVpcConfig(vpcConfig);
+        createFunctionRequest.setBlsLogSet("");
         createFunctionRequest.setDeadLetterTopic("");
+        createFunctionRequest.setVpcConfig(vpcConfig);
+        createFunctionRequest.setPodConcurrentQuota(0);
+        createFunctionRequest.setServiceName("");
         try {
-            client.createFunction(createFunctionRequest);
+            CreateFunctionResponse response = client.createFunction(createFunctionRequest);
+            System.out.println(response.toJsonString());
         } catch (BceClientException e) {
-            // 此处仅做打印展示，请谨慎对待异常处理，在工程项目中切勿直接忽略异常。
             System.out.println(e.getMessage());
         }
     }

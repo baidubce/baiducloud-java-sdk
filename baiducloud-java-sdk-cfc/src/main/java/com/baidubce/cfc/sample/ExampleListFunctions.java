@@ -21,8 +21,13 @@ public class ExampleListFunctions {
         CfcClient client = new CfcClient(bceClientConfig);
         ListFunctionsRequest listFunctionsRequest = new ListFunctionsRequest();
         listFunctionsRequest.setFunctionVersion("");
-        listFunctionsRequest.setMarker(0);
+        listFunctionsRequest.setMarker("");
         listFunctionsRequest.setMaxItems(0);
+        listFunctionsRequest.setPage(0);
+        listFunctionsRequest.setPageSize(0);
+        listFunctionsRequest.setSearchFN("");
+        listFunctionsRequest.setRuntime("");
+        listFunctionsRequest.setServiceName("");
         try {
             ListFunctionsResponse response = client.listFunctions(listFunctionsRequest);
             System.out.println(response.toJsonString());

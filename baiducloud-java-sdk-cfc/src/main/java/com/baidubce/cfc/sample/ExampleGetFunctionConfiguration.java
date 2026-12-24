@@ -5,7 +5,7 @@ import com.baidubce.BceClientException;
 import com.baidubce.auth.DefaultBceCredentials;
 import com.baidubce.cfc.CfcClient;
 import com.baidubce.cfc.models.GetFunctionConfigurationRequest;
-import com.baidubce.cfc.models.FunctionConfiguration;
+import com.baidubce.cfc.models.GetFunctionConfigurationResponse;
 
 public class ExampleGetFunctionConfiguration {
     public static void main(String[] args) {
@@ -23,9 +23,9 @@ public class ExampleGetFunctionConfiguration {
         getFunctionConfigurationRequest.setFunctionName("");
         getFunctionConfigurationRequest.setQualifier("");
         try {
-            FunctionConfiguration response = client.getFunctionConfiguration(getFunctionConfigurationRequest);
+            GetFunctionConfigurationResponse response = client.getFunctionConfiguration(getFunctionConfigurationRequest);
+            System.out.println(response.toJsonString());
         } catch (BceClientException e) {
-            // 此处仅做打印展示，请谨慎对待异常处理，在工程项目中切勿直接忽略异常。
             System.out.println(e.getMessage());
         }
     }

@@ -20,8 +20,8 @@ public class ExampleGetAlias {
 
         CfcClient client = new CfcClient(bceClientConfig);
         GetAliasRequest getAliasRequest = new GetAliasRequest();
-        getAliasRequest.setAliasName("");
         getAliasRequest.setFunctionName("");
+        getAliasRequest.setAliasName("");
         try {
             GetAliasResponse response = client.getAlias(getAliasRequest);
             System.out.println(response.toJsonString());

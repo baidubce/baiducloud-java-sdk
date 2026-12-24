@@ -9,13 +9,22 @@ import java.util.List;
 public class ListFunctionsResponse extends BaseBceResponse {
 
     /**
-    * FunctionConfiguration数组
+    * 本次查询返回的函数配置列表。
     */
     @JsonProperty("Functions")
     private List<FunctionConfiguration> functions;
 
+    /**
+    * 下一页起始偏移量。返回值中没有该字段时，说明没有下一页。
+    */
     @JsonProperty("NextMarker")
     private String nextMarker;
+
+    /**
+    * 使用 page 或 pageSize 查询时返回符合条件的记录总数。
+    */
+    @JsonProperty("Total")
+    private Long total;
 
     public List<FunctionConfiguration> getFunctions() {
         return functions;
@@ -35,9 +44,18 @@ public class ListFunctionsResponse extends BaseBceResponse {
         return this;
     }
 
+    public Long getTotal() {
+        return total;
+    }
+
+    public ListFunctionsResponse setTotal(Long total) {
+        this.total = total;
+        return this;
+    }
+
     @Override
     public String toString() {
-        return "ListFunctionsResponse{" + "functions=" + functions + "\n" + "nextMarker=" + nextMarker + "\n" + "}";
+        return "ListFunctionsResponse{" + "functions=" + functions + "\n" + "nextMarker=" + nextMarker + "\n" + "total=" + total + "\n" + "}";
     }
 
 }

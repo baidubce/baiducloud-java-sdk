@@ -6,6 +6,7 @@ import com.baidubce.auth.DefaultBceCredentials;
 import com.baidubce.cfc.CfcClient;
 import com.baidubce.cfc.models.UpdateAliasRequest;
 import com.baidubce.cfc.models.UpdateAliasResponse;
+import java.util.HashMap;
 
 public class ExampleUpdateAlias {
     public static void main(String[] args) {
@@ -24,6 +25,7 @@ public class ExampleUpdateAlias {
         updateAliasRequest.setAliasName("");
         updateAliasRequest.setFunctionVersion("");
         updateAliasRequest.setDescription("");
+        updateAliasRequest.setAdditionalVersionWeights(new HashMap<>());
         try {
             UpdateAliasResponse response = client.updateAlias(updateAliasRequest);
             System.out.println(response.toJsonString());

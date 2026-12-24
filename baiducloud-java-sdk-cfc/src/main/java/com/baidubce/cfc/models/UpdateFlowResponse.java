@@ -8,41 +8,41 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 public class UpdateFlowResponse extends BaseBceResponse {
 
     /**
-    * 工作流的名称
+    * 工作流名称。
     */
     private String name;
 
     /**
-    * 工作空间id
-    */
-    private String workspaceId;
-
-    /**
-    * 类型，当前为固定值\"FDL\"
+    * 工作流类型，当前为 FDL。
     */
     private String type;
 
     /**
-    * 工作流YAML定义
+    * YAML 格式的工作流定义。
     */
     private String definition;
 
     /**
-    * 工作流描述信息
+    * 工作流描述。
     */
     private String description;
 
     /**
-    * 工作流创建时间。[ISO-8601](https://www.w3.org/TR/NOTE-datetime)格式 (YYYY-MM-DDThh:mm:ss.sTZD)
+    * 工作流创建时间。
     */
     @JsonProperty("created_at")
     private String createdAt;
 
     /**
-    * 工作流更新时间。[ISO-8601](https://www.w3.org/TR/NOTE-datetime)格式 (YYYY-MM-DDThh:mm:ss.sTZD)
+    * 工作流最近一次修改时间。
     */
     @JsonProperty("updated_at")
     private String updatedAt;
+
+    /**
+    * 工作流所属工作空间 ID。
+    */
+    private String workspaceId;
 
     public String getName() {
         return name;
@@ -50,15 +50,6 @@ public class UpdateFlowResponse extends BaseBceResponse {
 
     public UpdateFlowResponse setName(String name) {
         this.name = name;
-        return this;
-    }
-
-    public String getWorkspaceId() {
-        return workspaceId;
-    }
-
-    public UpdateFlowResponse setWorkspaceId(String workspaceId) {
-        this.workspaceId = workspaceId;
         return this;
     }
 
@@ -107,10 +98,19 @@ public class UpdateFlowResponse extends BaseBceResponse {
         return this;
     }
 
+    public String getWorkspaceId() {
+        return workspaceId;
+    }
+
+    public UpdateFlowResponse setWorkspaceId(String workspaceId) {
+        this.workspaceId = workspaceId;
+        return this;
+    }
+
     @Override
     public String toString() {
-        return "UpdateFlowResponse{" + "name=" + name + "\n" + "workspaceId=" + workspaceId + "\n" + "type=" + type + "\n" + "definition=" + definition + "\n" + "description="
-                + description + "\n" + "createdAt=" + createdAt + "\n" + "updatedAt=" + updatedAt + "\n" + "}";
+        return "UpdateFlowResponse{" + "name=" + name + "\n" + "type=" + type + "\n" + "definition=" + definition + "\n" + "description=" + description + "\n" + "createdAt="
+                + createdAt + "\n" + "updatedAt=" + updatedAt + "\n" + "workspaceId=" + workspaceId + "\n" + "}";
     }
 
 }

@@ -15,7 +15,7 @@ public class SetReservedConcurrencyRequest extends BaseBceRequest {
     private String functionName;
 
     /**
-    * 函数预留并发度，并发度为函数可以并发执行的数量上限。当前账户的总并发度限额为100，已预留给函数的额度为0，剩余额度由非预留并发函数共享。 如需提高并发度限额，请提交工单申请。
+    * 预留并发度，最小为 1，最大值受账号并发配额限制。
     */
     @JsonProperty("ReservedConcurrentExecutions")
     private Integer reservedConcurrentExecutions;

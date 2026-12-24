@@ -7,12 +7,12 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 public class StopExecutionRequest extends BaseBceRequest {
 
     /**
-    * 工作流名称
+    * 工作流名称。
     */
     private String flowName;
 
     /**
-    * 执行工作流的名称
+    * 要停止的执行名称。
     */
     private String executionName;
 

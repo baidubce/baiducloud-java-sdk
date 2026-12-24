@@ -15,13 +15,13 @@ public class PublishVersionRequest extends BaseBceRequest {
     private String functionName;
 
     /**
-    * 版本描述 0-125
+    * 版本描述，最多 125 个字符。成功时在 VersionDesc 中返回。
     */
     @JsonProperty("Description")
     private String description;
 
     /**
-    * 您想要发布的部署包的SHA256散列。这将为您发布的代码提供验证。如果您提供此参数，则该值必须与发布成功的Latest版本的SHA256匹配
+    * 代码包的 SHA-256 摘要。传入时须与 $LATEST 当前使用的代码包摘要一致。
     */
     @JsonProperty("CodeSha256")
     private String codeSha256;

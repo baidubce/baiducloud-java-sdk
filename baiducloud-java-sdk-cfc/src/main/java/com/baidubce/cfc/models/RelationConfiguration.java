@@ -8,137 +8,463 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class RelationConfiguration {
     /**
-     * BOS 触发器订阅的资源
-     */
-    @JsonProperty("Resource")
-    private String resource;
-
-    /**
-     * BOS 或 CDN 触发器状态，可取 enabled 或 disabled
-     */
-    @JsonProperty("Status")
-    private String status;
-
-    /**
-     * 触发器事件类型。BOS 场景可以传入多个事件类型；CDN 场景传入一个事件类型
-     */
-    @JsonProperty("EventType")
-    private Object eventType;
-
-    /**
-     * BOS 触发器名称
+     * 触发器名称。API Gateway 写入时使用 API 名称，须与 Source 中的名称一致，长度为 4 至 100 个字符，以中文或英文字母开头，后续可用中文、英文字母、数字和下划线。
      */
     @JsonProperty("Name")
     private String name;
 
     /**
-     * HTTP 触发器的 URL 路径
+     * API Gateway 分组 ID。创建或更新时须与 Source 中的分组 ID 一致，查询时原样返回。
      */
-    @JsonProperty("ResourcePath")
-    private String resourcePath;
+    @JsonProperty("GroupID")
+    private String groupID;
 
     /**
-     * HTTP 触发器的方法，如 GET、HEAD
+     * API Gateway 查询返回的 API 名称。写入时使用 Name。
+     */
+    @JsonProperty("ApiName")
+    private String apiName;
+
+    /**
+     * API Gateway 查询返回的 API 标识。
+     */
+    @JsonProperty("ApiID")
+    private String apiID;
+
+    /**
+     * API Gateway 分组名称。
+     */
+    @JsonProperty("GroupName")
+    private String groupName;
+
+    /**
+     * 目标函数 BRN。API Gateway 从 Target 取得该值。
+     */
+    @JsonProperty("FunctionBrn")
+    private String functionBrn;
+
+    /**
+     * HTTP 请求方法。API Gateway 可指定 GET、POST、PUT、DELETE、PATCH、OPTIONS、HEAD、CONNECT、TRACE 或 ANY。
      */
     @JsonProperty("Method")
     private String method;
 
     /**
-     * HTTP 触发器的身份验证类型，可取 anonymous 或 iam
+     * API Gateway 的认证方式，支持 ANONYMOUS 和 APP。
      */
-    @JsonProperty("AuthType")
-    private String authType;
+    @JsonProperty("AuthConfig")
+    private String authConfig;
 
     /**
-     * HTTP trigger endpoint prefix returned by the service
+     * API Gateway 使用的请求协议。
+     */
+    @JsonProperty("Protocol")
+    private String protocol;
+
+    /**
+     * API Gateway 的目标部署阶段。
+     */
+    @JsonProperty("DeployStage")
+    private String deployStage;
+
+    /**
+     * API Gateway 查询返回的已部署阶段标签列表。
+     */
+    @JsonProperty("StageTag")
+    private List<String> stageTag;
+
+    /**
+     * 触发器的访问域名前缀。
      */
     @JsonProperty("EndpointPrefix")
     private String endpointPrefix;
 
     /**
-     * BOS object key prefix filter
+     * 网关接口或服务描述。
      */
-    @JsonProperty("Prefix")
-    private String prefix;
+    @JsonProperty("Description")
+    private String description;
 
     /**
-     * BOS object key suffix filter
+     * HTTP 或 API Gateway 的请求路径。
      */
-    @JsonProperty("Suffix")
-    private String suffix;
+    @JsonProperty("ResourcePath")
+    private String resourcePath;
 
     /**
-     * CDN 触发器的域名列表，事件类型为域名粒度时使用
+     * HTTP 触发器的认证方式。根据认证方式填写 JwtConfig 或 BearerConfig。
      */
-    @JsonProperty("Domains")
-    private List<String> domains;
+    @JsonProperty("AuthType")
+    private String authType;
 
     /**
-     * CDN 触发器的备注信息
+     * HTTP 触发器是否按二进制处理输入。
      */
-    @JsonProperty("Remark")
-    private String remark;
+    @JsonProperty("IsBinary")
+    private Boolean isBinary;
 
     /**
-     * Crontab 触发器关联的函数 BRN
+     * HTTP 触发器是否禁止公网访问。
+     */
+    @JsonProperty("InternetForbidden")
+    private Boolean internetForbidden;
+
+    /**
+     * jwtConfig
+     */
+    @JsonProperty("JwtConfig")
+    private TriggerJwtConfig jwtConfig;
+
+    /**
+     * bearerConfig
+     */
+    @JsonProperty("BearerConfig")
+    private TriggerBearerConfig bearerConfig;
+
+    /**
+     * HTTP 触发器或定时规则的 BRN。
      */
     @JsonProperty("Brn")
     private String brn;
 
     /**
-     * Crontab 触发器是否启用，可取 Enabled 或 Disabled
+     * 按触发源填写。BOS 使用字符串数组，CDN 和 CFC Edge 使用单个字符串。请直接传事件类型或数组。
+     */
+    @JsonProperty("EventType")
+    private Object eventType;
+
+    /**
+     * BOS 事件对应的资源范围。
+     */
+    @JsonProperty("Resource")
+    private String resource;
+
+    /**
+     * BOS 或 CDN 触发器的状态。
+     */
+    @JsonProperty("Status")
+    private String status;
+
+    /**
+     * BOS 对象键的前缀筛选条件。
+     */
+    @JsonProperty("Prefix")
+    private String prefix;
+
+    /**
+     * BOS 对象键的后缀筛选条件。
+     */
+    @JsonProperty("Suffix")
+    private String suffix;
+
+    /**
+     * CDN 触发域名或 AI 网关的自定义域名列表。
+     */
+    @JsonProperty("Domains")
+    private List<String> domains;
+
+    /**
+     * CFC Edge 触发域名。
+     */
+    @JsonProperty("Domain")
+    private String domain;
+
+    /**
+     * CFC Edge 触发路径。
+     */
+    @JsonProperty("Path")
+    private String path;
+
+    /**
+     * 触发器备注。
+     */
+    @JsonProperty("Remark")
+    private String remark;
+
+    /**
+     * 定时触发器的启用状态，取值为字符串 Enabled 或 Disabled。
      */
     @JsonProperty("Enabled")
     private String enabled;
 
     /**
-     * Crontab 触发器的输入配置
+     * 定时触发器传递给函数的事件文本。
      */
     @JsonProperty("Input")
     private String input;
 
     /**
-     * Crontab 触发器的计划表达式
+     * 定时触发规则，支持 cron 和 rate 表达式。
      */
     @JsonProperty("ScheduleExpression")
     private String scheduleExpression;
 
-    @JsonProperty("ApiID")
-    private String apiID;
-    @JsonProperty("ApiName")
-    private String apiName;
-    @JsonProperty("AuthConfig")
-    private String authConfig;
-    @JsonProperty("Description")
-    private String description;
-    @JsonProperty("FunctionBrn")
-    private String functionBrn;
-    @JsonProperty("GroupID")
-    private String groupID;
-    @JsonProperty("GroupId")
-    private String groupId;
-    @JsonProperty("GroupName")
-    private String groupName;
-    @JsonProperty("DeployStage")
-    private String deployStage;
-    @JsonProperty("Protocol")
-    private String protocol;
-    @JsonProperty("StageTag")
-    private Object stageTag;
-    @JsonProperty("AccessPath")
-    private String accessPath;
+    /**
+     * AI 网关实例 ID。
+     */
     @JsonProperty("InstanceId")
     private String instanceId;
+
+    /**
+     * AI 网关的 MCP 服务名称。
+     */
     @JsonProperty("McpServiceName")
     private String mcpServiceName;
+
+    /**
+     * AI 网关对外提供服务的路径，同一实例内唯一。
+     */
+    @JsonProperty("AccessPath")
+    private String accessPath;
+
+    /**
+     * 函数实例中提供服务的路径。
+     */
     @JsonProperty("UpstreamPath")
     private String upstreamPath;
+
+    /**
+     * AI 网关是否启用认证。
+     */
+    @JsonProperty("AuthEnabled")
+    private Boolean authEnabled;
+
+    /**
+     * AI 网关允许访问服务的消费者列表。
+     */
+    @JsonProperty("AllowedConsumers")
+    private List<String> allowedConsumers;
+
+    /**
+     * MCP 服务类型。
+     */
+    @JsonProperty("McpServiceType")
+    private String mcpServiceType;
+
+    /**
+     * MCP 服务传输协议。
+     */
+    @JsonProperty("McpProtocol")
+    private String mcpProtocol;
+
+    /**
+     * AI 网关查询返回的 MCP 服务主机列表。
+     */
+    @JsonProperty("McpServerHosts")
+    private List<String> mcpServerHosts;
+
+    /**
+     * AI 网关服务的创建时间。
+     */
+    @JsonProperty("CreateTime")
+    private String createTime;
+
+    /**
+     * BLS 日志流名称。
+     */
     @JsonProperty("LogStreamName")
     private String logStreamName;
+
+    /**
+     * BLS 日志集标识。
+     */
     @JsonProperty("Logrecord")
     private String logrecord;
+
+    /**
+     * BLS 触发间隔，单位为分钟，按字符串传入。
+     */
     @JsonProperty("TriggerInterval")
     private String triggerInterval;
+
+    public RelationConfiguration setName(String name) {
+        this.name = name;
+        return this;
+    }
+
+    public String getName() {
+        return this.name;
+    }
+
+    public RelationConfiguration setGroupID(String groupID) {
+        this.groupID = groupID;
+        return this;
+    }
+
+    public String getGroupID() {
+        return this.groupID;
+    }
+
+    public RelationConfiguration setApiName(String apiName) {
+        this.apiName = apiName;
+        return this;
+    }
+
+    public String getApiName() {
+        return this.apiName;
+    }
+
+    public RelationConfiguration setApiID(String apiID) {
+        this.apiID = apiID;
+        return this;
+    }
+
+    public String getApiID() {
+        return this.apiID;
+    }
+
+    public RelationConfiguration setGroupName(String groupName) {
+        this.groupName = groupName;
+        return this;
+    }
+
+    public String getGroupName() {
+        return this.groupName;
+    }
+
+    public RelationConfiguration setFunctionBrn(String functionBrn) {
+        this.functionBrn = functionBrn;
+        return this;
+    }
+
+    public String getFunctionBrn() {
+        return this.functionBrn;
+    }
+
+    public RelationConfiguration setMethod(String method) {
+        this.method = method;
+        return this;
+    }
+
+    public String getMethod() {
+        return this.method;
+    }
+
+    public RelationConfiguration setAuthConfig(String authConfig) {
+        this.authConfig = authConfig;
+        return this;
+    }
+
+    public String getAuthConfig() {
+        return this.authConfig;
+    }
+
+    public RelationConfiguration setProtocol(String protocol) {
+        this.protocol = protocol;
+        return this;
+    }
+
+    public String getProtocol() {
+        return this.protocol;
+    }
+
+    public RelationConfiguration setDeployStage(String deployStage) {
+        this.deployStage = deployStage;
+        return this;
+    }
+
+    public String getDeployStage() {
+        return this.deployStage;
+    }
+
+    public RelationConfiguration setStageTag(List<String> stageTag) {
+        this.stageTag = stageTag;
+        return this;
+    }
+
+    public List<String> getStageTag() {
+        return this.stageTag;
+    }
+
+    public RelationConfiguration setEndpointPrefix(String endpointPrefix) {
+        this.endpointPrefix = endpointPrefix;
+        return this;
+    }
+
+    public String getEndpointPrefix() {
+        return this.endpointPrefix;
+    }
+
+    public RelationConfiguration setDescription(String description) {
+        this.description = description;
+        return this;
+    }
+
+    public String getDescription() {
+        return this.description;
+    }
+
+    public RelationConfiguration setResourcePath(String resourcePath) {
+        this.resourcePath = resourcePath;
+        return this;
+    }
+
+    public String getResourcePath() {
+        return this.resourcePath;
+    }
+
+    public RelationConfiguration setAuthType(String authType) {
+        this.authType = authType;
+        return this;
+    }
+
+    public String getAuthType() {
+        return this.authType;
+    }
+
+    public RelationConfiguration setIsBinary(Boolean isBinary) {
+        this.isBinary = isBinary;
+        return this;
+    }
+
+    public Boolean getIsBinary() {
+        return this.isBinary;
+    }
+
+    public RelationConfiguration setInternetForbidden(Boolean internetForbidden) {
+        this.internetForbidden = internetForbidden;
+        return this;
+    }
+
+    public Boolean getInternetForbidden() {
+        return this.internetForbidden;
+    }
+
+    public RelationConfiguration setJwtConfig(TriggerJwtConfig jwtConfig) {
+        this.jwtConfig = jwtConfig;
+        return this;
+    }
+
+    public TriggerJwtConfig getJwtConfig() {
+        return this.jwtConfig;
+    }
+
+    public RelationConfiguration setBearerConfig(TriggerBearerConfig bearerConfig) {
+        this.bearerConfig = bearerConfig;
+        return this;
+    }
+
+    public TriggerBearerConfig getBearerConfig() {
+        return this.bearerConfig;
+    }
+
+    public RelationConfiguration setBrn(String brn) {
+        this.brn = brn;
+        return this;
+    }
+
+    public String getBrn() {
+        return this.brn;
+    }
+
+    public RelationConfiguration setEventType(Object eventType) {
+        this.eventType = eventType;
+        return this;
+    }
+
+    public Object getEventType() {
+        return this.eventType;
+    }
 
     public RelationConfiguration setResource(String resource) {
         this.resource = resource;
@@ -156,60 +482,6 @@ public class RelationConfiguration {
 
     public String getStatus() {
         return this.status;
-    }
-
-    public RelationConfiguration setEventType(Object eventType) {
-        this.eventType = eventType;
-        return this;
-    }
-
-    public Object getEventType() {
-        return this.eventType;
-    }
-
-    public RelationConfiguration setName(String name) {
-        this.name = name;
-        return this;
-    }
-
-    public String getName() {
-        return this.name;
-    }
-
-    public RelationConfiguration setResourcePath(String resourcePath) {
-        this.resourcePath = resourcePath;
-        return this;
-    }
-
-    public String getResourcePath() {
-        return this.resourcePath;
-    }
-
-    public RelationConfiguration setMethod(String method) {
-        this.method = method;
-        return this;
-    }
-
-    public String getMethod() {
-        return this.method;
-    }
-
-    public RelationConfiguration setAuthType(String authType) {
-        this.authType = authType;
-        return this;
-    }
-
-    public String getAuthType() {
-        return this.authType;
-    }
-
-    public RelationConfiguration setEndpointPrefix(String endpointPrefix) {
-        this.endpointPrefix = endpointPrefix;
-        return this;
-    }
-
-    public String getEndpointPrefix() {
-        return this.endpointPrefix;
     }
 
     public RelationConfiguration setPrefix(String prefix) {
@@ -239,6 +511,24 @@ public class RelationConfiguration {
         return this.domains;
     }
 
+    public RelationConfiguration setDomain(String domain) {
+        this.domain = domain;
+        return this;
+    }
+
+    public String getDomain() {
+        return this.domain;
+    }
+
+    public RelationConfiguration setPath(String path) {
+        this.path = path;
+        return this;
+    }
+
+    public String getPath() {
+        return this.path;
+    }
+
     public RelationConfiguration setRemark(String remark) {
         this.remark = remark;
         return this;
@@ -246,15 +536,6 @@ public class RelationConfiguration {
 
     public String getRemark() {
         return this.remark;
-    }
-
-    public RelationConfiguration setBrn(String brn) {
-        this.brn = brn;
-        return this;
-    }
-
-    public String getBrn() {
-        return this.brn;
     }
 
     public RelationConfiguration setEnabled(String enabled) {
@@ -284,116 +565,8 @@ public class RelationConfiguration {
         return this.scheduleExpression;
     }
 
-    public RelationConfiguration setApiID(String value) {
-        this.apiID = value;
-        return this;
-    }
-
-    public String getApiID() {
-        return this.apiID;
-    }
-
-    public RelationConfiguration setApiName(String value) {
-        this.apiName = value;
-        return this;
-    }
-
-    public String getApiName() {
-        return this.apiName;
-    }
-
-    public RelationConfiguration setAuthConfig(String value) {
-        this.authConfig = value;
-        return this;
-    }
-
-    public String getAuthConfig() {
-        return this.authConfig;
-    }
-
-    public RelationConfiguration setDescription(String value) {
-        this.description = value;
-        return this;
-    }
-
-    public String getDescription() {
-        return this.description;
-    }
-
-    public RelationConfiguration setFunctionBrn(String value) {
-        this.functionBrn = value;
-        return this;
-    }
-
-    public String getFunctionBrn() {
-        return this.functionBrn;
-    }
-
-    public RelationConfiguration setGroupID(String value) {
-        this.groupID = value;
-        return this;
-    }
-
-    public String getGroupID() {
-        return this.groupID;
-    }
-
-    public RelationConfiguration setGroupId(String value) {
-        this.groupId = value;
-        return this;
-    }
-
-    public String getGroupId() {
-        return this.groupId;
-    }
-
-    public RelationConfiguration setGroupName(String value) {
-        this.groupName = value;
-        return this;
-    }
-
-    public String getGroupName() {
-        return this.groupName;
-    }
-
-    public RelationConfiguration setDeployStage(String value) {
-        this.deployStage = value;
-        return this;
-    }
-
-    public String getDeployStage() {
-        return this.deployStage;
-    }
-
-    public RelationConfiguration setProtocol(String value) {
-        this.protocol = value;
-        return this;
-    }
-
-    public String getProtocol() {
-        return this.protocol;
-    }
-
-    public RelationConfiguration setStageTag(Object value) {
-        this.stageTag = value;
-        return this;
-    }
-
-    public Object getStageTag() {
-        return this.stageTag;
-    }
-
-    public RelationConfiguration setAccessPath(String value) {
-        this.accessPath = value;
-        return this;
-    }
-
-    public String getAccessPath() {
-        return this.accessPath;
-    }
-
-    public RelationConfiguration setInstanceId(String value) {
-        this.instanceId = value;
+    public RelationConfiguration setInstanceId(String instanceId) {
+        this.instanceId = instanceId;
         return this;
     }
 
@@ -401,8 +574,8 @@ public class RelationConfiguration {
         return this.instanceId;
     }
 
-    public RelationConfiguration setMcpServiceName(String value) {
-        this.mcpServiceName = value;
+    public RelationConfiguration setMcpServiceName(String mcpServiceName) {
+        this.mcpServiceName = mcpServiceName;
         return this;
     }
 
@@ -410,8 +583,17 @@ public class RelationConfiguration {
         return this.mcpServiceName;
     }
 
-    public RelationConfiguration setUpstreamPath(String value) {
-        this.upstreamPath = value;
+    public RelationConfiguration setAccessPath(String accessPath) {
+        this.accessPath = accessPath;
+        return this;
+    }
+
+    public String getAccessPath() {
+        return this.accessPath;
+    }
+
+    public RelationConfiguration setUpstreamPath(String upstreamPath) {
+        this.upstreamPath = upstreamPath;
         return this;
     }
 
@@ -419,8 +601,62 @@ public class RelationConfiguration {
         return this.upstreamPath;
     }
 
-    public RelationConfiguration setLogStreamName(String value) {
-        this.logStreamName = value;
+    public RelationConfiguration setAuthEnabled(Boolean authEnabled) {
+        this.authEnabled = authEnabled;
+        return this;
+    }
+
+    public Boolean getAuthEnabled() {
+        return this.authEnabled;
+    }
+
+    public RelationConfiguration setAllowedConsumers(List<String> allowedConsumers) {
+        this.allowedConsumers = allowedConsumers;
+        return this;
+    }
+
+    public List<String> getAllowedConsumers() {
+        return this.allowedConsumers;
+    }
+
+    public RelationConfiguration setMcpServiceType(String mcpServiceType) {
+        this.mcpServiceType = mcpServiceType;
+        return this;
+    }
+
+    public String getMcpServiceType() {
+        return this.mcpServiceType;
+    }
+
+    public RelationConfiguration setMcpProtocol(String mcpProtocol) {
+        this.mcpProtocol = mcpProtocol;
+        return this;
+    }
+
+    public String getMcpProtocol() {
+        return this.mcpProtocol;
+    }
+
+    public RelationConfiguration setMcpServerHosts(List<String> mcpServerHosts) {
+        this.mcpServerHosts = mcpServerHosts;
+        return this;
+    }
+
+    public List<String> getMcpServerHosts() {
+        return this.mcpServerHosts;
+    }
+
+    public RelationConfiguration setCreateTime(String createTime) {
+        this.createTime = createTime;
+        return this;
+    }
+
+    public String getCreateTime() {
+        return this.createTime;
+    }
+
+    public RelationConfiguration setLogStreamName(String logStreamName) {
+        this.logStreamName = logStreamName;
         return this;
     }
 
@@ -428,8 +664,8 @@ public class RelationConfiguration {
         return this.logStreamName;
     }
 
-    public RelationConfiguration setLogrecord(String value) {
-        this.logrecord = value;
+    public RelationConfiguration setLogrecord(String logrecord) {
+        this.logrecord = logrecord;
         return this;
     }
 
@@ -437,8 +673,8 @@ public class RelationConfiguration {
         return this.logrecord;
     }
 
-    public RelationConfiguration setTriggerInterval(String value) {
-        this.triggerInterval = value;
+    public RelationConfiguration setTriggerInterval(String triggerInterval) {
+        this.triggerInterval = triggerInterval;
         return this;
     }
 
@@ -446,12 +682,19 @@ public class RelationConfiguration {
         return this.triggerInterval;
     }
 
-
     @Override
     public String toString() {
-        return "RelationConfiguration{" + "resource=" + resource + "\n" + "status=" + status + "\n" + "eventType=" + eventType + "\n" + "name=" + name + "\n" + "resourcePath="
-                + resourcePath + "\n" + "method=" + method + "\n" + "authType=" + authType + "\n" + "domains=" + domains + "\n" + "remark=" + remark + "\n" + "brn=" + brn + "\n"
-                + "enabled=" + enabled + "\n" + "input=" + input + "\n" + "scheduleExpression=" + scheduleExpression + "\n" + "}";
+        return "RelationConfiguration{" + "name=" + name + "\n" + "groupID=" + groupID + "\n" + "apiName=" + apiName + "\n" + "apiID=" + apiID + "\n" + "groupName=" + groupName
+                + "\n" + "functionBrn=" + functionBrn + "\n" + "method=" + method + "\n" + "authConfig=" + authConfig + "\n" + "protocol=" + protocol + "\n" + "deployStage="
+                + deployStage + "\n" + "stageTag=" + stageTag + "\n" + "endpointPrefix=" + endpointPrefix + "\n" + "description=" + description + "\n" + "resourcePath="
+                + resourcePath + "\n" + "authType=" + authType + "\n" + "isBinary=" + isBinary + "\n" + "internetForbidden=" + internetForbidden + "\n" + "jwtConfig=" + jwtConfig
+                + "\n" + "bearerConfig=" + bearerConfig + "\n" + "brn=" + brn + "\n" + "eventType=" + eventType + "\n" + "resource=" + resource + "\n" + "status=" + status + "\n"
+                + "prefix=" + prefix + "\n" + "suffix=" + suffix + "\n" + "domains=" + domains + "\n" + "domain=" + domain + "\n" + "path=" + path + "\n" + "remark=" + remark
+                + "\n" + "enabled=" + enabled + "\n" + "input=" + input + "\n" + "scheduleExpression=" + scheduleExpression + "\n" + "instanceId=" + instanceId + "\n"
+                + "mcpServiceName=" + mcpServiceName + "\n" + "accessPath=" + accessPath + "\n" + "upstreamPath=" + upstreamPath + "\n" + "authEnabled=" + authEnabled + "\n"
+                + "allowedConsumers=" + allowedConsumers + "\n" + "mcpServiceType=" + mcpServiceType + "\n" + "mcpProtocol=" + mcpProtocol + "\n" + "mcpServerHosts="
+                + mcpServerHosts + "\n" + "createTime=" + createTime + "\n" + "logStreamName=" + logStreamName + "\n" + "logrecord=" + logrecord + "\n" + "triggerInterval="
+                + triggerInterval + "\n" + "}";
     }
 
 }

@@ -9,11 +9,14 @@ import java.util.List;
 public class ListVersionsByFunctionResponse extends BaseBceResponse {
 
     /**
-    * versions
+    * 当前页的版本及其函数配置。
     */
     @JsonProperty("Versions")
     private List<FunctionConfiguration> versions;
 
+    /**
+    * 下一页起始偏移量。返回值中没有该字段时，说明没有下一页。
+    */
     @JsonProperty("NextMarker")
     private String nextMarker;
 

@@ -7,22 +7,22 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 public class CreateFlowRequest extends BaseBceRequest {
 
     /**
-    * 工作流的名字，最大长度: 128，最小长度: 1
+    * 工作流名称，长度为 1 至 128 个字符。
     */
     private String name;
 
     /**
-    * 类型，当前为固定值 "FDL"
+    * 工作流类型，当前固定为 FDL。
     */
     private String type;
 
     /**
-    * 自定义的 yaml，最大长度10000
+    * YAML 格式的工作流定义，最长 10000 个字符。以 JSON 字符串传入，换行符须转义。
     */
     private String definition;
 
     /**
-    * 一个简短的说明 0-128字符
+    * 工作流描述，最多 128 个字符。
     */
     private String description;
 

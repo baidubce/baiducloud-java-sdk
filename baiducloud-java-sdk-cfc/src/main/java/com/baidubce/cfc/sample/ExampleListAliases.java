@@ -22,7 +22,7 @@ public class ExampleListAliases {
         ListAliasesRequest listAliasesRequest = new ListAliasesRequest();
         listAliasesRequest.setFunctionName("");
         listAliasesRequest.setFunctionVersion("");
-        listAliasesRequest.setMarker(0);
+        listAliasesRequest.setMarker("");
         listAliasesRequest.setMaxItems(0);
         try {
             ListAliasesResponse response = client.listAliases(listAliasesRequest);

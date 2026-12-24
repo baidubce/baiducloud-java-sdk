@@ -15,31 +15,31 @@ public class UpdateFunctionCodeRequest extends BaseBceRequest {
     private String functionName;
 
     /**
-    * 您要发布的zip包的 base64-encoded 注意zip包压缩目录的内容，而不是目录本身,你可以通过使用base64命令行工具获得base64编码后的代码包。
+    * Base64 编码的 ZIP 代码包。使用此字段时省略 BosBucket 和 BosObject。
     */
     @JsonProperty("ZipFile")
     private String zipFile;
 
     /**
-    * 如果选择从BOS更新代码，BosBucket名为Zip包所在的Bucket
+    * 存放代码包的 BOS 存储桶，与 BosObject 一起填写。
     */
     @JsonProperty("BosBucket")
     private String bosBucket;
 
     /**
-    * 如果选择从BOS更新代码，BosObject名为Zip包的名字
+    * 存储桶中 ZIP 代码包的对象键。
     */
     @JsonProperty("BosObject")
     private String bosObject;
 
     /**
-    * 是否直接发布
+    * 是否在代码更新后发布一个新的编号版本。默认为 false。
     */
     @JsonProperty("Publish")
     private Boolean publish;
 
     /**
-    * 这个布尔参数可用于测试您对CFC的请求，以更新CFC函数，并将一个版本作为原子操作发布。它将对你的代码进行所有必要的计算和验证，但是不会上传它或者发布一个版本。每次调用该操作时，所提供代码的CodeSha256散列值也将在响应中计算并返回。 暂未支持
+    * 当前服务端仍会执行更新。请勿使用此参数进行无写入的试运行。
     */
     @JsonProperty("DryRun")
     private Boolean dryRun;

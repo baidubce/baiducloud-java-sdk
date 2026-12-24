@@ -6,58 +6,70 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AliasConfiguration {
     /**
-     * 别名的唯一性资源标志符。
+     * 别名的百度云资源标识。
      */
     @JsonProperty("AliasBrn")
     private String aliasBrn;
 
     /**
-     * 同AliasBrn，兼容AWS Lambda。
+     * 与 AliasBrn 相同。
      */
     @JsonProperty("AliasArn")
     private String aliasArn;
 
     /**
-     * 函数的名称，由数字、字母、-或\_组成。长度限制为64个字符。
+     * 函数名称。
      */
     @JsonProperty("FunctionName")
     private String functionName;
 
     /**
-     * 函数版本。$LATEST表示最新，否则由数字组成。1-32字符。
+     * 别名指向的主版本。
      */
     @JsonProperty("FunctionVersion")
     private String functionVersion;
 
     /**
-     * 别名名称。1-128字符。
+     * 别名。
      */
     @JsonProperty("Name")
     private String name;
 
     /**
-     * 一个简短的说明，0-256字符。
+     * 别名描述。
      */
     @JsonProperty("Description")
     private String description;
 
     /**
-     * 用户ID（由数字、字母、下划线组成），长度限制128字符。
+     * 函数所属用户的标识。
      */
     @JsonProperty("Uid")
     private String uid;
 
     /**
-     * 别名最新更新时间。[ISO-8601 格式](https://www.w3.org/TR/NOTE-datetime) (YYYY-MM-DDThh:mm:ss.sTZD)。
+     * 最后修改时间，采用 RFC 3339 格式。
      */
     @JsonProperty("UpdatedAt")
     private String updatedAt;
 
     /**
-     * 别名创建时间。[ISO-8601 格式](https://www.w3.org/TR/NOTE-datetime) (YYYY-MM-DDThh:mm:ss.sTZD)。
+     * 创建时间，采用 RFC 3339 格式。
      */
     @JsonProperty("CreatedAt")
     private String createdAt;
+
+    /**
+     * 附加版本号，未配置时为空。
+     */
+    @JsonProperty("AdditionalVersion")
+    private String additionalVersion;
+
+    /**
+     * 分配给附加版本的流量比例，范围为 0 至 1。
+     */
+    @JsonProperty("AdditionalVersionWeight")
+    private Double additionalVersionWeight;
 
     public AliasConfiguration setAliasBrn(String aliasBrn) {
         this.aliasBrn = aliasBrn;
@@ -140,11 +152,29 @@ public class AliasConfiguration {
         return this.createdAt;
     }
 
+    public AliasConfiguration setAdditionalVersion(String additionalVersion) {
+        this.additionalVersion = additionalVersion;
+        return this;
+    }
+
+    public String getAdditionalVersion() {
+        return this.additionalVersion;
+    }
+
+    public AliasConfiguration setAdditionalVersionWeight(Double additionalVersionWeight) {
+        this.additionalVersionWeight = additionalVersionWeight;
+        return this;
+    }
+
+    public Double getAdditionalVersionWeight() {
+        return this.additionalVersionWeight;
+    }
+
     @Override
     public String toString() {
         return "AliasConfiguration{" + "aliasBrn=" + aliasBrn + "\n" + "aliasArn=" + aliasArn + "\n" + "functionName=" + functionName + "\n" + "functionVersion=" + functionVersion
                 + "\n" + "name=" + name + "\n" + "description=" + description + "\n" + "uid=" + uid + "\n" + "updatedAt=" + updatedAt + "\n" + "createdAt=" + createdAt + "\n"
-                + "}";
+                + "additionalVersion=" + additionalVersion + "\n" + "additionalVersionWeight=" + additionalVersionWeight + "\n" + "}";
     }
 
 }

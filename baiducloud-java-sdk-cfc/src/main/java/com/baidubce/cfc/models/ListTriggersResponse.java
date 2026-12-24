@@ -9,7 +9,7 @@ import java.util.List;
 public class ListTriggersResponse extends BaseBceResponse {
 
     /**
-    * relation
+    * 触发器关系列表。各项的 Data 结构取决于 Source。
     */
     @JsonProperty("Relation")
     private List<Relation> relation;

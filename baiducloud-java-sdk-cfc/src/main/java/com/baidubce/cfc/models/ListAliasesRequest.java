@@ -23,7 +23,7 @@ public class ListAliasesRequest extends BaseBceRequest {
     * marker
     */
     @JsonIgnore
-    private Integer marker;
+    private String marker;
 
     /**
     * maxItems
@@ -49,11 +49,11 @@ public class ListAliasesRequest extends BaseBceRequest {
         return this;
     }
 
-    public Integer getMarker() {
+    public String getMarker() {
         return marker;
     }
 
-    public ListAliasesRequest setMarker(Integer marker) {
+    public ListAliasesRequest setMarker(String marker) {
         this.marker = marker;
         return this;
     }

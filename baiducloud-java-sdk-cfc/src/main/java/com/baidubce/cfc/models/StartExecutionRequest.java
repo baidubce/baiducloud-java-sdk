@@ -7,17 +7,17 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 public class StartExecutionRequest extends BaseBceRequest {
 
     /**
-    * 工作流名称
+    * 工作流名称。
     */
     private String flowName;
 
     /**
-    * 执行工作流的名称
+    * 本次执行的名称。
     */
     private String executionName;
 
     /**
-    * 输入数据
+    * 执行输入。传递 JSON 时，先将内容序列化为字符串。
     */
     private String input;
 

@@ -13,12 +13,27 @@ public class ListTriggersRequest extends BaseBceRequest {
     @JsonIgnore
     private String functionBrn;
 
+    /**
+    * scopeType
+    */
+    @JsonIgnore
+    private String scopeType;
+
     public String getFunctionBrn() {
         return functionBrn;
     }
 
     public ListTriggersRequest setFunctionBrn(String functionBrn) {
         this.functionBrn = functionBrn;
+        return this;
+    }
+
+    public String getScopeType() {
+        return scopeType;
+    }
+
+    public ListTriggersRequest setScopeType(String scopeType) {
+        this.scopeType = scopeType;
         return this;
     }
 

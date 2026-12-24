@@ -8,7 +8,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 public class CreateTriggerResponse extends BaseBceResponse {
 
     /**
-    * 触发器关系信息
+    * relation
     */
     @JsonProperty("Relation")
     private Relation relation;

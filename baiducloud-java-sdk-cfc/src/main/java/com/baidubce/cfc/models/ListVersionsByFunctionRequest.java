@@ -17,7 +17,7 @@ public class ListVersionsByFunctionRequest extends BaseBceRequest {
     * marker
     */
     @JsonIgnore
-    private Integer marker;
+    private String marker;
 
     /**
     * maxItems
@@ -34,11 +34,11 @@ public class ListVersionsByFunctionRequest extends BaseBceRequest {
         return this;
     }
 
-    public Integer getMarker() {
+    public String getMarker() {
         return marker;
     }
 
-    public ListVersionsByFunctionRequest setMarker(Integer marker) {
+    public ListVersionsByFunctionRequest setMarker(String marker) {
         this.marker = marker;
         return this;
     }

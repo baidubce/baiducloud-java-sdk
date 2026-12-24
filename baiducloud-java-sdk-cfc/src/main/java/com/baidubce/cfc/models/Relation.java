@@ -6,25 +6,25 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class Relation {
     /**
-     * 触发器 ID
+     * 触发器关系标识。更新或删除时使用列表中对应的值。
      */
     @JsonProperty("RelationId")
     private String relationId;
 
     /**
-     * 关联策略的 statement-id
+     * 触发器关联的授权策略语句 ID。
      */
     @JsonProperty("Sid")
     private String sid;
 
     /**
-     * 触发源
+     * 触发源标识，格式取决于触发器类型。
      */
     @JsonProperty("Source")
     private String source;
 
     /**
-     * 触发函数 BRN
+     * 触发器绑定的目标函数 BRN。
      */
     @JsonProperty("Target")
     private String target;
@@ -33,7 +33,7 @@ public class Relation {
      * data
      */
     @JsonProperty("Data")
-    private RelationConfiguration data;
+    private RelationResponseConfiguration data;
 
     public Relation setRelationId(String relationId) {
         this.relationId = relationId;
@@ -71,12 +71,12 @@ public class Relation {
         return this.target;
     }
 
-    public Relation setData(RelationConfiguration data) {
+    public Relation setData(RelationResponseConfiguration data) {
         this.data = data;
         return this;
     }
 
-    public RelationConfiguration getData() {
+    public RelationResponseConfiguration getData() {
         return this.data;
     }
 

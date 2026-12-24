@@ -21,7 +21,7 @@ public class ExampleListVersionsByFunction {
         CfcClient client = new CfcClient(bceClientConfig);
         ListVersionsByFunctionRequest listVersionsByFunctionRequest = new ListVersionsByFunctionRequest();
         listVersionsByFunctionRequest.setFunctionName("");
-        listVersionsByFunctionRequest.setMarker(0);
+        listVersionsByFunctionRequest.setMarker("");
         listVersionsByFunctionRequest.setMaxItems(0);
         try {
             ListVersionsByFunctionResponse response = client.listVersionsByFunction(listVersionsByFunctionRequest);

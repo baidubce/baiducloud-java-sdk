@@ -24,8 +24,8 @@ public class ExampleGetFunction {
         getFunctionRequest.setQualifier("");
         try {
             GetFunctionResponse response = client.getFunction(getFunctionRequest);
+            System.out.println(response.toJsonString());
         } catch (BceClientException e) {
-            // 此处仅做打印展示，请谨慎对待异常处理，在工程项目中切勿直接忽略异常。
             System.out.println(e.getMessage());
         }
     }

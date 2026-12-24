@@ -7,7 +7,14 @@ import java.util.List;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class GetExecutionHistoryResponse extends BaseBceResponse {
 
+    /**
+    * 本次执行的历史事件列表。
+    */
     private List<ExecutionHistoryEvent> events;
+
+    /**
+    * 本次执行的名称。
+    */
     private String executionName;
 
     public List<ExecutionHistoryEvent> getEvents() {
@@ -30,8 +37,7 @@ public class GetExecutionHistoryResponse extends BaseBceResponse {
 
     @Override
     public String toString() {
-        return "GetExecutionHistoryResponse{" + "events=" + events + "\n"
-                + "executionName=" + executionName + "\n" + "}";
+        return "GetExecutionHistoryResponse{" + "events=" + events + "\n" + "executionName=" + executionName + "\n" + "}";
     }
 
 }

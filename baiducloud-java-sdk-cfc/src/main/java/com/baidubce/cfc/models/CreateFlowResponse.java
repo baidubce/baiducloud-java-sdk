@@ -8,33 +8,33 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 public class CreateFlowResponse extends BaseBceResponse {
 
     /**
-    * 工作流的名称，只能由数字、字母、-或\\_组成，必须以字母或\\_开头，长度小于64个字符
+    * 工作流名称。
     */
     private String name;
 
     /**
-    * 类型，当前为固定值 \"FDL\"
+    * 工作流类型，当前为 FDL。
     */
     private String type;
 
     /**
-    * 满足工作流语法规范的 yaml 定义
+    * YAML 格式的工作流定义。
     */
     private String definition;
 
     /**
-    * 工作流描述，0-128字符
+    * 工作流描述。
     */
     private String description;
 
     /**
-    * 工作流创建时间。[ISO-8601 格式](https://www.w3.org/TR/NOTE-datetime) (YYYY-MM-DDThh:mm:ss.sTZD)
+    * 工作流创建时间。
     */
     @JsonProperty("created_at")
     private String createdAt;
 
     /**
-    * 工作流最新更新时间。[ISO-8601 格式](https://www.w3.org/TR/NOTE-datetime) (YYYY-MM-DDThh:mm:ss.sTZD)
+    * 工作流最近一次修改时间。
     */
     @JsonProperty("updated_at")
     private String updatedAt;
@@ -95,8 +95,8 @@ public class CreateFlowResponse extends BaseBceResponse {
 
     @Override
     public String toString() {
-        return "CreateFlowResponse{" + "name=" + name + "\n" + "type=" + type + "\n" + "definition=" + definition + "\n" + "description=" + description + "\n"
-                + "createdAt=" + createdAt + "\n" + "updatedAt=" + updatedAt + "\n" + "}";
+        return "CreateFlowResponse{" + "name=" + name + "\n" + "type=" + type + "\n" + "definition=" + definition + "\n" + "description=" + description + "\n" + "createdAt="
+                + createdAt + "\n" + "updatedAt=" + updatedAt + "\n" + "}";
     }
 
 }

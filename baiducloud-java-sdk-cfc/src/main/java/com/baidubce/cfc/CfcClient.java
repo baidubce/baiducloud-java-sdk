@@ -18,20 +18,17 @@ import com.baidubce.common.BaseBceRequest;
 import com.baidubce.common.BaseBceResponse;
 
 import com.baidubce.cfc.models.CreateAliasRequest;
-import com.baidubce.cfc.models.CreateEventSourceMappingRequest;
-import com.baidubce.cfc.models.DeleteEventSourceMappingRequest;
-import com.baidubce.cfc.models.EventSourceMapping;
-import com.baidubce.cfc.models.GetEventSourceMappingRequest;
-import com.baidubce.cfc.models.ListEventSourceMappingsRequest;
-import com.baidubce.cfc.models.ListEventSourceMappingsResponse;
-import com.baidubce.cfc.models.UpdateEventSourceMappingRequest;
 import com.baidubce.cfc.models.CreateAliasResponse;
-import com.baidubce.cfc.models.CreateFunctionRequest;
-import com.baidubce.cfc.models.CreateTriggerRequest;
-import com.baidubce.cfc.models.CreateTriggerResponse;
+import com.baidubce.cfc.models.CreateEventSourceMappingRequest;
+import com.baidubce.cfc.models.CreateEventSourceMappingResponse;
 import com.baidubce.cfc.models.CreateFlowRequest;
 import com.baidubce.cfc.models.CreateFlowResponse;
+import com.baidubce.cfc.models.CreateFunctionRequest;
+import com.baidubce.cfc.models.CreateFunctionResponse;
+import com.baidubce.cfc.models.CreateTriggerRequest;
+import com.baidubce.cfc.models.CreateTriggerResponse;
 import com.baidubce.cfc.models.DeleteAliasRequest;
+import com.baidubce.cfc.models.DeleteEventSourceMappingRequest;
 import com.baidubce.cfc.models.DeleteFunctionRequest;
 import com.baidubce.cfc.models.DeleteReservedConcurrencyRequest;
 import com.baidubce.cfc.models.DeleteTriggerRequest;
@@ -40,18 +37,25 @@ import com.baidubce.cfc.models.DescribeExecutionRequest;
 import com.baidubce.cfc.models.DescribeExecutionResponse;
 import com.baidubce.cfc.models.DescribeFlowRequest;
 import com.baidubce.cfc.models.DescribeFlowResponse;
-import com.baidubce.cfc.models.InvocationsRequest;
-import com.baidubce.cfc.models.InvocationsResponse;
-import com.baidubce.cfc.models.FunctionConfiguration;
 import com.baidubce.cfc.models.GetAliasRequest;
 import com.baidubce.cfc.models.GetAliasResponse;
+import com.baidubce.cfc.models.GetEventSourceMappingRequest;
+import com.baidubce.cfc.models.GetEventSourceMappingResponse;
+import com.baidubce.cfc.models.GetExecutionHistoryRequest;
+import com.baidubce.cfc.models.GetExecutionHistoryResponse;
 import com.baidubce.cfc.models.GetFunctionConfigurationRequest;
+import com.baidubce.cfc.models.GetFunctionConfigurationResponse;
 import com.baidubce.cfc.models.GetFunctionRequest;
 import com.baidubce.cfc.models.GetFunctionResponse;
+import com.baidubce.cfc.models.InvocationsRequest;
+import com.baidubce.cfc.models.InvocationsResponse;
 import com.baidubce.cfc.models.ListAliasesRequest;
 import com.baidubce.cfc.models.ListAliasesResponse;
+import com.baidubce.cfc.models.ListEventSourceMappingsRequest;
+import com.baidubce.cfc.models.ListEventSourceMappingsResponse;
 import com.baidubce.cfc.models.ListExecutionsRequest;
 import com.baidubce.cfc.models.ListExecutionsResponse;
+import com.baidubce.cfc.models.ListFlowResponse;
 import com.baidubce.cfc.models.ListFunctionsRequest;
 import com.baidubce.cfc.models.ListFunctionsResponse;
 import com.baidubce.cfc.models.ListTriggersRequest;
@@ -60,43 +64,46 @@ import com.baidubce.cfc.models.ListVersionsByFunctionRequest;
 import com.baidubce.cfc.models.ListVersionsByFunctionResponse;
 import com.baidubce.cfc.models.PublishVersionRequest;
 import com.baidubce.cfc.models.PublishVersionResponse;
-import com.baidubce.cfc.models.GetExecutionHistoryRequest;
-import com.baidubce.cfc.models.GetExecutionHistoryResponse;
 import com.baidubce.cfc.models.SetReservedConcurrencyRequest;
+import com.baidubce.cfc.models.SetReservedConcurrencyResponse;
 import com.baidubce.cfc.models.StartExecutionRequest;
 import com.baidubce.cfc.models.StartExecutionResponse;
 import com.baidubce.cfc.models.StopExecutionRequest;
 import com.baidubce.cfc.models.StopExecutionResponse;
 import com.baidubce.cfc.models.UpdateAliasRequest;
 import com.baidubce.cfc.models.UpdateAliasResponse;
-import com.baidubce.cfc.models.UpdateFunctionCodeRequest;
-import com.baidubce.cfc.models.UpdateFunctionConfigRequest;
-import com.baidubce.cfc.models.UpdateTriggerRequest;
-import com.baidubce.cfc.models.UpdateTriggerResponse;
+import com.baidubce.cfc.models.UpdateEventSourceMappingRequest;
+import com.baidubce.cfc.models.UpdateEventSourceMappingResponse;
 import com.baidubce.cfc.models.UpdateFlowRequest;
 import com.baidubce.cfc.models.UpdateFlowResponse;
-import com.baidubce.cfc.models.ListFlowResponse;
+import com.baidubce.cfc.models.UpdateFunctionCodeRequest;
+import com.baidubce.cfc.models.UpdateFunctionCodeResponse;
+import com.baidubce.cfc.models.UpdateFunctionConfigRequest;
+import com.baidubce.cfc.models.UpdateFunctionConfigResponse;
+import com.baidubce.cfc.models.UpdateTriggerRequest;
+import com.baidubce.cfc.models.UpdateTriggerResponse;
 
 public class CfcClient extends AbstractBceClient {
 
     private static final String[] HEADERS_TO_SIGN = {"host", "x-bce-date"};
 
     private static final String CONSTANT_V1 = "v1";
+    private static final String CONSTANT_EVENT_SOURCE_MAPPINGS = "event-source-mappings";
+    private static final String CONSTANT_FLOW = "flow";
+    private static final String CONSTANT_FLOWS = "flows";
     private static final String CONSTANT_RELATION = "relation";
     private static final String CONSTANT_FUNCTIONS = "functions";
     private static final String CONSTANT_CONFIGURATION = "configuration";
     private static final String CONSTANT_EXECUTION = "execution";
     private static final String CONSTANT_START = "start";
+    private static final String CONSTANT_INVOCATIONS = "invocations";
     private static final String CONSTANT_ALIASES = "aliases";
-    private static final String CONSTANT_FLOW = "flow";
-    private static final String CONSTANT_FLOWS = "flows";
+    private static final String CONSTANT_HISTORY = "history";
     private static final String CONSTANT_CONCURRENCY = "concurrency";
     private static final String CONSTANT_VERSIONS = "versions";
     private static final String CONSTANT_STOP = "stop";
     private static final String CONSTANT_EXECUTIONS = "executions";
     private static final String CONSTANT_CODE = "code";
-    private static final String CONSTANT_HISTORY = "history";
-    private static final String CONSTANT_INVOCATIONS = "invocations";
 
     /**
     * Responsible for handling httpResponses from all service calls.
@@ -130,74 +137,15 @@ public class CfcClient extends AbstractBceClient {
     }
 
     /**
-     * createFunction
+     * createEventSourceMapping
      * 
      * @param request 入参结构体
-     * @return function configuration
+     * @return CreateEventSourceMappingResponse
      */
-    public FunctionConfiguration createFunction(CreateFunctionRequest request) {
-        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_V1, CONSTANT_FUNCTIONS);
+    public CreateEventSourceMappingResponse createEventSourceMapping(CreateEventSourceMappingRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_V1, CONSTANT_EVENT_SOURCE_MAPPINGS);
         RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
-        return invokeHttpClient(internalRequest, FunctionConfiguration.class);
-    }
-
-    /**
-     * createTrigger
-     * 
-     * @param request 入参结构体
-     * @return CreateTriggerResponse
-     */
-    public CreateTriggerResponse createTrigger(CreateTriggerRequest request) {
-        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_V1, CONSTANT_RELATION);
-        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
-        return invokeHttpClient(internalRequest, CreateTriggerResponse.class);
-    }
-
-
-    /** Creates an event source mapping. */
-    public EventSourceMapping createEventSourceMapping(CreateEventSourceMappingRequest request) {
-        InternalRequest internalRequest = this.createRequest(
-                request, HttpMethodName.POST, CONSTANT_V1, "event-source-mappings");
-        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
-        return invokeHttpClient(internalRequest, EventSourceMapping.class);
-    }
-
-    /** Gets an event source mapping by UUID. */
-    public EventSourceMapping getEventSourceMapping(GetEventSourceMappingRequest request) {
-        InternalRequest internalRequest = this.createRequest(
-                request, HttpMethodName.GET, CONSTANT_V1, "event-source-mappings", request.getUuid());
-        return invokeHttpClient(internalRequest, EventSourceMapping.class);
-    }
-
-    /** Lists event source mappings, optionally filtered by function. */
-    public ListEventSourceMappingsResponse listEventSourceMappings(ListEventSourceMappingsRequest request) {
-        InternalRequest internalRequest = this.createRequest(
-                request, HttpMethodName.GET, CONSTANT_V1, "event-source-mappings");
-        if (request.getFunctionName() != null) {
-            internalRequest.addParameter("FunctionName", request.getFunctionName());
-        }
-        if (request.getMarker() != null) {
-            internalRequest.addParameter("Marker", request.getMarker());
-        }
-        if (request.getMaxItems() != null) {
-            internalRequest.addParameter("MaxItems", request.getMaxItems().toString());
-        }
-        return invokeHttpClient(internalRequest, ListEventSourceMappingsResponse.class);
-    }
-
-    /** Updates an event source mapping by UUID. */
-    public EventSourceMapping updateEventSourceMapping(UpdateEventSourceMappingRequest request) {
-        InternalRequest internalRequest = this.createRequest(
-                request, HttpMethodName.PUT, CONSTANT_V1, "event-source-mappings", request.getUuid());
-        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
-        return invokeHttpClient(internalRequest, EventSourceMapping.class);
-    }
-
-    /** Deletes an event source mapping by UUID. */
-    public void deleteEventSourceMapping(DeleteEventSourceMappingRequest request) {
-        InternalRequest internalRequest = this.createRequest(
-                request, HttpMethodName.DELETE, CONSTANT_V1, "event-source-mappings", request.getUuid());
-        invokeHttpClient(internalRequest, BaseBceResponse.class);
+        return invokeHttpClient(internalRequest, CreateEventSourceMappingResponse.class);
     }
 
     /**
@@ -213,6 +161,30 @@ public class CfcClient extends AbstractBceClient {
     }
 
     /**
+     * createFunction
+     * 
+     * @param request 入参结构体
+     * @return CreateFunctionResponse
+     */
+    public CreateFunctionResponse createFunction(CreateFunctionRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_V1, CONSTANT_FUNCTIONS);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, CreateFunctionResponse.class);
+    }
+
+    /**
+     * createTrigger
+     * 
+     * @param request 入参结构体
+     * @return CreateTriggerResponse
+     */
+    public CreateTriggerResponse createTrigger(CreateTriggerRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_V1, CONSTANT_RELATION);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, CreateTriggerResponse.class);
+    }
+
+    /**
      * deleteAlias
      * 
      * @param request 入参结构体
@@ -220,6 +192,16 @@ public class CfcClient extends AbstractBceClient {
     public void deleteAlias(DeleteAliasRequest request) {
         InternalRequest internalRequest =
                 this.createRequest(request, HttpMethodName.DELETE, CONSTANT_V1, CONSTANT_FUNCTIONS, request.getFunctionName(), CONSTANT_ALIASES, request.getAliasName());
+        invokeHttpClient(internalRequest, BaseBceResponse.class);
+    }
+
+    /**
+     * deleteEventSourceMapping
+     * 
+     * @param request 入参结构体
+     */
+    public void deleteEventSourceMapping(DeleteEventSourceMappingRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.DELETE, CONSTANT_V1, CONSTANT_EVENT_SOURCE_MAPPINGS, request.getUUID());
         invokeHttpClient(internalRequest, BaseBceResponse.class);
     }
 
@@ -310,29 +292,6 @@ public class CfcClient extends AbstractBceClient {
     }
 
     /**
-     * invocations
-     * 
-     * @param request 入参结构体
-     * @return raw invocation response; the caller must close it after consuming the content stream
-     */
-    public InvocationsResponse invocations(InvocationsRequest request) {
-        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_V1, CONSTANT_FUNCTIONS, request.getFunctionName(), CONSTANT_INVOCATIONS);
-        if (request.getInvocationType() != null) {
-            internalRequest.addParameter("InvocationType", request.getInvocationType());
-        }
-        if (request.getLogType() != null) {
-            internalRequest.addParameter("LogType", request.getLogType());
-        }
-        if (request.getQualifier() != null) {
-            internalRequest.addParameter("Qualifier", request.getQualifier());
-        }
-        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
-        HttpResponseHandler[] streamHandlers = new HttpResponseHandler[]{new BceMetadataResponseHandler(),
-                new BceErrorResponseHandler(), new BceStreamResponseHandler()};
-        return invokeHttpClient(internalRequest, InvocationsResponse.class, streamHandlers);
-    }
-
-    /**
      * getAlias
      * 
      * @param request 入参结构体
@@ -345,128 +304,14 @@ public class CfcClient extends AbstractBceClient {
     }
 
     /**
-     * getFunction
+     * getEventSourceMapping
      * 
      * @param request 入参结构体
-     * @return function code location and configuration
+     * @return GetEventSourceMappingResponse
      */
-    public GetFunctionResponse getFunction(GetFunctionRequest request) {
-        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, CONSTANT_V1, CONSTANT_FUNCTIONS, request.getFunctionName());
-        if (request.getQualifier() != null) {
-            internalRequest.addParameter("Qualifier", request.getQualifier());
-        }
-        return invokeHttpClient(internalRequest, GetFunctionResponse.class);
-    }
-
-    /**
-     * getFunctionConfiguration
-     * 
-     * @param request 入参结构体
-     * @return function configuration
-     */
-    public FunctionConfiguration getFunctionConfiguration(GetFunctionConfigurationRequest request) {
-        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, CONSTANT_V1, CONSTANT_FUNCTIONS, request.getFunctionName(), CONSTANT_CONFIGURATION);
-        if (request.getQualifier() != null) {
-            internalRequest.addParameter("Qualifier", request.getQualifier());
-        }
-        return invokeHttpClient(internalRequest, FunctionConfiguration.class);
-    }
-
-    /**
-     * listAliases
-     * 
-     * @param request 入参结构体
-     * @return ListAliasesResponse
-     */
-    public ListAliasesResponse listAliases(ListAliasesRequest request) {
-        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, CONSTANT_V1, CONSTANT_FUNCTIONS, request.getFunctionName(), CONSTANT_ALIASES);
-        if (request.getFunctionVersion() != null) {
-            internalRequest.addParameter("FunctionVersion", request.getFunctionVersion());
-        }
-        if (request.getMarker() != null) {
-            internalRequest.addParameter("Marker", String.valueOf(request.getMarker()));
-        }
-        if (request.getMaxItems() != null) {
-            internalRequest.addParameter("MaxItems", String.valueOf(request.getMaxItems()));
-        }
-        return invokeHttpClient(internalRequest, ListAliasesResponse.class);
-    }
-
-    /**
-     * listExecutions
-     * 
-     * @param request 入参结构体
-     * @return ListExecutionsResponse
-     */
-    public ListExecutionsResponse listExecutions(ListExecutionsRequest request) {
-        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, CONSTANT_V1, CONSTANT_EXECUTIONS);
-        if (request.getFlowName() != null) {
-            internalRequest.addParameter("flowName", request.getFlowName());
-        }
-        return invokeHttpClient(internalRequest, ListExecutionsResponse.class);
-    }
-
-    /**
-     * listFunctions
-     * 
-     * @param request 入参结构体
-     * @return ListFunctionsResponse
-     */
-    public ListFunctionsResponse listFunctions(ListFunctionsRequest request) {
-        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, CONSTANT_V1, CONSTANT_FUNCTIONS);
-        if (request.getFunctionVersion() != null) {
-            internalRequest.addParameter("FunctionVersion", request.getFunctionVersion());
-        }
-        if (request.getMarker() != null) {
-            internalRequest.addParameter("Marker", String.valueOf(request.getMarker()));
-        }
-        if (request.getMaxItems() != null) {
-            internalRequest.addParameter("MaxItems", String.valueOf(request.getMaxItems()));
-        }
-        return invokeHttpClient(internalRequest, ListFunctionsResponse.class);
-    }
-
-    /**
-     * listTriggers
-     * 
-     * @param request 入参结构体
-     * @return ListTriggersResponse
-     */
-    public ListTriggersResponse listTriggers(ListTriggersRequest request) {
-        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, CONSTANT_V1, CONSTANT_RELATION);
-        if (request.getFunctionBrn() != null) {
-            internalRequest.addParameter("FunctionBrn", request.getFunctionBrn());
-        }
-        return invokeHttpClient(internalRequest, ListTriggersResponse.class);
-    }
-
-    /**
-     * listVersionsByFunction
-     * 
-     * @param request 入参结构体
-     * @return ListVersionsByFunctionResponse
-     */
-    public ListVersionsByFunctionResponse listVersionsByFunction(ListVersionsByFunctionRequest request) {
-        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, CONSTANT_V1, CONSTANT_FUNCTIONS, request.getFunctionName(), CONSTANT_VERSIONS);
-        if (request.getMarker() != null) {
-            internalRequest.addParameter("Marker", String.valueOf(request.getMarker()));
-        }
-        if (request.getMaxItems() != null) {
-            internalRequest.addParameter("MaxItems", String.valueOf(request.getMaxItems()));
-        }
-        return invokeHttpClient(internalRequest, ListVersionsByFunctionResponse.class);
-    }
-
-    /**
-     * publishVersion
-     * 
-     * @param request 入参结构体
-     * @return PublishVersionResponse
-     */
-    public PublishVersionResponse publishVersion(PublishVersionRequest request) {
-        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_V1, CONSTANT_FUNCTIONS, request.getFunctionName(), CONSTANT_VERSIONS);
-        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
-        return invokeHttpClient(internalRequest, PublishVersionResponse.class);
+    public GetEventSourceMappingResponse getEventSourceMapping(GetEventSourceMappingRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, CONSTANT_V1, CONSTANT_EVENT_SOURCE_MAPPINGS, request.getUUID());
+        return invokeHttpClient(internalRequest, GetEventSourceMappingResponse.class);
     }
 
     /**
@@ -490,14 +335,212 @@ public class CfcClient extends AbstractBceClient {
     }
 
     /**
+     * getFunction
+     * 
+     * @param request 入参结构体
+     * @return GetFunctionResponse
+     */
+    public GetFunctionResponse getFunction(GetFunctionRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, CONSTANT_V1, CONSTANT_FUNCTIONS, request.getFunctionName());
+        if (request.getQualifier() != null) {
+            internalRequest.addParameter("Qualifier", request.getQualifier());
+        }
+        return invokeHttpClient(internalRequest, GetFunctionResponse.class);
+    }
+
+    /**
+     * getFunctionConfiguration
+     * 
+     * @param request 入参结构体
+     * @return GetFunctionConfigurationResponse
+     */
+    public GetFunctionConfigurationResponse getFunctionConfiguration(GetFunctionConfigurationRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, CONSTANT_V1, CONSTANT_FUNCTIONS, request.getFunctionName(), CONSTANT_CONFIGURATION);
+        if (request.getQualifier() != null) {
+            internalRequest.addParameter("Qualifier", request.getQualifier());
+        }
+        return invokeHttpClient(internalRequest, GetFunctionConfigurationResponse.class);
+    }
+
+    /**
+     * invocations
+     * 
+     * @param request 入参结构体
+     * @return InvocationsResponse
+     */
+    public InvocationsResponse invocations(InvocationsRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_V1, CONSTANT_FUNCTIONS, request.getFunctionName(), CONSTANT_INVOCATIONS);
+        if (request.getInvocationType() != null) {
+            internalRequest.addParameter("InvocationType", request.getInvocationType());
+        }
+        if (request.getLogType() != null) {
+            internalRequest.addParameter("LogType", request.getLogType());
+        }
+        if (request.getQualifier() != null) {
+            internalRequest.addParameter("Qualifier", request.getQualifier());
+        }
+        if (request.getBody() != null) {
+            RequestBodyUtils.fillPayloadAsStream(internalRequest, request.getBody());
+        }
+        HttpResponseHandler[] streamHandlers = new HttpResponseHandler[]{new BceMetadataResponseHandler(), new BceStreamResponseHandler(), new BceErrorResponseHandler()};
+        return invokeHttpClient(internalRequest, InvocationsResponse.class, streamHandlers);
+    }
+
+    /**
+     * listAliases
+     * 
+     * @param request 入参结构体
+     * @return ListAliasesResponse
+     */
+    public ListAliasesResponse listAliases(ListAliasesRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, CONSTANT_V1, CONSTANT_FUNCTIONS, request.getFunctionName(), CONSTANT_ALIASES);
+        if (request.getFunctionVersion() != null) {
+            internalRequest.addParameter("FunctionVersion", request.getFunctionVersion());
+        }
+        if (request.getMarker() != null) {
+            internalRequest.addParameter("Marker", request.getMarker());
+        }
+        if (request.getMaxItems() != null) {
+            internalRequest.addParameter("MaxItems", String.valueOf(request.getMaxItems()));
+        }
+        return invokeHttpClient(internalRequest, ListAliasesResponse.class);
+    }
+
+    /**
+     * listEventSourceMappings
+     * 
+     * @param request 入参结构体
+     * @return ListEventSourceMappingsResponse
+     */
+    public ListEventSourceMappingsResponse listEventSourceMappings(ListEventSourceMappingsRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, CONSTANT_V1, CONSTANT_EVENT_SOURCE_MAPPINGS);
+        if (request.getFunctionName() != null) {
+            internalRequest.addParameter("FunctionName", request.getFunctionName());
+        }
+        if (request.getMarker() != null) {
+            internalRequest.addParameter("Marker", request.getMarker());
+        }
+        if (request.getMaxItems() != null) {
+            internalRequest.addParameter("MaxItems", String.valueOf(request.getMaxItems()));
+        }
+        return invokeHttpClient(internalRequest, ListEventSourceMappingsResponse.class);
+    }
+
+    /**
+     * listExecutions
+     * 
+     * @param request 入参结构体
+     * @return ListExecutionsResponse
+     */
+    public ListExecutionsResponse listExecutions(ListExecutionsRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, CONSTANT_V1, CONSTANT_EXECUTIONS);
+        if (request.getFlowName() != null) {
+            internalRequest.addParameter("flowName", request.getFlowName());
+        }
+        return invokeHttpClient(internalRequest, ListExecutionsResponse.class);
+    }
+
+    /**
+     * listFlow
+     * 
+     * @return ListFlowResponse
+     */
+    public ListFlowResponse listFlow() {
+        InternalRequest internalRequest = this.createRequest(new BaseBceRequest(), HttpMethodName.GET, CONSTANT_V1, CONSTANT_FLOWS);
+        return invokeHttpClient(internalRequest, ListFlowResponse.class);
+    }
+
+    /**
+     * listFunctions
+     * 
+     * @param request 入参结构体
+     * @return ListFunctionsResponse
+     */
+    public ListFunctionsResponse listFunctions(ListFunctionsRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, CONSTANT_V1, CONSTANT_FUNCTIONS);
+        if (request.getFunctionVersion() != null) {
+            internalRequest.addParameter("FunctionVersion", request.getFunctionVersion());
+        }
+        if (request.getMarker() != null) {
+            internalRequest.addParameter("Marker", request.getMarker());
+        }
+        if (request.getMaxItems() != null) {
+            internalRequest.addParameter("MaxItems", String.valueOf(request.getMaxItems()));
+        }
+        if (request.getPage() != null) {
+            internalRequest.addParameter("page", String.valueOf(request.getPage()));
+        }
+        if (request.getPageSize() != null) {
+            internalRequest.addParameter("pageSize", String.valueOf(request.getPageSize()));
+        }
+        if (request.getSearchFN() != null) {
+            internalRequest.addParameter("searchFN", request.getSearchFN());
+        }
+        if (request.getRuntime() != null) {
+            internalRequest.addParameter("runtime", request.getRuntime());
+        }
+        if (request.getServiceName() != null) {
+            internalRequest.addParameter("serviceName", request.getServiceName());
+        }
+        return invokeHttpClient(internalRequest, ListFunctionsResponse.class);
+    }
+
+    /**
+     * listTriggers
+     * 
+     * @param request 入参结构体
+     * @return ListTriggersResponse
+     */
+    public ListTriggersResponse listTriggers(ListTriggersRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, CONSTANT_V1, CONSTANT_RELATION);
+        if (request.getFunctionBrn() != null) {
+            internalRequest.addParameter("FunctionBrn", request.getFunctionBrn());
+        }
+        if (request.getScopeType() != null) {
+            internalRequest.addParameter("ScopeType", request.getScopeType());
+        }
+        return invokeHttpClient(internalRequest, ListTriggersResponse.class);
+    }
+
+    /**
+     * listVersionsByFunction
+     * 
+     * @param request 入参结构体
+     * @return ListVersionsByFunctionResponse
+     */
+    public ListVersionsByFunctionResponse listVersionsByFunction(ListVersionsByFunctionRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, CONSTANT_V1, CONSTANT_FUNCTIONS, request.getFunctionName(), CONSTANT_VERSIONS);
+        if (request.getMarker() != null) {
+            internalRequest.addParameter("Marker", request.getMarker());
+        }
+        if (request.getMaxItems() != null) {
+            internalRequest.addParameter("MaxItems", String.valueOf(request.getMaxItems()));
+        }
+        return invokeHttpClient(internalRequest, ListVersionsByFunctionResponse.class);
+    }
+
+    /**
+     * publishVersion
+     * 
+     * @param request 入参结构体
+     * @return PublishVersionResponse
+     */
+    public PublishVersionResponse publishVersion(PublishVersionRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_V1, CONSTANT_FUNCTIONS, request.getFunctionName(), CONSTANT_VERSIONS);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, PublishVersionResponse.class);
+    }
+
+    /**
      * setReservedConcurrency
      * 
      * @param request 入参结构体
+     * @return SetReservedConcurrencyResponse
      */
-    public void setReservedConcurrency(SetReservedConcurrencyRequest request) {
+    public SetReservedConcurrencyResponse setReservedConcurrency(SetReservedConcurrencyRequest request) {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.PUT, CONSTANT_V1, CONSTANT_FUNCTIONS, request.getFunctionName(), CONSTANT_CONCURRENCY);
         RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
-        invokeHttpClient(internalRequest, BaseBceResponse.class);
+        return invokeHttpClient(internalRequest, SetReservedConcurrencyResponse.class);
     }
 
     /**
@@ -538,39 +581,15 @@ public class CfcClient extends AbstractBceClient {
     }
 
     /**
-     * updateFunctionCode
+     * updateEventSourceMapping
      * 
      * @param request 入参结构体
-     * @return function configuration
+     * @return UpdateEventSourceMappingResponse
      */
-    public FunctionConfiguration updateFunctionCode(UpdateFunctionCodeRequest request) {
-        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.PUT, CONSTANT_V1, CONSTANT_FUNCTIONS, request.getFunctionName(), CONSTANT_CODE);
+    public UpdateEventSourceMappingResponse updateEventSourceMapping(UpdateEventSourceMappingRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.PUT, CONSTANT_V1, CONSTANT_EVENT_SOURCE_MAPPINGS, request.getUUID());
         RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
-        return invokeHttpClient(internalRequest, FunctionConfiguration.class);
-    }
-
-    /**
-     * updateFunctionConfig
-     * 
-     * @param request 入参结构体
-     * @return function configuration
-     */
-    public FunctionConfiguration updateFunctionConfig(UpdateFunctionConfigRequest request) {
-        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.PUT, CONSTANT_V1, CONSTANT_FUNCTIONS, request.getFunctionName(), CONSTANT_CONFIGURATION);
-        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
-        return invokeHttpClient(internalRequest, FunctionConfiguration.class);
-    }
-
-    /**
-     * updateTrigger
-     * 
-     * @param request 入参结构体
-     * @return UpdateTriggerResponse
-     */
-    public UpdateTriggerResponse updateTrigger(UpdateTriggerRequest request) {
-        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.PUT, CONSTANT_V1, CONSTANT_RELATION);
-        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
-        return invokeHttpClient(internalRequest, UpdateTriggerResponse.class);
+        return invokeHttpClient(internalRequest, UpdateEventSourceMappingResponse.class);
     }
 
     /**
@@ -586,13 +605,42 @@ public class CfcClient extends AbstractBceClient {
     }
 
     /**
-     * listFlow
+     * updateFunctionCode
      * 
-     * @return ListFlowResponse
+     * @param request 入参结构体
+     * @return UpdateFunctionCodeResponse
      */
-    public ListFlowResponse listFlow() {
-        InternalRequest internalRequest = this.createRequest(new BaseBceRequest(), HttpMethodName.GET, CONSTANT_V1, CONSTANT_FLOWS);
-        return invokeHttpClient(internalRequest, ListFlowResponse.class);
+    public UpdateFunctionCodeResponse updateFunctionCode(UpdateFunctionCodeRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.PUT, CONSTANT_V1, CONSTANT_FUNCTIONS, request.getFunctionName(), CONSTANT_CODE);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, UpdateFunctionCodeResponse.class);
+    }
+
+    /**
+     * updateFunctionConfig
+     * 
+     * @param request 入参结构体
+     * @return UpdateFunctionConfigResponse
+     */
+    public UpdateFunctionConfigResponse updateFunctionConfig(UpdateFunctionConfigRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.PUT, CONSTANT_V1, CONSTANT_FUNCTIONS, request.getFunctionName(), CONSTANT_CONFIGURATION);
+        if (request.getQualifier() != null) {
+            internalRequest.addParameter("Qualifier", request.getQualifier());
+        }
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, UpdateFunctionConfigResponse.class);
+    }
+
+    /**
+     * updateTrigger
+     * 
+     * @param request 入参结构体
+     * @return UpdateTriggerResponse
+     */
+    public UpdateTriggerResponse updateTrigger(UpdateTriggerRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.PUT, CONSTANT_V1, CONSTANT_RELATION);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, UpdateTriggerResponse.class);
     }
 
     /**

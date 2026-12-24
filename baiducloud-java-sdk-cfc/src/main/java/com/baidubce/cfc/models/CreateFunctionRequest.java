@@ -8,16 +8,52 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 public class CreateFunctionRequest extends BaseBceRequest {
 
     /**
+    * 函数名称，长度为 1 至 64 个字符，可使用字母、数字、连字符和下划线。
+    */
+    @JsonProperty("FunctionName")
+    private String functionName;
+
+    /**
+    * 函数运行时，须使用当前地域支持的版本。
+    */
+    @JsonProperty("Runtime")
+    private String runtime;
+
+    /**
     * code
     */
     @JsonProperty("Code")
     private Code code;
 
     /**
-    * 一个简短的说明 0-256字符
+    * 是否在创建后发布首个编号版本。默认为 false。该参数与 Code 同级。
+    */
+    @JsonProperty("Publish")
+    private Boolean publish;
+
+    /**
+    * 函数描述，最多 255 个字符。
     */
     @JsonProperty("Description")
     private String description;
+
+    /**
+    * 函数入口，例如 index.handler，最长 128 个字符。
+    */
+    @JsonProperty("Handler")
+    private String handler;
+
+    /**
+    * 运行内存，单位为 MB。最小为 128，须为 128 的整数倍，上限由运行时和账号配额决定。
+    */
+    @JsonProperty("MemorySize")
+    private Integer memorySize;
+
+    /**
+    * 执行超时时间，单位为秒，最小为 1。上限取决于运行环境和账号配额。
+    */
+    @JsonProperty("Timeout")
+    private Integer timeout;
 
     /**
     * environment
@@ -26,46 +62,34 @@ public class CreateFunctionRequest extends BaseBceRequest {
     private Environment environment;
 
     /**
-    * 您想要分配给您正在上传的函数的名称。注意，长度限制只适用于BRN。如果只指定函数名，则长度限制为64个字符。
+    * 执行角色，最长 64 个字符。
     */
-    @JsonProperty("FunctionName")
-    private String functionName;
+    @JsonProperty("Role")
+    private String role;
 
     /**
-    * cfc调用的入口函数，对于node为module-name.export eg. index.handler 最大长度128
-    */
-    @JsonProperty("Handler")
-    private String handler;
-
-    /**
-    * 内存的大小，以MB为单位，CFC使用此内存大小来推断分配给您的函数的CPU和内存数量。默认值是128mb，必须是128MB的倍数。(现在CFC提供128至1024M的内存)
-    */
-    @JsonProperty("MemorySize")
-    private Integer memorySize;
-
-    /**
-    * 运行语言，支持 nodejs6.11/nodejs8.4/nodejs8.5/nodejs10/nodejs12/python2/python3/java8/java8_stream/golang/php7/lua5.3/dotnetcore2.2/powershell6.2
-    */
-    @JsonProperty("Runtime")
-    private String runtime;
-
-    /**
-    * 超时时间 1-300 最大300
-    */
-    @JsonProperty("Timeout")
-    private Integer timeout;
-
-    /**
-    * 日志类型 bos（对象存储） / none。
+    * 日志输出类型，可取 none、bos、bls、kafka 或 fluentd_kafka。
     */
     @JsonProperty("LogType")
     private String logType;
 
     /**
-    * 日志存储的 Bucket 路径。
+    * 日志输出位置。使用 BOS 时须以 bos:// 开头，使用 Kafka 时须包含 topic=。
     */
     @JsonProperty("LogBosDir")
     private String logBosDir;
+
+    /**
+    * 使用 BLS 时指定的日志集。
+    */
+    @JsonProperty("BlsLogSet")
+    private String blsLogSet;
+
+    /**
+    * 异步调用的死信主题。
+    */
+    @JsonProperty("DeadLetterTopic")
+    private String deadLetterTopic;
 
     /**
     * vpcConfig
@@ -74,10 +98,34 @@ public class CreateFunctionRequest extends BaseBceRequest {
     private VpcConfig vpcConfig;
 
     /**
-    * 函数死信队列配置
+    * 单个实例允许的并发执行数。
     */
-    @JsonProperty("DeadLetterTopic")
-    private String deadLetterTopic;
+    @JsonProperty("PodConcurrentQuota")
+    private Integer podConcurrentQuota;
+
+    /**
+    * 函数所属服务的名称。
+    */
+    @JsonProperty("ServiceName")
+    private String serviceName;
+
+    public String getFunctionName() {
+        return functionName;
+    }
+
+    public CreateFunctionRequest setFunctionName(String functionName) {
+        this.functionName = functionName;
+        return this;
+    }
+
+    public String getRuntime() {
+        return runtime;
+    }
+
+    public CreateFunctionRequest setRuntime(String runtime) {
+        this.runtime = runtime;
+        return this;
+    }
 
     public Code getCode() {
         return code;
@@ -88,30 +136,21 @@ public class CreateFunctionRequest extends BaseBceRequest {
         return this;
     }
 
+    public Boolean getPublish() {
+        return publish;
+    }
+
+    public CreateFunctionRequest setPublish(Boolean publish) {
+        this.publish = publish;
+        return this;
+    }
+
     public String getDescription() {
         return description;
     }
 
     public CreateFunctionRequest setDescription(String description) {
         this.description = description;
-        return this;
-    }
-
-    public Environment getEnvironment() {
-        return environment;
-    }
-
-    public CreateFunctionRequest setEnvironment(Environment environment) {
-        this.environment = environment;
-        return this;
-    }
-
-    public String getFunctionName() {
-        return functionName;
-    }
-
-    public CreateFunctionRequest setFunctionName(String functionName) {
-        this.functionName = functionName;
         return this;
     }
 
@@ -133,21 +172,30 @@ public class CreateFunctionRequest extends BaseBceRequest {
         return this;
     }
 
-    public String getRuntime() {
-        return runtime;
-    }
-
-    public CreateFunctionRequest setRuntime(String runtime) {
-        this.runtime = runtime;
-        return this;
-    }
-
     public Integer getTimeout() {
         return timeout;
     }
 
     public CreateFunctionRequest setTimeout(Integer timeout) {
         this.timeout = timeout;
+        return this;
+    }
+
+    public Environment getEnvironment() {
+        return environment;
+    }
+
+    public CreateFunctionRequest setEnvironment(Environment environment) {
+        this.environment = environment;
+        return this;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public CreateFunctionRequest setRole(String role) {
+        this.role = role;
         return this;
     }
 
@@ -169,12 +217,12 @@ public class CreateFunctionRequest extends BaseBceRequest {
         return this;
     }
 
-    public VpcConfig getVpcConfig() {
-        return vpcConfig;
+    public String getBlsLogSet() {
+        return blsLogSet;
     }
 
-    public CreateFunctionRequest setVpcConfig(VpcConfig vpcConfig) {
-        this.vpcConfig = vpcConfig;
+    public CreateFunctionRequest setBlsLogSet(String blsLogSet) {
+        this.blsLogSet = blsLogSet;
         return this;
     }
 
@@ -184,6 +232,33 @@ public class CreateFunctionRequest extends BaseBceRequest {
 
     public CreateFunctionRequest setDeadLetterTopic(String deadLetterTopic) {
         this.deadLetterTopic = deadLetterTopic;
+        return this;
+    }
+
+    public VpcConfig getVpcConfig() {
+        return vpcConfig;
+    }
+
+    public CreateFunctionRequest setVpcConfig(VpcConfig vpcConfig) {
+        this.vpcConfig = vpcConfig;
+        return this;
+    }
+
+    public Integer getPodConcurrentQuota() {
+        return podConcurrentQuota;
+    }
+
+    public CreateFunctionRequest setPodConcurrentQuota(Integer podConcurrentQuota) {
+        this.podConcurrentQuota = podConcurrentQuota;
+        return this;
+    }
+
+    public String getServiceName() {
+        return serviceName;
+    }
+
+    public CreateFunctionRequest setServiceName(String serviceName) {
+        this.serviceName = serviceName;
         return this;
     }
 

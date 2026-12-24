@@ -8,19 +8,19 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class VpcConfig {
     /**
-     * 要绑定的VpcID
+     * 私有网络 ID。启用私有网络时须同时填写子网和安全组。
      */
     @JsonProperty("VpcId")
     private String vpcId;
 
     /**
-     * 绑定的子网列表
+     * 所属子网 ID 列表。启用时填写 1 至 16 个。
      */
     @JsonProperty("SubnetIds")
     private List<String> subnetIds;
 
     /**
-     * 绑定的安全组列表
+     * 所属安全组 ID 列表。启用时填写 1 至 5 个。
      */
     @JsonProperty("SecurityGroupIds")
     private List<String> securityGroupIds;
