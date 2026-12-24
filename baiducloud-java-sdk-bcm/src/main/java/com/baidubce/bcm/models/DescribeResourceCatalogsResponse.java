@@ -19,7 +19,7 @@ public class DescribeResourceCatalogsResponse extends BaseBceResponse {
     private String code;
 
     /**
-    * 错误信息
+    * 错误信息，仅请求失败时返回
     */
     private String message;
 

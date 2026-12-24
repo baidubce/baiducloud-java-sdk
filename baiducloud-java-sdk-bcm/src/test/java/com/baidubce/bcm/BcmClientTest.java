@@ -62,7 +62,6 @@ import com.baidubce.bcm.models.DescribeNotifyTemplatesRequest;
 import com.baidubce.bcm.models.DescribeNotifyTemplatesResponse;
 import com.baidubce.bcm.models.DescribeReceiversRequest;
 import com.baidubce.bcm.models.DescribeReceiversResponse;
-import com.baidubce.bcm.models.DescribeResourceCatalogsRequest;
 import com.baidubce.bcm.models.DescribeResourceCatalogsResponse;
 import com.baidubce.bcm.models.DescribeSystemTemplateRulesRequest;
 import com.baidubce.bcm.models.DescribeSystemTemplateRulesResponse;
@@ -471,15 +470,10 @@ public class BcmClientTest {
     @Test
     public void describeMetricCatalogsTest() {
         DescribeMetricCatalogsRequest describeMetricCatalogsRequest = new DescribeMetricCatalogsRequest();
-        describeMetricCatalogsRequest.setLocale("");
         describeMetricCatalogsRequest.setScope("");
         describeMetricCatalogsRequest.setResourceType("");
         describeMetricCatalogsRequest.setCatalog("");
         describeMetricCatalogsRequest.setFilters(new ArrayList<>());
-        describeMetricCatalogsRequest.setFiltersKey("");
-        describeMetricCatalogsRequest.setFiltersOp("");
-        describeMetricCatalogsRequest.setFiltersValue("");
-        describeMetricCatalogsRequest.setFiltersValues(new ArrayList<>());
         describeMetricCatalogsRequest.setIncludingDimensions(new ArrayList<>());
         describeMetricCatalogsRequest.setExcludingDimensions(new ArrayList<>());
         DescribeMetricCatalogsResponse response = bcmClient.describeMetricCatalogs(describeMetricCatalogsRequest);
@@ -595,9 +589,7 @@ public class BcmClientTest {
      */
     @Test
     public void describeResourceCatalogsTest() {
-        DescribeResourceCatalogsRequest describeResourceCatalogsRequest = new DescribeResourceCatalogsRequest();
-        describeResourceCatalogsRequest.setLocale("");
-        DescribeResourceCatalogsResponse response = bcmClient.describeResourceCatalogs(describeResourceCatalogsRequest);
+        DescribeResourceCatalogsResponse response = bcmClient.describeResourceCatalogs();
         System.out.println(response);
     }
     /**

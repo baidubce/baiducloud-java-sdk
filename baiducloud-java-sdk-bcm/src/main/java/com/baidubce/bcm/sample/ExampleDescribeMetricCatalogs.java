@@ -21,15 +21,10 @@ public class ExampleDescribeMetricCatalogs {
 
         BcmClient client = new BcmClient(bceClientConfig);
         DescribeMetricCatalogsRequest describeMetricCatalogsRequest = new DescribeMetricCatalogsRequest();
-        describeMetricCatalogsRequest.setLocale("");
         describeMetricCatalogsRequest.setScope("");
         describeMetricCatalogsRequest.setResourceType("");
         describeMetricCatalogsRequest.setCatalog("");
         describeMetricCatalogsRequest.setFilters(new ArrayList<>());
-        describeMetricCatalogsRequest.setFiltersKey("");
-        describeMetricCatalogsRequest.setFiltersOp("");
-        describeMetricCatalogsRequest.setFiltersValue("");
-        describeMetricCatalogsRequest.setFiltersValues(new ArrayList<>());
         describeMetricCatalogsRequest.setIncludingDimensions(new ArrayList<>());
         describeMetricCatalogsRequest.setExcludingDimensions(new ArrayList<>());
         try {

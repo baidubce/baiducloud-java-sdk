@@ -19,12 +19,12 @@ public class DescribeMetricCatalogsResponse extends BaseBceResponse {
     private String code;
 
     /**
-    * 错误信息
+    * 错误信息，仅请求失败时返回
     */
     private String message;
 
     /**
-    * 指标目录列表。目录为树形结构，可通过catalogs字段递归包含子目录
+    * 指标目录列表。目录为树形结构，可通过 catalogs 字段递归包含子目录。仅返回当前账号可见且符合过滤条件的指标及其目录
     */
     private List<MetricCatalog> catalogs;
 
