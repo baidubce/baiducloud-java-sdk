@@ -1,6 +1,7 @@
 package com.baidubce.blb.models;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AppHTTPListenerModel {
@@ -118,6 +119,7 @@ public class AppHTTPListenerModel {
         return this;
     }
 
+    @JsonProperty("xForwardedFor")
     public Boolean getxForwardedFor() {
         return this.xForwardedFor;
     }
@@ -127,6 +129,7 @@ public class AppHTTPListenerModel {
         return this;
     }
 
+    @JsonProperty("xForwardedProto")
     public Boolean getxForwardedProto() {
         return this.xForwardedProto;
     }

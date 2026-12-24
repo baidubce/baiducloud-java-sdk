@@ -32,7 +32,7 @@ public class ExampleCreateBlbHttpsListener {
         createBlbHttpsListenerRequest.setKeepSession(false);
         createBlbHttpsListenerRequest.setKeepSessionType("");
         createBlbHttpsListenerRequest.setKeepSessionDuration(0);
-        createBlbHttpsListenerRequest.setKeepSessionCookieName(0);
+        createBlbHttpsListenerRequest.setKeepSessionCookieName("");
         createBlbHttpsListenerRequest.setXForwardFor(false);
         createBlbHttpsListenerRequest.setXForwardedProto(false);
         createBlbHttpsListenerRequest.setAdditionalAttributes(additionalAttributes);

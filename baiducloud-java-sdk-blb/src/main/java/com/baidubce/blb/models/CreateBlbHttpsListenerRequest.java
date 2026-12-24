@@ -53,7 +53,7 @@ public class CreateBlbHttpsListenerRequest extends BaseBceRequest {
     /**
     * 会话保持需要覆盖的cookie名称，当且仅当开启会话保持且keepSessionType="rewrite"时有效
     */
-    private Integer keepSessionCookieName;
+    private String keepSessionCookieName;
 
     /**
     * 是否开启获取Client真实IP，开启后后端服务器上可以通过X-Forwarded-For这个HTTP Header来获得Client端的真实地址，默认关闭
@@ -238,11 +238,11 @@ public class CreateBlbHttpsListenerRequest extends BaseBceRequest {
         return this;
     }
 
-    public Integer getKeepSessionCookieName() {
+    public String getKeepSessionCookieName() {
         return keepSessionCookieName;
     }
 
-    public CreateBlbHttpsListenerRequest setKeepSessionCookieName(Integer keepSessionCookieName) {
+    public CreateBlbHttpsListenerRequest setKeepSessionCookieName(String keepSessionCookieName) {
         this.keepSessionCookieName = keepSessionCookieName;
         return this;
     }

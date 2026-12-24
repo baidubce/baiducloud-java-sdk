@@ -3,6 +3,7 @@ package com.baidubce.blb.models;
 import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class HTTPSListenerModel {
@@ -214,6 +215,7 @@ public class HTTPSListenerModel {
         return this;
     }
 
+    @JsonProperty("xForwardFor")
     public Boolean getxForwardFor() {
         return this.xForwardFor;
     }
