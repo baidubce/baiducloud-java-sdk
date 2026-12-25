@@ -1329,6 +1329,7 @@ public class BlbClientTest {
     public void describeServicesTest() {
         DescribeServicesRequest describeServicesRequest = new DescribeServicesRequest();
         describeServicesRequest.setMarker("");
+        describeServicesRequest.setMaxKeys(0);
         DescribeServicesResponse response = blbClient.describeServices(describeServicesRequest);
         System.out.println(response);
     }

@@ -21,6 +21,7 @@ public class ExampleDescribeServices {
         BlbClient client = new BlbClient(bceClientConfig);
         DescribeServicesRequest describeServicesRequest = new DescribeServicesRequest();
         describeServicesRequest.setMarker("");
+        describeServicesRequest.setMaxKeys(0);
         try {
             DescribeServicesResponse response = client.describeServices(describeServicesRequest);
             System.out.println(response.toJsonString());

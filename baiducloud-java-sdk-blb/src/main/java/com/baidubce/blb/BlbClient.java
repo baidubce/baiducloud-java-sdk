@@ -1425,9 +1425,11 @@ public class BlbClient extends AbstractBceClient {
      */
     public DescribeServicesResponse describeServices(DescribeServicesRequest request) {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_SERVICE);
-        internalRequest.addParameter("maxKeys", "1");
         if (request.getMarker() != null) {
             internalRequest.addParameter("marker", request.getMarker());
+        }
+        if (request.getMaxKeys() != null) {
+            internalRequest.addParameter("maxKeys", String.valueOf(request.getMaxKeys()));
         }
         return invokeHttpClient(internalRequest, DescribeServicesResponse.class);
     }
