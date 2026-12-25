@@ -18,6 +18,7 @@ import com.baidubce.cfw.models.ListCfwRequest;
 import com.baidubce.cfw.models.ListCfwResponse;
 import com.baidubce.cfw.models.ListProtectInstancesRequest;
 import com.baidubce.cfw.models.ListProtectInstancesResponse;
+import com.baidubce.cfw.models.ListStatelessCfwRequest;
 import com.baidubce.cfw.models.ListStatelessCfwResponse;
 import com.baidubce.cfw.models.UnbindCfwRequest;
 import com.baidubce.cfw.models.UpdateCfwRequest;
@@ -203,7 +204,10 @@ public class CfwClientTest {
      */
     @Test
     public void listStatelessCfwTest() {
-        ListStatelessCfwResponse response = cfwClient.listStatelessCfw();
+        ListStatelessCfwRequest listStatelessCfwRequest = new ListStatelessCfwRequest();
+        listStatelessCfwRequest.setMarker("");
+        listStatelessCfwRequest.setMaxKeys(0);
+        ListStatelessCfwResponse response = cfwClient.listStatelessCfw(listStatelessCfwRequest);
         System.out.println(response);
     }
     /**

@@ -4,6 +4,7 @@ import com.baidubce.BceClientConfiguration;
 import com.baidubce.BceClientException;
 import com.baidubce.auth.DefaultBceCredentials;
 import com.baidubce.cfw.CfwClient;
+import com.baidubce.cfw.models.ListStatelessCfwRequest;
 import com.baidubce.cfw.models.ListStatelessCfwResponse;
 
 public class ExampleListStatelessCfw {
@@ -18,8 +19,11 @@ public class ExampleListStatelessCfw {
         bceClientConfig.setCredentials(new DefaultBceCredentials(ak, sk));
 
         CfwClient client = new CfwClient(bceClientConfig);
+        ListStatelessCfwRequest listStatelessCfwRequest = new ListStatelessCfwRequest();
+        listStatelessCfwRequest.setMarker("");
+        listStatelessCfwRequest.setMaxKeys(0);
         try {
-            ListStatelessCfwResponse response = client.listStatelessCfw();
+            ListStatelessCfwResponse response = client.listStatelessCfw(listStatelessCfwRequest);
             System.out.println(response.toJsonString());
         } catch (BceClientException e) {
             System.out.println(e.getMessage());

@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.baidubce</groupId>
     <artifactId>baiducloud-java-sdk-cfw</artifactId>
-    <version>0.0.4</version>
+    <version>0.0.5</version>
     <name>baiducloud-java-sdk-cfw</name>
     <description>Baidu Cloud SDK for Java</description>
     <url>https://github.com/baidubce/baiducloud-java-sdk</url>
@@ -45,6 +45,12 @@
             <groupId>com.baidubce</groupId>
             <artifactId>baiducloud-java-sdk-core</artifactId>
             <version>0.0.5</version>
+        </dependency>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.13.2</version>
+            <scope>test</scope>
         </dependency>
     </dependencies>
 

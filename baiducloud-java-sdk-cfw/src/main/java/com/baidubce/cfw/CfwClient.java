@@ -13,7 +13,6 @@ import com.baidubce.auth.SignOptions;
 import com.baidubce.util.RequestBodyUtils;
 import java.util.Arrays;
 import java.util.HashSet;
-import com.baidubce.common.BaseBceRequest;
 import com.baidubce.common.BaseBceResponse;
 
 import com.baidubce.cfw.models.BindCfwRequest;
@@ -34,6 +33,7 @@ import com.baidubce.cfw.models.ListCfwRequest;
 import com.baidubce.cfw.models.ListCfwResponse;
 import com.baidubce.cfw.models.ListProtectInstancesRequest;
 import com.baidubce.cfw.models.ListProtectInstancesResponse;
+import com.baidubce.cfw.models.ListStatelessCfwRequest;
 import com.baidubce.cfw.models.ListStatelessCfwResponse;
 import com.baidubce.cfw.models.UnbindCfwRequest;
 import com.baidubce.cfw.models.UpdateCfwRequest;
@@ -230,12 +230,17 @@ public class CfwClient extends AbstractBceClient {
     /**
      * listStatelessCfw
      * 
+     * @param request 入参结构体
      * @return ListStatelessCfwResponse
      */
-    public ListStatelessCfwResponse listStatelessCfw() {
-        InternalRequest internalRequest = this.createRequest(new BaseBceRequest(), HttpMethodName.GET, VERSION_V1, CONSTANT_CFW, CONSTANT_STATELESS);
-        internalRequest.addParameter("marker", "cfw-egx34bzjj43k");
-        internalRequest.addParameter("maxKeys", "1");
+    public ListStatelessCfwResponse listStatelessCfw(ListStatelessCfwRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, VERSION_V1, CONSTANT_CFW, CONSTANT_STATELESS);
+        if (request.getMarker() != null) {
+            internalRequest.addParameter("marker", request.getMarker());
+        }
+        if (request.getMaxKeys() != null) {
+            internalRequest.addParameter("maxKeys", String.valueOf(request.getMaxKeys()));
+        }
         return invokeHttpClient(internalRequest, ListStatelessCfwResponse.class);
     }
 
