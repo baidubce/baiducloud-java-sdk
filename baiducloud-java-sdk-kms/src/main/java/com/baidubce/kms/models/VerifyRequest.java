@@ -27,7 +27,7 @@ public class VerifyRequest extends BaseBceRequest {
     private String message;
 
     /**
-    * 密钥版本，取 Sign 返回的 `keyVersion`。
+    * 密钥版本；不传则使用当前版本。
     */
     private String keyVersion;
 

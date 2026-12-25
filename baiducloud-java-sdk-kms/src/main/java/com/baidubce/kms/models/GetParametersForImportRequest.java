@@ -22,7 +22,7 @@ public class GetParametersForImportRequest extends BaseBceRequest {
     private String wrappingKeySpec;
 
     /**
-    * 公钥编码：`RAW_HEX`（官网默认）、`BASE64` 或 `PEM`。CLI schema 不设置默认值。
+    * 公钥编码：`RAW_HEX`（官网默认）、`BASE64` 或 `PEM`。
     */
     private String publicKeyEncoding;
 
