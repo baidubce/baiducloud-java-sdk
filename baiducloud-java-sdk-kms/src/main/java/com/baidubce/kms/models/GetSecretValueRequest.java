@@ -20,7 +20,7 @@ public class GetSecretValueRequest extends BaseBceRequest {
     private String secretVersion;
 
     /**
-    * 通用凭据的版本阶段；官网列出 `current`、`previous`。
+    * `Current` 或 `Previous`（首字母大写）。
     */
     @JsonProperty("SecretStage")
     private String secretStage;

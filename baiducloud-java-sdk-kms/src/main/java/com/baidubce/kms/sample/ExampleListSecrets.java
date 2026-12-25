@@ -24,8 +24,6 @@ public class ExampleListSecrets {
         listSecretsRequest.setPageNo(0);
         listSecretsRequest.setPageSize(0);
         listSecretsRequest.setFilters(new ArrayList<>());
-        listSecretsRequest.setFiltersKeywordType("");
-        listSecretsRequest.setFiltersKeyword(new ArrayList<>());
         try {
             ListSecretsResponse response = client.listSecrets(listSecretsRequest);
             System.out.println(response.toJsonString());

@@ -112,9 +112,9 @@ public class KmsClientTest {
     public void createSecretTest() {
         CreateSecretRequest createSecretRequest = new CreateSecretRequest();
         createSecretRequest.setSecreteName("");
-        createSecretRequest.setSecretType("");
         createSecretRequest.setSecretData("");
         createSecretRequest.setKmsKeyId("");
+        createSecretRequest.setSecretType("");
         createSecretRequest.setRdsInstanceId("");
         createSecretRequest.setBccInstanceId("");
         createSecretRequest.setDescription("");
@@ -122,8 +122,6 @@ public class KmsClientTest {
         createSecretRequest.setRotateInterval(0);
         createSecretRequest.setSecretVersion("");
         createSecretRequest.setAccounts(new ArrayList<>());
-        createSecretRequest.setAccountsAccount("");
-        createSecretRequest.setAccountsPassword("");
         createSecretRequest.setUserName("");
         createSecretRequest.setPassword("");
         createSecretRequest.setPrivateKey("");
@@ -264,16 +262,7 @@ public class KmsClientTest {
         importAsymmetricKeyRequest.setAsymmetricKeySpec("");
         importAsymmetricKeyRequest.setAsymmetricKeyUsage("");
         importAsymmetricKeyRequest.setEncryptedRsaKey(null);
-        importAsymmetricKeyRequest.setEncryptedRsaKeyPublicKeyDer("");
-        importAsymmetricKeyRequest.setEncryptedRsaKeyEncryptedD("");
-        importAsymmetricKeyRequest.setEncryptedRsaKeyEncryptedP("");
-        importAsymmetricKeyRequest.setEncryptedRsaKeyEncryptedQ("");
-        importAsymmetricKeyRequest.setEncryptedRsaKeyEncryptedDp("");
-        importAsymmetricKeyRequest.setEncryptedRsaKeyEncryptedDq("");
-        importAsymmetricKeyRequest.setEncryptedRsaKeyEncryptedQinv("");
         importAsymmetricKeyRequest.setEncryptedSm2Key(null);
-        importAsymmetricKeyRequest.setEncryptedSm2KeyPublicKeyDer("");
-        importAsymmetricKeyRequest.setEncryptedSm2KeyEncryptedPrivateKey("");
         kmsClient.importAsymmetricKey(importAsymmetricKeyRequest);
     }
     /**
@@ -300,8 +289,6 @@ public class KmsClientTest {
         listSecretsRequest.setPageNo(0);
         listSecretsRequest.setPageSize(0);
         listSecretsRequest.setFilters(new ArrayList<>());
-        listSecretsRequest.setFiltersKeywordType("");
-        listSecretsRequest.setFiltersKeyword(new ArrayList<>());
         ListSecretsResponse response = kmsClient.listSecrets(listSecretsRequest);
         System.out.println(response);
     }

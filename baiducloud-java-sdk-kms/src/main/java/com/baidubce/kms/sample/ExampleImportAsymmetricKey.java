@@ -5,6 +5,8 @@ import com.baidubce.BceClientException;
 import com.baidubce.auth.DefaultBceCredentials;
 import com.baidubce.kms.KmsClient;
 import com.baidubce.kms.models.ImportAsymmetricKeyRequest;
+import com.baidubce.kms.models.EncryptedSm2Key;
+import com.baidubce.kms.models.EncryptedRsaKey;
 
 public class ExampleImportAsymmetricKey {
     public static void main(String[] args) {
@@ -18,23 +20,27 @@ public class ExampleImportAsymmetricKey {
         bceClientConfig.setCredentials(new DefaultBceCredentials(ak, sk));
 
         KmsClient client = new KmsClient(bceClientConfig);
+        EncryptedRsaKey encryptedRsaKey = new EncryptedRsaKey();
+        encryptedRsaKey.setPublicKeyDer("");
+        encryptedRsaKey.setEncryptedD("");
+        encryptedRsaKey.setEncryptedP("");
+        encryptedRsaKey.setEncryptedQ("");
+        encryptedRsaKey.setEncryptedDp("");
+        encryptedRsaKey.setEncryptedDq("");
+        encryptedRsaKey.setEncryptedQinv("");
+
+        EncryptedSm2Key encryptedSm2Key = new EncryptedSm2Key();
+        encryptedSm2Key.setPublicKeyDer("");
+        encryptedSm2Key.setEncryptedPrivateKey("");
+
         ImportAsymmetricKeyRequest importAsymmetricKeyRequest = new ImportAsymmetricKeyRequest();
         importAsymmetricKeyRequest.setKeyId("");
         importAsymmetricKeyRequest.setImportToken("");
         importAsymmetricKeyRequest.setEncryptedKeyEncryptionKey("");
         importAsymmetricKeyRequest.setAsymmetricKeySpec("");
         importAsymmetricKeyRequest.setAsymmetricKeyUsage("");
-        importAsymmetricKeyRequest.setEncryptedRsaKey(null);
-        importAsymmetricKeyRequest.setEncryptedRsaKeyPublicKeyDer("");
-        importAsymmetricKeyRequest.setEncryptedRsaKeyEncryptedD("");
-        importAsymmetricKeyRequest.setEncryptedRsaKeyEncryptedP("");
-        importAsymmetricKeyRequest.setEncryptedRsaKeyEncryptedQ("");
-        importAsymmetricKeyRequest.setEncryptedRsaKeyEncryptedDp("");
-        importAsymmetricKeyRequest.setEncryptedRsaKeyEncryptedDq("");
-        importAsymmetricKeyRequest.setEncryptedRsaKeyEncryptedQinv("");
-        importAsymmetricKeyRequest.setEncryptedSm2Key(null);
-        importAsymmetricKeyRequest.setEncryptedSm2KeyPublicKeyDer("");
-        importAsymmetricKeyRequest.setEncryptedSm2KeyEncryptedPrivateKey("");
+        importAsymmetricKeyRequest.setEncryptedRsaKey(encryptedRsaKey);
+        importAsymmetricKeyRequest.setEncryptedSm2Key(encryptedSm2Key);
         try {
             client.importAsymmetricKey(importAsymmetricKeyRequest);
         } catch (BceClientException e) {

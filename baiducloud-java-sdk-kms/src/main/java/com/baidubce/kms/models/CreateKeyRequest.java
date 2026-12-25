@@ -27,7 +27,7 @@ public class CreateKeyRequest extends BaseBceRequest {
     private String description;
 
     /**
-    * 密钥用途，CLI 默认发送 `ENCRYPT_DECRYPT`。
+    * 密钥用途，取值 `ENCRYPT_DECRYPT`。
     */
     private String keyUsage;
 

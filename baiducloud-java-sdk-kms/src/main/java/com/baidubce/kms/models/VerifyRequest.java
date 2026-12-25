@@ -17,7 +17,7 @@ public class VerifyRequest extends BaseBceRequest {
     private String algorithm;
 
     /**
-    * Base64 编码签名值。官网参数表使用 `signature`，但请求示例写成 `signatureValue`；本版本 CLI schema 使用 `signature`。
+    * Base64 编码签名值。
     */
     private String signature;
 
@@ -27,7 +27,7 @@ public class VerifyRequest extends BaseBceRequest {
     private String message;
 
     /**
-    * 密钥版本；不传则使用当前版本。
+    * 密钥版本，取 Sign 返回的 `keyVersion`。
     */
     private String keyVersion;
 

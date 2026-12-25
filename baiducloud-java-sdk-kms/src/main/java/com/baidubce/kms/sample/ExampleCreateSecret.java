@@ -22,9 +22,9 @@ public class ExampleCreateSecret {
         KmsClient client = new KmsClient(bceClientConfig);
         CreateSecretRequest createSecretRequest = new CreateSecretRequest();
         createSecretRequest.setSecreteName("");
-        createSecretRequest.setSecretType("");
         createSecretRequest.setSecretData("");
         createSecretRequest.setKmsKeyId("");
+        createSecretRequest.setSecretType("");
         createSecretRequest.setRdsInstanceId("");
         createSecretRequest.setBccInstanceId("");
         createSecretRequest.setDescription("");
@@ -32,8 +32,6 @@ public class ExampleCreateSecret {
         createSecretRequest.setRotateInterval(0);
         createSecretRequest.setSecretVersion("");
         createSecretRequest.setAccounts(new ArrayList<>());
-        createSecretRequest.setAccountsAccount("");
-        createSecretRequest.setAccountsPassword("");
         createSecretRequest.setUserName("");
         createSecretRequest.setPassword("");
         createSecretRequest.setPrivateKey("");

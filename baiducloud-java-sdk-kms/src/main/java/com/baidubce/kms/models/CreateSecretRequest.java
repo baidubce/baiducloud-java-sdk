@@ -15,12 +15,6 @@ public class CreateSecretRequest extends BaseBceRequest {
     private String secreteName;
 
     /**
-    * `Generic`、`RDS` 或 `BCC`。官网称 `Generic` 为默认类型，但 CLI schema 标为必填且不补默认值。
-    */
-    @JsonProperty("SecretType")
-    private String secretType;
-
-    /**
     * 凭据值。通用凭据可传字符串或序列化后的键值对 JSON。官网同时定义了 RDS 和 BCC 的结构化值，见下表。
     */
     @JsonProperty("SecretData")
@@ -31,6 +25,12 @@ public class CreateSecretRequest extends BaseBceRequest {
     */
     @JsonProperty("KmsKeyId")
     private String kmsKeyId;
+
+    /**
+    * 凭据类型：`Generic`、`RDS` 或 `BCC`。
+    */
+    @JsonProperty("SecretType")
+    private String secretType;
 
     /**
     * 托管 RDS 凭据关联的实例 ID。
@@ -69,25 +69,13 @@ public class CreateSecretRequest extends BaseBceRequest {
     private String secretVersion;
 
     /**
-    * RDS：账户列表，最多 2 个。
+    * RDS 类型必填：账户列表，最多 2 个。
     */
     @JsonProperty("Accounts")
     private List<AccountModel> accounts;
 
     /**
-    * RDS：账户名，2–16 个字符；由小写字母、数字或下划线组成，以字母开头、以字母或数字结尾，不能重复使用现有账户名。单账户创建按特权账号规则，双账户创建按普通账号规则。
-    */
-    @JsonProperty("Accounts[].Account")
-    private String accountsAccount;
-
-    /**
-    * RDS：密码，8–32 个字符，至少包含大写字母、小写字母、数字、特殊字符中的两类；特殊字符限 `!@#$%^*()`。
-    */
-    @JsonProperty("Accounts[].Password")
-    private String accountsPassword;
-
-    /**
-    * BCC：登录用户名。官网说明当前仅特权账户可开启轮转，例如 Linux `root`、Windows `Administrator`。
+    * BCC 类型必填：登录用户名。官网说明当前仅特权账户可开启轮转，例如 Linux `root`、Windows `Administrator`。
     */
     @JsonProperty("UserName")
     private String userName;
@@ -119,15 +107,6 @@ public class CreateSecretRequest extends BaseBceRequest {
         return this;
     }
 
-    public String getSecretType() {
-        return secretType;
-    }
-
-    public CreateSecretRequest setSecretType(String secretType) {
-        this.secretType = secretType;
-        return this;
-    }
-
     public String getSecretData() {
         return secretData;
     }
@@ -143,6 +122,15 @@ public class CreateSecretRequest extends BaseBceRequest {
 
     public CreateSecretRequest setKmsKeyId(String kmsKeyId) {
         this.kmsKeyId = kmsKeyId;
+        return this;
+    }
+
+    public String getSecretType() {
+        return secretType;
+    }
+
+    public CreateSecretRequest setSecretType(String secretType) {
+        this.secretType = secretType;
         return this;
     }
 
@@ -206,24 +194,6 @@ public class CreateSecretRequest extends BaseBceRequest {
 
     public CreateSecretRequest setAccounts(List<AccountModel> accounts) {
         this.accounts = accounts;
-        return this;
-    }
-
-    public String getAccountsAccount() {
-        return accountsAccount;
-    }
-
-    public CreateSecretRequest setAccountsAccount(String accountsAccount) {
-        this.accountsAccount = accountsAccount;
-        return this;
-    }
-
-    public String getAccountsPassword() {
-        return accountsPassword;
-    }
-
-    public CreateSecretRequest setAccountsPassword(String accountsPassword) {
-        this.accountsPassword = accountsPassword;
         return this;
     }
 
