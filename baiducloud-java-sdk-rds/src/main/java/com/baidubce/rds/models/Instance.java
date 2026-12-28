@@ -315,7 +315,7 @@ public class Instance {
     /**
      * nodeProxy
      */
-    private RoleInfo nodeProxy;
+    private NodeProxyInfo nodeProxy;
 
     /**
      * 磁盘类型：  normal\_io : 本地盘ssd磁盘 cloud\_high : 高性能云磁盘 cloud\_nor : 通用型SSD cloud\_enha: 增强型SSD
@@ -1131,12 +1131,12 @@ public class Instance {
         return this.nodeSlave;
     }
 
-    public Instance setNodeProxy(RoleInfo nodeProxy) {
+    public Instance setNodeProxy(NodeProxyInfo nodeProxy) {
         this.nodeProxy = nodeProxy;
         return this;
     }
 
-    public RoleInfo getNodeProxy() {
+    public NodeProxyInfo getNodeProxy() {
         return this.nodeProxy;
     }
 

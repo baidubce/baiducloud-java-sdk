@@ -316,7 +316,7 @@ public class QueryTheDetailsOfTheSpecifiedInstanceResponse extends BaseBceRespon
     /**
     * nodeProxy
     */
-    private RoleInfo nodeProxy;
+    private NodeProxyInfo nodeProxy;
 
     /**
     * 磁盘类型：  normal\\_io : 本地盘ssd磁盘。 cloud\\_high : 高性能云磁盘。 cloud\\_nor : 通用型SSD。 cloud\\_enha: 增强型SSD。
@@ -1162,11 +1162,11 @@ public class QueryTheDetailsOfTheSpecifiedInstanceResponse extends BaseBceRespon
         return this;
     }
 
-    public RoleInfo getNodeProxy() {
+    public NodeProxyInfo getNodeProxy() {
         return nodeProxy;
     }
 
-    public QueryTheDetailsOfTheSpecifiedInstanceResponse setNodeProxy(RoleInfo nodeProxy) {
+    public QueryTheDetailsOfTheSpecifiedInstanceResponse setNodeProxy(NodeProxyInfo nodeProxy) {
         this.nodeProxy = nodeProxy;
         return this;
     }
