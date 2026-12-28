@@ -76,7 +76,10 @@ public class CpromClientTest {
     @Before
     public void setUp() {
         BceClientConfiguration config = new BceClientConfiguration();
+
+        // ==== AK/SK 鉴权 ====
         config.setCredentials(new DefaultBceCredentials(AK, SK));
+
         cpromClient = new CpromClient(config);
     }
 

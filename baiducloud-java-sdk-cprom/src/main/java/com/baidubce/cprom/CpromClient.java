@@ -624,6 +624,9 @@ public class CpromClient extends AbstractBceClient {
      */
     public RemoteReadResponse remoteRead(RemoteReadRequest request) {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_PROMETHEUS, CONSTANT_API, CONSTANT_V1, CONSTANT_QUERY_RANGE);
+        if (request.getRemoteReadUrl() != null) {
+            internalRequest.addParameter("remoteReadUrl", request.getRemoteReadUrl());
+        }
         RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
         return invokeHttpClient(internalRequest, RemoteReadResponse.class);
     }
