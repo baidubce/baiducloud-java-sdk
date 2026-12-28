@@ -12,6 +12,11 @@ public class ExperimentStrategyEvaluator {
     private String id;
 
     /**
+     * 评估器名称。能够查询到所绑定的评估器名称时返回。
+     */
+    private String name;
+
+    /**
      * 评估器参数。
      */
     private List<ExperimentStrategyParameter> parameters;
@@ -25,6 +30,15 @@ public class ExperimentStrategyEvaluator {
         return this.id;
     }
 
+    public ExperimentStrategyEvaluator setName(String name) {
+        this.name = name;
+        return this;
+    }
+
+    public String getName() {
+        return this.name;
+    }
+
     public ExperimentStrategyEvaluator setParameters(List<ExperimentStrategyParameter> parameters) {
         this.parameters = parameters;
         return this;
@@ -36,7 +50,7 @@ public class ExperimentStrategyEvaluator {
 
     @Override
     public String toString() {
-        return "ExperimentStrategyEvaluator{" + "id=" + id + "\n" + "parameters=" + parameters + "\n" + "}";
+        return "ExperimentStrategyEvaluator{" + "id=" + id + "\n" + "name=" + name + "\n" + "parameters=" + parameters + "\n" + "}";
     }
 
 }

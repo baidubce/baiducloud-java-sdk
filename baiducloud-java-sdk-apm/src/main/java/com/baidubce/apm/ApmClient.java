@@ -5,6 +5,7 @@ import com.baidubce.http.handler.HttpResponseHandler;
 import com.baidubce.http.handler.BceErrorResponseHandler;
 import com.baidubce.http.handler.BceJsonResponseHandler;
 import com.baidubce.http.handler.BceMetadataResponseHandler;
+import com.baidubce.http.handler.BceStreamResponseHandler;
 import com.baidubce.BceClientConfiguration;
 import com.baidubce.internal.InternalRequest;
 import com.baidubce.http.HttpMethodName;
@@ -14,7 +15,6 @@ import com.baidubce.util.RequestBodyUtils;
 import java.util.Arrays;
 import java.util.HashSet;
 import com.baidubce.common.BaseBceRequest;
-import com.baidubce.common.BaseBceResponse;
 
 import com.baidubce.apm.models.AddAnnotationQueueItemsRequest;
 import com.baidubce.apm.models.AddAnnotationQueueItemsResponse;
@@ -33,6 +33,7 @@ import com.baidubce.apm.models.ApmDescribeAlarmResponse;
 import com.baidubce.apm.models.ApmDescribeAlarmsRequest;
 import com.baidubce.apm.models.ApmDescribeAlarmsResponse;
 import com.baidubce.apm.models.ApmExportAlarmPoliciesRequest;
+import com.baidubce.apm.models.ApmExportAlarmPoliciesResponse;
 import com.baidubce.apm.models.ApmUpdateAlarmPolicyActionRequest;
 import com.baidubce.apm.models.ApmUpdateAlarmPolicyActionResponse;
 import com.baidubce.apm.models.ApmUpdateAlarmPolicyRequest;
@@ -229,10 +230,15 @@ import com.baidubce.apm.models.DescribeTrajectoryPipelineResponse;
 import com.baidubce.apm.models.DescribeTrajectoryRequest;
 import com.baidubce.apm.models.DescribeTrajectoryResponse;
 import com.baidubce.apm.models.ExportAnnotationQueueItemsRequest;
+import com.baidubce.apm.models.ExportAnnotationQueueItemsResponse;
 import com.baidubce.apm.models.ExportCompareExperimentResultsRequest;
+import com.baidubce.apm.models.ExportCompareExperimentResultsResponse;
 import com.baidubce.apm.models.ExportDatasetRecordsRequest;
+import com.baidubce.apm.models.ExportDatasetRecordsResponse;
 import com.baidubce.apm.models.ExportExperimentResultsRequest;
+import com.baidubce.apm.models.ExportExperimentResultsResponse;
 import com.baidubce.apm.models.ExportTrajectoriesRequest;
+import com.baidubce.apm.models.ExportTrajectoriesResponse;
 import com.baidubce.apm.models.PreviewDatasetRecordsRequest;
 import com.baidubce.apm.models.PreviewDatasetRecordsResponse;
 import com.baidubce.apm.models.SaveAnnotationRequest;
@@ -411,12 +417,14 @@ public class ApmClient extends AbstractBceClient {
      * apmExportAlarmPolicies
      * 
      * @param request 入参结构体
+     * @return ApmExportAlarmPoliciesResponse
      */
-    public void apmExportAlarmPolicies(ApmExportAlarmPoliciesRequest request) {
+    public ApmExportAlarmPoliciesResponse apmExportAlarmPolicies(ApmExportAlarmPoliciesRequest request) {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_V1, CONSTANT_APM);
         internalRequest.addParameter("action", "ExportAlarmPolicies");
         RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
-        invokeHttpClient(internalRequest, BaseBceResponse.class);
+        HttpResponseHandler[] streamHandlers = new HttpResponseHandler[]{new BceMetadataResponseHandler(), new BceStreamResponseHandler(), new BceErrorResponseHandler()};
+        return invokeHttpClient(internalRequest, ApmExportAlarmPoliciesResponse.class, streamHandlers);
     }
 
     /**
@@ -649,7 +657,8 @@ public class ApmClient extends AbstractBceClient {
     public CreateSkillResponse createSkill(CreateSkillRequest request) {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_V1, CONSTANT_APM);
         internalRequest.addParameter("action", "CreateSkill");
-        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        SkillUpload.fill(internalRequest, "name", request.getName(), request.getDescription(),
+                request.getFileName(), request.getApmFile());
         return invokeHttpClient(internalRequest, CreateSkillResponse.class);
     }
 
@@ -1713,60 +1722,70 @@ public class ApmClient extends AbstractBceClient {
      * exportAnnotationQueueItems
      * 
      * @param request 入参结构体
+     * @return ExportAnnotationQueueItemsResponse
      */
-    public void exportAnnotationQueueItems(ExportAnnotationQueueItemsRequest request) {
+    public ExportAnnotationQueueItemsResponse exportAnnotationQueueItems(ExportAnnotationQueueItemsRequest request) {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_V1, CONSTANT_APM, CONSTANT_QUERY);
         internalRequest.addParameter("action", "ExportAnnotationQueueItems");
         RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
-        invokeHttpClient(internalRequest, BaseBceResponse.class);
+        HttpResponseHandler[] streamHandlers = new HttpResponseHandler[]{new BceMetadataResponseHandler(), new BceStreamResponseHandler(), new BceErrorResponseHandler()};
+        return invokeHttpClient(internalRequest, ExportAnnotationQueueItemsResponse.class, streamHandlers);
     }
 
     /**
      * exportCompareExperimentResults
      * 
      * @param request 入参结构体
+     * @return ExportCompareExperimentResultsResponse
      */
-    public void exportCompareExperimentResults(ExportCompareExperimentResultsRequest request) {
+    public ExportCompareExperimentResultsResponse exportCompareExperimentResults(ExportCompareExperimentResultsRequest request) {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_V1, CONSTANT_APM, CONSTANT_QUERY);
         internalRequest.addParameter("action", "ExportCompareExperimentResults");
         RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
-        invokeHttpClient(internalRequest, BaseBceResponse.class);
+        HttpResponseHandler[] streamHandlers = new HttpResponseHandler[]{new BceMetadataResponseHandler(), new BceStreamResponseHandler(), new BceErrorResponseHandler()};
+        return invokeHttpClient(internalRequest, ExportCompareExperimentResultsResponse.class, streamHandlers);
     }
 
     /**
      * exportDatasetRecords
      * 
      * @param request 入参结构体
+     * @return ExportDatasetRecordsResponse
      */
-    public void exportDatasetRecords(ExportDatasetRecordsRequest request) {
+    public ExportDatasetRecordsResponse exportDatasetRecords(ExportDatasetRecordsRequest request) {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_V1, CONSTANT_APM, CONSTANT_QUERY);
         internalRequest.addParameter("action", "ExportDatasetRecords");
         RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
-        invokeHttpClient(internalRequest, BaseBceResponse.class);
+        HttpResponseHandler[] streamHandlers = new HttpResponseHandler[]{new BceMetadataResponseHandler(), new BceStreamResponseHandler(), new BceErrorResponseHandler()};
+        return invokeHttpClient(internalRequest, ExportDatasetRecordsResponse.class, streamHandlers);
     }
 
     /**
      * exportExperimentResults
      * 
      * @param request 入参结构体
+     * @return ExportExperimentResultsResponse
      */
-    public void exportExperimentResults(ExportExperimentResultsRequest request) {
+    public ExportExperimentResultsResponse exportExperimentResults(ExportExperimentResultsRequest request) {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_V1, CONSTANT_APM, CONSTANT_QUERY);
         internalRequest.addParameter("action", "ExportExperimentResults");
         RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
-        invokeHttpClient(internalRequest, BaseBceResponse.class);
+        HttpResponseHandler[] streamHandlers = new HttpResponseHandler[]{new BceMetadataResponseHandler(), new BceStreamResponseHandler(), new BceErrorResponseHandler()};
+        return invokeHttpClient(internalRequest, ExportExperimentResultsResponse.class, streamHandlers);
     }
 
     /**
      * exportTrajectories
      * 
      * @param request 入参结构体
+     * @return ExportTrajectoriesResponse
      */
-    public void exportTrajectories(ExportTrajectoriesRequest request) {
+    public ExportTrajectoriesResponse exportTrajectories(ExportTrajectoriesRequest request) {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_V1, CONSTANT_APM, CONSTANT_QUERY);
         internalRequest.addParameter("action", "ExportTrajectories");
         RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
-        invokeHttpClient(internalRequest, BaseBceResponse.class);
+        HttpResponseHandler[] streamHandlers = new HttpResponseHandler[]{new BceMetadataResponseHandler(), new BceStreamResponseHandler(), new BceErrorResponseHandler()};
+        return invokeHttpClient(internalRequest, ExportTrajectoriesResponse.class, streamHandlers);
     }
 
     /**
@@ -1986,7 +2005,8 @@ public class ApmClient extends AbstractBceClient {
     public UpdateSkillResponse updateSkill(UpdateSkillRequest request) {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_V1, CONSTANT_APM);
         internalRequest.addParameter("action", "UpdateSkill");
-        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        SkillUpload.fill(internalRequest, "id", request.getId(), request.getDescription(),
+                request.getFileName(), request.getApmFile());
         return invokeHttpClient(internalRequest, UpdateSkillResponse.class);
     }
 

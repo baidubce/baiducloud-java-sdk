@@ -106,6 +106,11 @@ public class TrajectoryView {
      */
     private String output;
 
+    /**
+     * 
+     */
+    private Object trajectory;
+
     public TrajectoryView setTraceId(String traceId) {
         this.traceId = traceId;
         return this;
@@ -286,13 +291,22 @@ public class TrajectoryView {
         return this.output;
     }
 
+    public TrajectoryView setTrajectory(Object trajectory) {
+        this.trajectory = trajectory;
+        return this;
+    }
+
+    public Object getTrajectory() {
+        return this.trajectory;
+    }
+
     @Override
     public String toString() {
         return "TrajectoryView{" + "traceId=" + traceId + "\n" + "sessionId=" + sessionId + "\n" + "startTime=" + startTime + "\n" + "endTime=" + endTime + "\n"
                 + "entryServiceName=" + entryServiceName + "\n" + "userId=" + userId + "\n" + "duration=" + duration + "\n" + "stepCount=" + stepCount + "\n" + "inputTokens="
                 + inputTokens + "\n" + "outputTokens=" + outputTokens + "\n" + "totalTokens=" + totalTokens + "\n" + "errorCount=" + errorCount + "\n" + "spanCount=" + spanCount
                 + "\n" + "llmCallCount=" + llmCallCount + "\n" + "serviceNames=" + serviceNames + "\n" + "models=" + models + "\n" + "tools=" + tools + "\n" + "toolCallCount="
-                + toolCallCount + "\n" + "input=" + input + "\n" + "output=" + output + "\n" + "}";
+                + toolCallCount + "\n" + "input=" + input + "\n" + "output=" + output + "\n" + "trajectory=" + trajectory + "\n" + "}";
     }
 
 }

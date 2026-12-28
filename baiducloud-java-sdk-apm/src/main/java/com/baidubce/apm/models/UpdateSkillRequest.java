@@ -1,8 +1,9 @@
 package com.baidubce.apm.models;
 
 import com.baidubce.common.BaseBceRequest;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonProperty;
+import java.io.InputStream;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class UpdateSkillRequest extends BaseBceRequest {
@@ -13,15 +14,28 @@ public class UpdateSkillRequest extends BaseBceRequest {
     private String id;
 
     /**
-    * Skill 描述，最多 1000 字节，更新时整体覆盖。
+    * 新的 Skill 描述，整体覆盖原描述，不能为空，最多 1000 字节。
     */
     private String description;
 
     /**
-    * Skill 压缩包，上传 ZIP 二进制文件，最大 10 MB，文件扩展名不区分大小写。此字段为文件二进制内容。
+    * Skill 的 ZIP 压缩包。文件分段的名称为 file，filename 必须以 .zip 结尾，扩展名不区分大小写。提交非空的原始文件内容，大小不超过 10 MiB。
     */
-    @JsonProperty("file")
-    private String apmFile;
+    @JsonIgnore
+    private InputStream apmFile;
+
+    /** Optional filename for the multipart file part. Defaults to skill.zip for anonymous streams. */
+    @JsonIgnore
+    private String fileName;
+
+    public String getFileName() {
+        return fileName;
+    }
+
+    public UpdateSkillRequest setFileName(String fileName) {
+        this.fileName = fileName;
+        return this;
+    }
 
     public String getId() {
         return id;
@@ -41,11 +55,11 @@ public class UpdateSkillRequest extends BaseBceRequest {
         return this;
     }
 
-    public String getApmFile() {
+    public InputStream getApmFile() {
         return apmFile;
     }
 
-    public UpdateSkillRequest setApmFile(String apmFile) {
+    public UpdateSkillRequest setApmFile(InputStream apmFile) {
         this.apmFile = apmFile;
         return this;
     }

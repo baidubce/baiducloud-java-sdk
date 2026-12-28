@@ -17,6 +17,7 @@ import com.baidubce.apm.models.ApmDescribeAlarmResponse;
 import com.baidubce.apm.models.ApmDescribeAlarmsRequest;
 import com.baidubce.apm.models.ApmDescribeAlarmsResponse;
 import com.baidubce.apm.models.ApmExportAlarmPoliciesRequest;
+import com.baidubce.apm.models.ApmExportAlarmPoliciesResponse;
 import com.baidubce.apm.models.ApmUpdateAlarmPolicyActionRequest;
 import com.baidubce.apm.models.ApmUpdateAlarmPolicyActionResponse;
 import com.baidubce.apm.models.ApmUpdateAlarmPolicyRequest;
@@ -213,10 +214,15 @@ import com.baidubce.apm.models.DescribeTrajectoryPipelineResponse;
 import com.baidubce.apm.models.DescribeTrajectoryRequest;
 import com.baidubce.apm.models.DescribeTrajectoryResponse;
 import com.baidubce.apm.models.ExportAnnotationQueueItemsRequest;
+import com.baidubce.apm.models.ExportAnnotationQueueItemsResponse;
 import com.baidubce.apm.models.ExportCompareExperimentResultsRequest;
+import com.baidubce.apm.models.ExportCompareExperimentResultsResponse;
 import com.baidubce.apm.models.ExportDatasetRecordsRequest;
+import com.baidubce.apm.models.ExportDatasetRecordsResponse;
 import com.baidubce.apm.models.ExportExperimentResultsRequest;
+import com.baidubce.apm.models.ExportExperimentResultsResponse;
 import com.baidubce.apm.models.ExportTrajectoriesRequest;
+import com.baidubce.apm.models.ExportTrajectoriesResponse;
 import com.baidubce.apm.models.PreviewDatasetRecordsRequest;
 import com.baidubce.apm.models.PreviewDatasetRecordsResponse;
 import com.baidubce.apm.models.SaveAnnotationRequest;
@@ -416,7 +422,8 @@ public class ApmClientTest {
         apmExportAlarmPoliciesRequest.setScope("");
         apmExportAlarmPoliciesRequest.setNotifyId("");
         apmExportAlarmPoliciesRequest.setFormat("");
-        apmClient.apmExportAlarmPolicies(apmExportAlarmPoliciesRequest);
+        ApmExportAlarmPoliciesResponse response = apmClient.apmExportAlarmPolicies(apmExportAlarmPoliciesRequest);
+        System.out.println(response);
     }
     /**
      * apmUpdateAlarmPolicy
@@ -691,7 +698,7 @@ public class ApmClientTest {
         CreateSkillRequest createSkillRequest = new CreateSkillRequest();
         createSkillRequest.setName("");
         createSkillRequest.setDescription("");
-        createSkillRequest.setApmFile("");
+        createSkillRequest.setApmFile(null);
         CreateSkillResponse response = apmClient.createSkill(createSkillRequest);
         System.out.println(response);
     }
@@ -1877,7 +1884,8 @@ public class ApmClientTest {
         exportAnnotationQueueItemsRequest.setQueueId("");
         exportAnnotationQueueItemsRequest.setTraceIds(new ArrayList<>());
         exportAnnotationQueueItemsRequest.setExportFormat("");
-        apmClient.exportAnnotationQueueItems(exportAnnotationQueueItemsRequest);
+        ExportAnnotationQueueItemsResponse response = apmClient.exportAnnotationQueueItems(exportAnnotationQueueItemsRequest);
+        System.out.println(response);
     }
     /**
      * exportCompareExperimentResults
@@ -1896,7 +1904,8 @@ public class ApmClientTest {
         exportCompareExperimentResultsRequest.setDatasetRecords(new ArrayList<>());
         exportCompareExperimentResultsRequest.setExportFormat("");
         exportCompareExperimentResultsRequest.setExportContents(new ArrayList<>());
-        apmClient.exportCompareExperimentResults(exportCompareExperimentResultsRequest);
+        ExportCompareExperimentResultsResponse response = apmClient.exportCompareExperimentResults(exportCompareExperimentResultsRequest);
+        System.out.println(response);
     }
     /**
      * exportDatasetRecords
@@ -1909,7 +1918,8 @@ public class ApmClientTest {
         exportDatasetRecordsRequest.setQuery("");
         exportDatasetRecordsRequest.setExportFormat("");
         exportDatasetRecordsRequest.setExportCount(0);
-        apmClient.exportDatasetRecords(exportDatasetRecordsRequest);
+        ExportDatasetRecordsResponse response = apmClient.exportDatasetRecords(exportDatasetRecordsRequest);
+        System.out.println(response);
     }
     /**
      * exportExperimentResults
@@ -1926,7 +1936,8 @@ public class ApmClientTest {
         exportExperimentResultsRequest.setDatasetRecords(new ArrayList<>());
         exportExperimentResultsRequest.setExportFormat("");
         exportExperimentResultsRequest.setExportContents(new ArrayList<>());
-        apmClient.exportExperimentResults(exportExperimentResultsRequest);
+        ExportExperimentResultsResponse response = apmClient.exportExperimentResults(exportExperimentResultsRequest);
+        System.out.println(response);
     }
     /**
      * exportTrajectories
@@ -1942,7 +1953,8 @@ public class ApmClientTest {
         exportTrajectoriesRequest.setOrder("");
         exportTrajectoriesRequest.setExportFormat("");
         exportTrajectoriesRequest.setExportCount(0);
-        apmClient.exportTrajectories(exportTrajectoriesRequest);
+        ExportTrajectoriesResponse response = apmClient.exportTrajectories(exportTrajectoriesRequest);
+        System.out.println(response);
     }
     /**
      * previewDatasetRecords
@@ -2201,7 +2213,7 @@ public class ApmClientTest {
         UpdateSkillRequest updateSkillRequest = new UpdateSkillRequest();
         updateSkillRequest.setId("");
         updateSkillRequest.setDescription("");
-        updateSkillRequest.setApmFile("");
+        updateSkillRequest.setApmFile(null);
         UpdateSkillResponse response = apmClient.updateSkill(updateSkillRequest);
         System.out.println(response);
     }

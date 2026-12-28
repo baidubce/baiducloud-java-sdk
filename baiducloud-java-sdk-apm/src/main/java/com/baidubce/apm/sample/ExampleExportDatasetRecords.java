@@ -5,6 +5,9 @@ import com.baidubce.BceClientException;
 import com.baidubce.auth.DefaultBceCredentials;
 import com.baidubce.apm.ApmClient;
 import com.baidubce.apm.models.ExportDatasetRecordsRequest;
+import com.baidubce.apm.models.ExportDatasetRecordsResponse;
+import java.io.InputStream;
+import java.io.IOException;
 
 public class ExampleExportDatasetRecords {
     public static void main(String[] args) {
@@ -24,9 +27,19 @@ public class ExampleExportDatasetRecords {
         exportDatasetRecordsRequest.setExportFormat("");
         exportDatasetRecordsRequest.setExportCount(0);
         try {
-            client.exportDatasetRecords(exportDatasetRecordsRequest);
+            ExportDatasetRecordsResponse response = client.exportDatasetRecords(exportDatasetRecordsRequest);
+            // 读取响应流数据
+            try (InputStream stream = response.getObjectContent()) {
+                byte[] buffer = new byte[4096];
+                int bytesRead;
+                while ((bytesRead = stream.read(buffer)) != -1) {
+                    // 处理读取到的数据，此处仅做示例
+                    System.out.write(buffer, 0, bytesRead);
+                }
+            } catch (IOException e) {
+                System.out.println("读取响应流失败: " + e.getMessage());
+            }
         } catch (BceClientException e) {
-            // 此处仅做打印展示，请谨慎对待异常处理，在工程项目中切勿直接忽略异常。
             System.out.println(e.getMessage());
         }
     }

@@ -2,7 +2,10 @@ package com.baidubce.apm.models;
 
 import com.baidubce.common.BaseBceResponse;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.List;
+import java.util.Map;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class DescribeEvaluationResultResponse extends BaseBceResponse {
@@ -85,7 +88,8 @@ public class DescribeEvaluationResultResponse extends BaseBceResponse {
     /**
     * metadata
     */
-    private EvalResultMetadata metadata;
+    @JsonProperty("metadata")
+    private EvalResultMetadata evaluationMetadata;
 
     /**
     * 本次执行实际使用的参数与取值。策略详情展示查询时的有效绑定，见3.4。
@@ -242,12 +246,24 @@ public class DescribeEvaluationResultResponse extends BaseBceResponse {
         return this;
     }
 
-    public EvalResultMetadata getMetadata() {
-        return metadata;
+    @Override
+    @JsonIgnore
+    public Map<String, String> getMetadata() {
+        return super.getMetadata();
     }
 
-    public DescribeEvaluationResultResponse setMetadata(EvalResultMetadata metadata) {
-        this.metadata = metadata;
+    @Override
+    @JsonIgnore
+    public void setMetadata(Map<String, String> metadata) {
+        super.setMetadata(metadata);
+    }
+
+    public EvalResultMetadata getEvaluationMetadata() {
+        return evaluationMetadata;
+    }
+
+    public DescribeEvaluationResultResponse setEvaluationMetadata(EvalResultMetadata evaluationMetadata) {
+        this.evaluationMetadata = evaluationMetadata;
         return this;
     }
 
@@ -292,7 +308,7 @@ public class DescribeEvaluationResultResponse extends BaseBceResponse {
         return "DescribeEvaluationResultResponse{" + "success=" + success + "\n" + "code=" + code + "\n" + "message=" + message + "\n" + "requestId=" + requestId + "\n" + "id="
                 + id + "\n" + "evaluationRunId=" + evaluationRunId + "\n" + "evaluationStrategyId=" + evaluationStrategyId + "\n" + "evaluatorId=" + evaluatorId + "\n"
                 + "evaluatorName=" + evaluatorName + "\n" + "state=" + state + "\n" + "stateReason=" + stateReason + "\n" + "scoreType=" + scoreType + "\n" + "score=" + score
-                + "\n" + "normalizedScore=" + normalizedScore + "\n" + "scoreValues=" + scoreValues + "\n" + "metadata=" + metadata + "\n" + "parameters=" + parameters + "\n"
+                + "\n" + "normalizedScore=" + normalizedScore + "\n" + "scoreValues=" + scoreValues + "\n" + "metadata=" + evaluationMetadata + "\n" + "parameters=" + parameters + "\n"
                 + "prompt=" + prompt + "\n" + "output=" + output + "\n" + "execution=" + execution + "\n" + "}";
     }
 

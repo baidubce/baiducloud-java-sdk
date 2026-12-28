@@ -28,7 +28,7 @@ public class DescribeTrajectoriesResponse extends BaseBceResponse {
     private String requestId;
 
     /**
-    * 轨迹列表。
+    * 轨迹列表。采集到有效轨迹内容时，列表项的 trajectory 字段返回 ATIF 格式的轨迹对象，包含 Agent 信息、执行步骤和汇总指标。未采集到有效内容时省略该字段。
     */
     private List<TrajectoryView> trajectories;
 

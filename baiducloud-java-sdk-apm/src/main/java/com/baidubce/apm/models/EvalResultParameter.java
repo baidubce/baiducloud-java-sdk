@@ -7,22 +7,22 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class EvalResultParameter {
     /**
-     * 评估参数名称。
+     * 评估器参数名称。
      */
     private String name;
 
     /**
-     * 取值方式，可选项为 STATIC - 静态值 REFERENCE - 引用被评估数据的字段。
+     * 取值方式。STATIC 表示静态值，REFERENCE 表示引用数据字段。
      */
     private String valueType;
 
     /**
-     * 字段映射，valueType=REFERENCE时返回，STATIC时为空。
+     * REFERENCE 类型引用的字段路径，例如 experimentInput。
      */
     private String mapping;
 
     /**
-     * 参数本次评估的实际取值，可为多个值，取不到时为空数组。
+     * STATIC 类型的参数值列表。未设置静态值时可为 null。
      */
     private List<String> values;
 
