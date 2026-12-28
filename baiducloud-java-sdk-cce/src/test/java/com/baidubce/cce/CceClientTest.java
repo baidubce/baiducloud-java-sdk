@@ -2,6 +2,12 @@ package com.baidubce.cce;
 
 import com.baidubce.cce.models.BatchCreateDiagnosisTasksRequest;
 import com.baidubce.cce.models.BatchCreateDiagnosisTasksResponse;
+import com.baidubce.cce.models.CheckAuxiliaryIPCIDRRequest;
+import com.baidubce.cce.models.CheckAuxiliaryIPCIDRResponse;
+import com.baidubce.cce.models.CheckClusterIPCIDRRequest;
+import com.baidubce.cce.models.CheckClusterIPCIDRResponse;
+import com.baidubce.cce.models.CheckContainerNetworkCIDRRequest;
+import com.baidubce.cce.models.CheckContainerNetworkCIDRResponse;
 import com.baidubce.cce.models.CreateAShrinkingNodeGroupTaskV2Request;
 import com.baidubce.cce.models.CreateAShrinkingNodeGroupTaskV2Response;
 import com.baidubce.cce.models.CreateAnAutoscalerV2Request;
@@ -56,6 +62,10 @@ import com.baidubce.cce.models.MoveIntoAnExistingNodeV2Request;
 import com.baidubce.cce.models.MoveIntoAnExistingNodeV2Response;
 import com.baidubce.cce.models.QueryTheConfigurationOfAutoscalerV2Request;
 import com.baidubce.cce.models.QueryTheConfigurationOfAutoscalerV2Response;
+import com.baidubce.cce.models.RecommendClusterIPCIDRRequest;
+import com.baidubce.cce.models.RecommendClusterIPCIDRResponse;
+import com.baidubce.cce.models.RecommendContainerCIDRRequest;
+import com.baidubce.cce.models.RecommendContainerCIDRResponse;
 import com.baidubce.cce.models.RetrieveTheNodeGroupNodeListV2Request;
 import com.baidubce.cce.models.RetrieveTheNodeGroupNodeListV2Response;
 import com.baidubce.cce.models.StepsToObtainNodeEventsV2Request;
@@ -108,6 +118,58 @@ public class CceClientTest {
         batchCreateDiagnosisTasksRequest.setType("");
         batchCreateDiagnosisTasksRequest.setTargets(new ArrayList<>());
         BatchCreateDiagnosisTasksResponse response = cceClient.batchCreateDiagnosisTasks(batchCreateDiagnosisTasksRequest);
+        System.out.println(response);
+    }
+    /**
+     * checkAuxiliaryIPCIDR
+     *
+     */
+    @Test
+    public void checkAuxiliaryIPCIDRTest() {
+        CheckAuxiliaryIPCIDRRequest checkAuxiliaryIPCIDRRequest = new CheckAuxiliaryIPCIDRRequest();
+        checkAuxiliaryIPCIDRRequest.setIpVersion("");
+        checkAuxiliaryIPCIDRRequest.setContainerCIDR("");
+        checkAuxiliaryIPCIDRRequest.setContainerCIDRIPv6("");
+        checkAuxiliaryIPCIDRRequest.setVpcID("");
+        checkAuxiliaryIPCIDRRequest.setVpcCIDR("");
+        checkAuxiliaryIPCIDRRequest.setVpcCIDRIPv6("");
+        checkAuxiliaryIPCIDRRequest.setIsEBPF(false);
+        CheckAuxiliaryIPCIDRResponse response = cceClient.checkAuxiliaryIPCIDR(checkAuxiliaryIPCIDRRequest);
+        System.out.println(response);
+    }
+    /**
+     * checkClusterIPCIDR
+     *
+     */
+    @Test
+    public void checkClusterIPCIDRTest() {
+        CheckClusterIPCIDRRequest checkClusterIPCIDRRequest = new CheckClusterIPCIDRRequest();
+        checkClusterIPCIDRRequest.setIpVersion("");
+        checkClusterIPCIDRRequest.setClusterIPCIDR("");
+        checkClusterIPCIDRRequest.setClusterIPCIDRIPv6("");
+        checkClusterIPCIDRRequest.setVpcID("");
+        checkClusterIPCIDRRequest.setVpcCIDR("");
+        checkClusterIPCIDRRequest.setVpcCIDRIPv6("");
+        CheckClusterIPCIDRResponse response = cceClient.checkClusterIPCIDR(checkClusterIPCIDRRequest);
+        System.out.println(response);
+    }
+    /**
+     * checkContainerNetworkCIDR
+     *
+     */
+    @Test
+    public void checkContainerNetworkCIDRTest() {
+        CheckContainerNetworkCIDRRequest checkContainerNetworkCIDRRequest = new CheckContainerNetworkCIDRRequest();
+        checkContainerNetworkCIDRRequest.setIpVersion("");
+        checkContainerNetworkCIDRRequest.setClusterIPCIDR("");
+        checkContainerNetworkCIDRRequest.setClusterIPCIDRIPv6("");
+        checkContainerNetworkCIDRRequest.setContainerCIDR("");
+        checkContainerNetworkCIDRRequest.setContainerCIDRIPv6("");
+        checkContainerNetworkCIDRRequest.setMaxPodsPerNode(0);
+        checkContainerNetworkCIDRRequest.setVpcID("");
+        checkContainerNetworkCIDRRequest.setVpcCIDR("");
+        checkContainerNetworkCIDRRequest.setVpcCIDRIPv6("");
+        CheckContainerNetworkCIDRResponse response = cceClient.checkContainerNetworkCIDR(checkContainerNetworkCIDRRequest);
         System.out.println(response);
     }
     /**
@@ -494,6 +556,44 @@ public class CceClientTest {
         QueryTheConfigurationOfAutoscalerV2Request queryTheConfigurationOfAutoscalerV2Request = new QueryTheConfigurationOfAutoscalerV2Request();
         queryTheConfigurationOfAutoscalerV2Request.setClusterID("");
         QueryTheConfigurationOfAutoscalerV2Response response = cceClient.queryTheConfigurationOfAutoscalerV2(queryTheConfigurationOfAutoscalerV2Request);
+        System.out.println(response);
+    }
+    /**
+     * recommendClusterIPCIDR
+     *
+     */
+    @Test
+    public void recommendClusterIPCIDRTest() {
+        RecommendClusterIPCIDRRequest recommendClusterIPCIDRRequest = new RecommendClusterIPCIDRRequest();
+        recommendClusterIPCIDRRequest.setClusterMaxServiceNum(0);
+        recommendClusterIPCIDRRequest.setIpVersion("");
+        recommendClusterIPCIDRRequest.setContainerCIDR("");
+        recommendClusterIPCIDRRequest.setContainerCIDRIPv6("");
+        recommendClusterIPCIDRRequest.setPrivateNetCIDRs(new ArrayList<>());
+        recommendClusterIPCIDRRequest.setPrivateNetCIDRIPv6s(new ArrayList<>());
+        recommendClusterIPCIDRRequest.setVpcID("");
+        recommendClusterIPCIDRRequest.setVpcCIDR("");
+        recommendClusterIPCIDRRequest.setVpcCIDRIPv6("");
+        RecommendClusterIPCIDRResponse response = cceClient.recommendClusterIPCIDR(recommendClusterIPCIDRRequest);
+        System.out.println(response);
+    }
+    /**
+     * recommendContainerCIDR
+     *
+     */
+    @Test
+    public void recommendContainerCIDRTest() {
+        RecommendContainerCIDRRequest recommendContainerCIDRRequest = new RecommendContainerCIDRRequest();
+        recommendContainerCIDRRequest.setClusterMaxNodeNum(0);
+        recommendContainerCIDRRequest.setIpVersion("");
+        recommendContainerCIDRRequest.setK8sVersion("");
+        recommendContainerCIDRRequest.setMaxPodsPerNode(0);
+        recommendContainerCIDRRequest.setPrivateNetCIDRs(new ArrayList<>());
+        recommendContainerCIDRRequest.setPrivateNetCIDRIPv6s(new ArrayList<>());
+        recommendContainerCIDRRequest.setVpcID("");
+        recommendContainerCIDRRequest.setVpcCIDR("");
+        recommendContainerCIDRRequest.setVpcCIDRIPv6("");
+        RecommendContainerCIDRResponse response = cceClient.recommendContainerCIDR(recommendContainerCIDRRequest);
         System.out.println(response);
     }
     /**

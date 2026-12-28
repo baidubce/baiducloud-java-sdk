@@ -17,6 +17,12 @@ import com.baidubce.common.BaseBceResponse;
 
 import com.baidubce.cce.models.BatchCreateDiagnosisTasksRequest;
 import com.baidubce.cce.models.BatchCreateDiagnosisTasksResponse;
+import com.baidubce.cce.models.CheckAuxiliaryIPCIDRRequest;
+import com.baidubce.cce.models.CheckAuxiliaryIPCIDRResponse;
+import com.baidubce.cce.models.CheckClusterIPCIDRRequest;
+import com.baidubce.cce.models.CheckClusterIPCIDRResponse;
+import com.baidubce.cce.models.CheckContainerNetworkCIDRRequest;
+import com.baidubce.cce.models.CheckContainerNetworkCIDRResponse;
 import com.baidubce.cce.models.CreateAShrinkingNodeGroupTaskV2Request;
 import com.baidubce.cce.models.CreateAShrinkingNodeGroupTaskV2Response;
 import com.baidubce.cce.models.CreateAnAutoscalerV2Request;
@@ -71,6 +77,10 @@ import com.baidubce.cce.models.MoveIntoAnExistingNodeV2Request;
 import com.baidubce.cce.models.MoveIntoAnExistingNodeV2Response;
 import com.baidubce.cce.models.QueryTheConfigurationOfAutoscalerV2Request;
 import com.baidubce.cce.models.QueryTheConfigurationOfAutoscalerV2Response;
+import com.baidubce.cce.models.RecommendClusterIPCIDRRequest;
+import com.baidubce.cce.models.RecommendClusterIPCIDRResponse;
+import com.baidubce.cce.models.RecommendContainerCIDRRequest;
+import com.baidubce.cce.models.RecommendContainerCIDRResponse;
 import com.baidubce.cce.models.RetrieveTheNodeGroupNodeListV2Request;
 import com.baidubce.cce.models.RetrieveTheNodeGroupNodeListV2Response;
 import com.baidubce.cce.models.StepsToObtainNodeEventsV2Request;
@@ -100,12 +110,16 @@ public class CceClient extends AbstractBceClient {
     private static final String CONSTANT_ATTACH_INSTANCES = "attachInstances";
     private static final String CONSTANT_INSTANCE_SCALE_DOWN = "instanceScaleDown";
     private static final String CONSTANT_AUTOSCALER = "autoscaler";
+    private static final String CONSTANT_NET = "net";
+    private static final String CONSTANT_RECOMMEND_CLUSTERIP_CIDR = "recommend_clusterip_cidr";
     private static final String CONSTANT_DIAGNOSIS = "diagnosis";
     private static final String CONSTANT_REPORT = "report";
     private static final String CONSTANT_INSPECTION = "inspection";
+    private static final String CONSTANT_RECOMMEND_CONTAINER_CIDR = "recommend_container_cidr";
     private static final String CONSTANT_REPLICAS = "replicas";
     private static final String CONSTANT_TASKS = "tasks";
     private static final String CONSTANT_INSTANCES = "instances";
+    private static final String CONSTANT_CHECK_CLUSTERIP_CIDR = "check_clusterip_cidr";
     private static final String CONSTANT_INSPECTION_PLAN = "inspection_plan";
     private static final String CONSTANT_SYNC = "sync";
     private static final String CONSTANT_DIAGNOSES = "diagnoses";
@@ -117,11 +131,13 @@ public class CceClient extends AbstractBceClient {
     private static final String CONSTANT_INSTANCE = "instance";
     private static final String CONSTANT_INSPECTION_REPORTER_TYPE = "inspection_reporter_type";
     private static final String CONSTANT_EVENT = "event";
+    private static final String CONSTANT_CHECK_AUXILIARYIP_CIDR = "check_auxiliaryip_cidr";
     private static final String CONSTANT_INSPECTION_ITEMS = "inspection_items";
     private static final String CONSTANT_TASK = "task";
     private static final String CONSTANT_SCALEUP = "scaleup";
     private static final String CONSTANT_INSPECTION_LATEST_REPORT = "inspection_latest_report";
     private static final String CONSTANT_INSPECTIONS = "inspections";
+    private static final String CONSTANT_CHECK_CONTAINER_NETWORK_CIDR = "check_container_network_cidr";
     private static final String CONSTANT_SCALEDOWN = "scaledown";
 
     /**
@@ -153,6 +169,42 @@ public class CceClient extends AbstractBceClient {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_V2, CONSTANT_CLUSTER, request.getClusterID(), CONSTANT_DIAGNOSES);
         RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
         return invokeHttpClient(internalRequest, BatchCreateDiagnosisTasksResponse.class);
+    }
+
+    /**
+     * checkAuxiliaryIPCIDR
+     * 
+     * @param request 入参结构体
+     * @return CheckAuxiliaryIPCIDRResponse
+     */
+    public CheckAuxiliaryIPCIDRResponse checkAuxiliaryIPCIDR(CheckAuxiliaryIPCIDRRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_V2, CONSTANT_NET, CONSTANT_CHECK_AUXILIARYIP_CIDR);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, CheckAuxiliaryIPCIDRResponse.class);
+    }
+
+    /**
+     * checkClusterIPCIDR
+     * 
+     * @param request 入参结构体
+     * @return CheckClusterIPCIDRResponse
+     */
+    public CheckClusterIPCIDRResponse checkClusterIPCIDR(CheckClusterIPCIDRRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_V2, CONSTANT_NET, CONSTANT_CHECK_CLUSTERIP_CIDR);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, CheckClusterIPCIDRResponse.class);
+    }
+
+    /**
+     * checkContainerNetworkCIDR
+     * 
+     * @param request 入参结构体
+     * @return CheckContainerNetworkCIDRResponse
+     */
+    public CheckContainerNetworkCIDRResponse checkContainerNetworkCIDR(CheckContainerNetworkCIDRRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_V2, CONSTANT_NET, CONSTANT_CHECK_CONTAINER_NETWORK_CIDR);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, CheckContainerNetworkCIDRResponse.class);
     }
 
     /**
@@ -629,6 +681,30 @@ public class CceClient extends AbstractBceClient {
     public QueryTheConfigurationOfAutoscalerV2Response queryTheConfigurationOfAutoscalerV2(QueryTheConfigurationOfAutoscalerV2Request request) {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, CONSTANT_V2, CONSTANT_AUTOSCALER, request.getClusterID());
         return invokeHttpClient(internalRequest, QueryTheConfigurationOfAutoscalerV2Response.class);
+    }
+
+    /**
+     * recommendClusterIPCIDR
+     * 
+     * @param request 入参结构体
+     * @return RecommendClusterIPCIDRResponse
+     */
+    public RecommendClusterIPCIDRResponse recommendClusterIPCIDR(RecommendClusterIPCIDRRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_V2, CONSTANT_NET, CONSTANT_RECOMMEND_CLUSTERIP_CIDR);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, RecommendClusterIPCIDRResponse.class);
+    }
+
+    /**
+     * recommendContainerCIDR
+     * 
+     * @param request 入参结构体
+     * @return RecommendContainerCIDRResponse
+     */
+    public RecommendContainerCIDRResponse recommendContainerCIDR(RecommendContainerCIDRRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_V2, CONSTANT_NET, CONSTANT_RECOMMEND_CONTAINER_CIDR);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, RecommendContainerCIDRResponse.class);
     }
 
     /**
