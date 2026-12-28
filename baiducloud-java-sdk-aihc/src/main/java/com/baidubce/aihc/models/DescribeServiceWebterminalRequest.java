@@ -17,7 +17,7 @@ public class DescribeServiceWebterminalRequest extends BaseBceRequest {
     private String instanceId;
 
     /**
-    * 自运维资源池传资源池ID（示例：cce-example），全托管资源池传aihc-serverless
+    * 自运维资源池传资源池ID（示例：cce-example），全托管资源池传aihc-serverless，此时resourcePoolType须传serverless
     */
     private String resourcePoolId;
 
@@ -27,7 +27,7 @@ public class DescribeServiceWebterminalRequest extends BaseBceRequest {
     private String queue;
 
     /**
-    * 资源池类型，取值为""、serverless、public，空字符串为自运维资源池，serverless是全托管资源池，public预留字段暂未使用
+    * 资源池类型，取值为""、serverless、public。全托管资源池（resourcePoolId为aihc-serverless）必须传serverless，不传会按自运维资源池处理并返回错误；自运维资源池传空字符串或不传；public预留字段暂未使用
     */
     private String resourcePoolType;
 

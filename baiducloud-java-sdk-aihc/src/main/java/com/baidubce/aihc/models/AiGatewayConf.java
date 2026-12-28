@@ -5,7 +5,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AiGatewayConf {
     /**
-     * 必填。是否开启鉴权
+     * 必填。是否开启鉴权；本接口不更新此字段，保留原值，如需修改请到控制台「调用信息」切换Token
      */
     private Boolean enableAuth;
 
@@ -30,7 +30,7 @@ public class AiGatewayConf {
     private String version;
 
     /**
-     * 选填。网关协议，控制台固定传http；后端只保存并原样返回，目前不影响路由
+     * 选填。网关协议，控制台固定传http；本接口不更新此字段，保留原值；目前不影响路由
      */
     private String protocol;
 

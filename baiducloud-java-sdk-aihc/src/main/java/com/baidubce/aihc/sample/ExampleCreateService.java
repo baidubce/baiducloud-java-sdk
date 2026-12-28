@@ -118,7 +118,7 @@ public class ExampleCreateService {
         metricBased.setMaxInstances(0);
         ScaleIndicators scaleIndicators = new ScaleIndicators();
         scaleIndicators.setDefaultIndicators(java.util.Collections.singletonMap("key", 0));
-        scaleIndicators.setCustomIndicators(new HashMap<>());
+        scaleIndicators.setCustomIndicators(java.util.Collections.singletonMap("key", 0.0f));
 
         metricBased.setScaleIndicators(scaleIndicators);
         metricBased.setScaleOutDuration(0);

@@ -27,7 +27,7 @@ public class DescribeServiceLogsRequest extends BaseBceRequest {
     private String endTime;
 
     /**
-    * 关键字，在日志原文中匹配。支持*和?通配符，但不能放在开头或结尾；至少包含一个字母或数字
+    * 关键字，按完整词匹配日志原文，不做子串匹配；例如keywords=probe匹配不到日志中的/ducc-sbx-probe-1。支持*和?通配符，但不能放在开头或结尾；至少包含一个字母或数字
     */
     private String keywords;
 

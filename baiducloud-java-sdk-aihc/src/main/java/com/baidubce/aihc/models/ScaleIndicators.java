@@ -1,6 +1,5 @@
 package com.baidubce.aihc.models;
 
-import java.math.BigDecimal;
 import java.util.Map;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -15,7 +14,7 @@ public class ScaleIndicators {
     /**
      * 选填。自定义Prometheus指标及目标值，需开启Prometheus采集（如容器暴露Metrics端口），目标值不能为0
      */
-    private Map<String, BigDecimal> customIndicators;
+    private Map<String, Float> customIndicators;
 
     public ScaleIndicators setDefaultIndicators(Map<String, Integer> defaultIndicators) {
         this.defaultIndicators = defaultIndicators;
@@ -26,12 +25,12 @@ public class ScaleIndicators {
         return this.defaultIndicators;
     }
 
-    public ScaleIndicators setCustomIndicators(Map<String, BigDecimal> customIndicators) {
+    public ScaleIndicators setCustomIndicators(Map<String, Float> customIndicators) {
         this.customIndicators = customIndicators;
         return this;
     }
 
-    public Map<String, BigDecimal> getCustomIndicators() {
+    public Map<String, Float> getCustomIndicators() {
         return this.customIndicators;
     }
 
