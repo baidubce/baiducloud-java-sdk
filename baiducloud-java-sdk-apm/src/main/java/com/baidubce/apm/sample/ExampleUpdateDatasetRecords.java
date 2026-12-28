@@ -1,0 +1,33 @@
+package com.baidubce.apm.sample;
+
+import com.baidubce.BceClientConfiguration;
+import com.baidubce.BceClientException;
+import com.baidubce.auth.DefaultBceCredentials;
+import com.baidubce.apm.ApmClient;
+import com.baidubce.apm.models.UpdateDatasetRecordsRequest;
+import com.baidubce.apm.models.UpdateDatasetRecordsResponse;
+import java.util.ArrayList;
+
+public class ExampleUpdateDatasetRecords {
+    public static void main(String[] args) {
+        String endpoint = "Your Endpoint";
+        BceClientConfiguration bceClientConfig = new BceClientConfiguration();
+        bceClientConfig.setEndpoint(endpoint);
+
+        // ==== AK/SK 鉴权 ====
+        String ak = "Your Ak";
+        String sk = "Your Sk";
+        bceClientConfig.setCredentials(new DefaultBceCredentials(ak, sk));
+
+        ApmClient client = new ApmClient(bceClientConfig);
+        UpdateDatasetRecordsRequest updateDatasetRecordsRequest = new UpdateDatasetRecordsRequest();
+        updateDatasetRecordsRequest.setId("");
+        updateDatasetRecordsRequest.setRecords(new ArrayList<>());
+        try {
+            UpdateDatasetRecordsResponse response = client.updateDatasetRecords(updateDatasetRecordsRequest);
+            System.out.println(response.toJsonString());
+        } catch (BceClientException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}

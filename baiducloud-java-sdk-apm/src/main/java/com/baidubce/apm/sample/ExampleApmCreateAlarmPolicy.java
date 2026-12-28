@@ -8,27 +8,28 @@ import com.baidubce.apm.models.ApmCreateAlarmPolicyRequest;
 import com.baidubce.apm.models.ApmCreateAlarmPolicyResponse;
 import com.baidubce.apm.models.AlarmRule;
 import com.baidubce.apm.models.AlarmTarget;
-import com.baidubce.apm.models.Tag;
 import java.util.ArrayList;
 
 public class ExampleApmCreateAlarmPolicy {
     public static void main(String[] args) {
-        // 设置Client的Access Key ID和Secret Access Key，获取AKSK详见:https://cloud.baidu.com/doc/Reference/s/9jwvz2egb
+        String endpoint = "Your Endpoint";
+        BceClientConfiguration bceClientConfig = new BceClientConfiguration();
+        bceClientConfig.setEndpoint(endpoint);
+
+        // ==== AK/SK 鉴权 ====
         String ak = "Your Ak";
         String sk = "Your Sk";
-        String endpoint = "Endpoint";
-        BceClientConfiguration config = new BceClientConfiguration();
-        config.setCredentials(new DefaultBceCredentials(ak, sk));
-        config.setEndpoint(endpoint);
-        ApmClient client = new ApmClient(config);
+        bceClientConfig.setCredentials(new DefaultBceCredentials(ak, sk));
+
+        ApmClient client = new ApmClient(bceClientConfig);
         AlarmTarget target = new AlarmTarget();
         target.setType("");
-        target.setTags(java.util.Arrays.asList(new Tag()));
-        target.setServices(java.util.Arrays.asList(""));
+        target.setTags(new ArrayList<>());
+        target.setServices(new ArrayList<>());
 
         AlarmRule rule = new AlarmRule();
         rule.setOperator("");
-        rule.setRules(java.util.Arrays.asList(new AlarmRule()));
+        rule.setRules(new ArrayList<>());
         rule.setMetric("");
         rule.setWindowInSeconds(0);
         rule.setAggregate("");

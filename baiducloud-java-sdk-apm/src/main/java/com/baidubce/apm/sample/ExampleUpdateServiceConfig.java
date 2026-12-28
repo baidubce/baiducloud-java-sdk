@@ -11,22 +11,23 @@ import com.baidubce.apm.models.MllmResourceDumpConfig;
 import com.baidubce.apm.models.LoggingConfig;
 import com.baidubce.apm.models.ServiceTopoConfig;
 import com.baidubce.apm.models.ServiceRequestConfig;
-import com.baidubce.apm.models.SampleProcessor;
 import java.util.ArrayList;
 
 public class ExampleUpdateServiceConfig {
     public static void main(String[] args) {
-        // 设置Client的Access Key ID和Secret Access Key，获取AKSK详见:https://cloud.baidu.com/doc/Reference/s/9jwvz2egb
+        String endpoint = "Your Endpoint";
+        BceClientConfiguration bceClientConfig = new BceClientConfiguration();
+        bceClientConfig.setEndpoint(endpoint);
+
+        // ==== AK/SK 鉴权 ====
         String ak = "Your Ak";
         String sk = "Your Sk";
-        String endpoint = "Endpoint";
-        BceClientConfiguration config = new BceClientConfiguration();
-        config.setCredentials(new DefaultBceCredentials(ak, sk));
-        config.setEndpoint(endpoint);
-        ApmClient client = new ApmClient(config);
+        bceClientConfig.setCredentials(new DefaultBceCredentials(ak, sk));
+
+        ApmClient client = new ApmClient(bceClientConfig);
         SampleConfig sampleConfig = new SampleConfig();
         sampleConfig.setEnabled(false);
-        sampleConfig.setProcessors(java.util.Arrays.asList(new SampleProcessor()));
+        sampleConfig.setProcessors(new ArrayList<>());
 
         LoggingConfig loggingConfig = new LoggingConfig();
         loggingConfig.setEnabled(false);
@@ -42,7 +43,7 @@ public class ExampleUpdateServiceConfig {
         requestConfig.setGlobal(false);
         requestConfig.setServerSlowRequestThresholdSeconds(0.0);
         requestConfig.setDbSlowRequestThresholdSeconds(0.0);
-        requestConfig.setOkHttpStatus(java.util.Arrays.asList(0));
+        requestConfig.setOkHttpStatus(new ArrayList<>());
 
         ServiceTopoConfig topoConfig = new ServiceTopoConfig();
         topoConfig.setGlobal(false);

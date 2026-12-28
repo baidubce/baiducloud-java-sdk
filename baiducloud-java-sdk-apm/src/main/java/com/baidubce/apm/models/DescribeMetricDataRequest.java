@@ -4,6 +4,7 @@ import com.baidubce.common.BaseBceRequest;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.util.List;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class DescribeMetricDataRequest extends BaseBceRequest {
@@ -22,16 +23,19 @@ public class DescribeMetricDataRequest extends BaseBceRequest {
     /**
     * 指标名
     */
+    @JsonProperty("metrics.name")
     private String metricsName;
 
     /**
     * 同比数据，不填写表示不查询同比数据。可选值：5m（周期环比，支持m和h）、yesterday（昨日同比）、lastweek（上周同比）、YYYY-mm-dd（指定日期同比，UTC时间）
     */
+    @JsonProperty("metrics.compareTo")
     private List<String> metricsCompareTo;
 
     /**
     * 该指标的特殊过滤条件，会与全局过滤项列表进行合并
     */
+    @JsonProperty("metrics.filters")
     private List<Filter> metricsFilters;
 
     /**

@@ -4,6 +4,7 @@ import com.baidubce.common.BaseBceRequest;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.util.List;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class DescribeTraceMetricDataRequest extends BaseBceRequest {
@@ -33,6 +34,7 @@ public class DescribeTraceMetricDataRequest extends BaseBceRequest {
     /**
     * 指标名
     */
+    @JsonProperty("metrics.name")
     private String metricsName;
 
     /**
