@@ -48,7 +48,6 @@ public class ExampleParseSampleLogV3 {
         processConfig.setKeepOriginal(false);
 
         ParseSampleLogV3Request parseSampleLogV3Request = new ParseSampleLogV3Request();
-        parseSampleLogV3Request.setParse("");
         parseSampleLogV3Request.setProcessType("");
         parseSampleLogV3Request.setProcessConfig(processConfig);
         try {

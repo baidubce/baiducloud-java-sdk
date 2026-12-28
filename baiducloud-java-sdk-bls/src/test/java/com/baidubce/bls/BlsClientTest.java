@@ -1196,7 +1196,6 @@ public class BlsClientTest {
     @Test
     public void parseSampleLogV3Test() {
         ParseSampleLogV3Request parseSampleLogV3Request = new ParseSampleLogV3Request();
-        parseSampleLogV3Request.setParse("");
         parseSampleLogV3Request.setProcessType("");
         parseSampleLogV3Request.setProcessConfig(null);
         ParseSampleLogV3Response response = blsClient.parseSampleLogV3(parseSampleLogV3Request);

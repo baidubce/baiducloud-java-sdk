@@ -1276,9 +1276,6 @@ public class BlsClient extends AbstractBceClient {
     public ParseSampleLogV3Response parseSampleLogV3(ParseSampleLogV3Request request) {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, VERSION_V3, CONSTANT_LOG, CONSTANT_SAMPLE);
         internalRequest.addParameter("parse", null);
-        if (request.getParse() != null) {
-            internalRequest.addParameter("parse", request.getParse());
-        }
         RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
         return invokeHttpClient(internalRequest, ParseSampleLogV3Response.class);
     }
