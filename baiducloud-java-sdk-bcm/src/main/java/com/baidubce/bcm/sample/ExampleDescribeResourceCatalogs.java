@@ -4,6 +4,7 @@ import com.baidubce.BceClientConfiguration;
 import com.baidubce.BceClientException;
 import com.baidubce.auth.DefaultBceCredentials;
 import com.baidubce.bcm.BcmClient;
+import com.baidubce.bcm.models.DescribeResourceCatalogsRequest;
 import com.baidubce.bcm.models.DescribeResourceCatalogsResponse;
 
 public class ExampleDescribeResourceCatalogs {
@@ -18,8 +19,10 @@ public class ExampleDescribeResourceCatalogs {
         bceClientConfig.setCredentials(new DefaultBceCredentials(ak, sk));
 
         BcmClient client = new BcmClient(bceClientConfig);
+        DescribeResourceCatalogsRequest describeResourceCatalogsRequest = new DescribeResourceCatalogsRequest();
+        describeResourceCatalogsRequest.setLocale("");
         try {
-            DescribeResourceCatalogsResponse response = client.describeResourceCatalogs();
+            DescribeResourceCatalogsResponse response = client.describeResourceCatalogs(describeResourceCatalogsRequest);
             System.out.println(response.toJsonString());
         } catch (BceClientException e) {
             System.out.println(e.getMessage());

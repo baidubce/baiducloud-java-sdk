@@ -1,11 +1,18 @@
 package com.baidubce.bcm.models;
 
 import com.baidubce.common.BaseBceRequest;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.util.List;
 import com.fasterxml.jackson.annotation.JsonInclude;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class DescribeMetricCatalogsRequest extends BaseBceRequest {
+
+    /**
+    * locale
+    */
+    @JsonIgnore
+    private String locale;
 
     /**
     * 云产品标识，可通过DescribeResourceCatalogs接口获取，例如BCE_BCC
@@ -36,6 +43,15 @@ public class DescribeMetricCatalogsRequest extends BaseBceRequest {
     * 指标不能包含任一指定维度。仅匹配 metricDimensions，不包含 resourceIdentifiers
     */
     private List<String> excludingDimensions;
+
+    public String getLocale() {
+        return locale;
+    }
+
+    public DescribeMetricCatalogsRequest setLocale(String locale) {
+        this.locale = locale;
+        return this;
+    }
 
     public String getScope() {
         return scope;

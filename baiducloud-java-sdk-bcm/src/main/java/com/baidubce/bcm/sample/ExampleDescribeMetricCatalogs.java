@@ -21,6 +21,7 @@ public class ExampleDescribeMetricCatalogs {
 
         BcmClient client = new BcmClient(bceClientConfig);
         DescribeMetricCatalogsRequest describeMetricCatalogsRequest = new DescribeMetricCatalogsRequest();
+        describeMetricCatalogsRequest.setLocale("");
         describeMetricCatalogsRequest.setScope("");
         describeMetricCatalogsRequest.setResourceType("");
         describeMetricCatalogsRequest.setCatalog("");

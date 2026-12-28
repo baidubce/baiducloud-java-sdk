@@ -62,6 +62,7 @@ import com.baidubce.bcm.models.DescribeNotifyTemplatesRequest;
 import com.baidubce.bcm.models.DescribeNotifyTemplatesResponse;
 import com.baidubce.bcm.models.DescribeReceiversRequest;
 import com.baidubce.bcm.models.DescribeReceiversResponse;
+import com.baidubce.bcm.models.DescribeResourceCatalogsRequest;
 import com.baidubce.bcm.models.DescribeResourceCatalogsResponse;
 import com.baidubce.bcm.models.DescribeSystemTemplateRulesRequest;
 import com.baidubce.bcm.models.DescribeSystemTemplateRulesResponse;
@@ -470,6 +471,7 @@ public class BcmClientTest {
     @Test
     public void describeMetricCatalogsTest() {
         DescribeMetricCatalogsRequest describeMetricCatalogsRequest = new DescribeMetricCatalogsRequest();
+        describeMetricCatalogsRequest.setLocale("");
         describeMetricCatalogsRequest.setScope("");
         describeMetricCatalogsRequest.setResourceType("");
         describeMetricCatalogsRequest.setCatalog("");
@@ -589,7 +591,9 @@ public class BcmClientTest {
      */
     @Test
     public void describeResourceCatalogsTest() {
-        DescribeResourceCatalogsResponse response = bcmClient.describeResourceCatalogs();
+        DescribeResourceCatalogsRequest describeResourceCatalogsRequest = new DescribeResourceCatalogsRequest();
+        describeResourceCatalogsRequest.setLocale("");
+        DescribeResourceCatalogsResponse response = bcmClient.describeResourceCatalogs(describeResourceCatalogsRequest);
         System.out.println(response);
     }
     /**

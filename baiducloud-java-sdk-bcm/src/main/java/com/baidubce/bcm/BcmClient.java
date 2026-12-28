@@ -13,7 +13,6 @@ import com.baidubce.auth.SignOptions;
 import com.baidubce.util.RequestBodyUtils;
 import java.util.Arrays;
 import java.util.HashSet;
-import com.baidubce.common.BaseBceRequest;
 
 import com.baidubce.bcm.models.AddAlarmPolicyActionsRequest;
 import com.baidubce.bcm.models.AddAlarmPolicyActionsResponse;
@@ -77,6 +76,7 @@ import com.baidubce.bcm.models.DescribeNotifyTemplatesRequest;
 import com.baidubce.bcm.models.DescribeNotifyTemplatesResponse;
 import com.baidubce.bcm.models.DescribeReceiversRequest;
 import com.baidubce.bcm.models.DescribeReceiversResponse;
+import com.baidubce.bcm.models.DescribeResourceCatalogsRequest;
 import com.baidubce.bcm.models.DescribeResourceCatalogsResponse;
 import com.baidubce.bcm.models.DescribeSystemTemplateRulesRequest;
 import com.baidubce.bcm.models.DescribeSystemTemplateRulesResponse;
@@ -450,7 +450,9 @@ public class BcmClient extends AbstractBceClient {
     public DescribeMetricCatalogsResponse describeMetricCatalogs(DescribeMetricCatalogsRequest request) {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_V3, CONSTANT_BCM);
         internalRequest.addParameter("action", "DescribeMetricCatalogs");
-        internalRequest.addParameter("locale", "zh-cn");
+        if (request.getLocale() != null) {
+            internalRequest.addParameter("locale", request.getLocale());
+        }
         RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
         return invokeHttpClient(internalRequest, DescribeMetricCatalogsResponse.class);
     }
@@ -536,12 +538,15 @@ public class BcmClient extends AbstractBceClient {
     /**
      * describeResourceCatalogs
      * 
+     * @param request 入参结构体
      * @return DescribeResourceCatalogsResponse
      */
-    public DescribeResourceCatalogsResponse describeResourceCatalogs() {
-        InternalRequest internalRequest = this.createRequest(new BaseBceRequest(), HttpMethodName.POST, CONSTANT_V3, CONSTANT_BCM);
+    public DescribeResourceCatalogsResponse describeResourceCatalogs(DescribeResourceCatalogsRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_V3, CONSTANT_BCM);
         internalRequest.addParameter("action", "DescribeResourceCatalogs");
-        internalRequest.addParameter("locale", "zh-cn");
+        if (request.getLocale() != null) {
+            internalRequest.addParameter("locale", request.getLocale());
+        }
         return invokeHttpClient(internalRequest, DescribeResourceCatalogsResponse.class);
     }
 
