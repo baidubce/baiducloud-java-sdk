@@ -8,6 +8,8 @@ import com.baidubce.cce.models.CheckClusterIPCIDRRequest;
 import com.baidubce.cce.models.CheckClusterIPCIDRResponse;
 import com.baidubce.cce.models.CheckContainerNetworkCIDRRequest;
 import com.baidubce.cce.models.CheckContainerNetworkCIDRResponse;
+import com.baidubce.cce.models.CreateAClusterV2Request;
+import com.baidubce.cce.models.CreateAClusterV2Response;
 import com.baidubce.cce.models.CreateAShrinkingNodeGroupTaskV2Request;
 import com.baidubce.cce.models.CreateAShrinkingNodeGroupTaskV2Response;
 import com.baidubce.cce.models.CreateAnAutoscalerV2Request;
@@ -20,10 +22,20 @@ import com.baidubce.cce.models.CreateInspectionRequest;
 import com.baidubce.cce.models.CreateInspectionResponse;
 import com.baidubce.cce.models.CreateNodeGroupV2Request;
 import com.baidubce.cce.models.CreateNodeGroupV2Response;
+import com.baidubce.cce.models.DeleteClusterRequest;
+import com.baidubce.cce.models.DeleteClusterResponse;
 import com.baidubce.cce.models.DeleteNodeGroupV2Request;
 import com.baidubce.cce.models.DeleteNodeGroupV2Response;
 import com.baidubce.cce.models.DeleteNodesClusterScalingV2Request;
 import com.baidubce.cce.models.DeleteNodesClusterScalingV2Response;
+import com.baidubce.cce.models.GetAdminKubeconfigRequest;
+import com.baidubce.cce.models.GetAdminKubeconfigResponse;
+import com.baidubce.cce.models.GetClusterEventStepsRequest;
+import com.baidubce.cce.models.GetClusterEventStepsResponse;
+import com.baidubce.cce.models.GetClusterRequest;
+import com.baidubce.cce.models.GetClusterResponse;
+import com.baidubce.cce.models.GetComponentStatusV2Request;
+import com.baidubce.cce.models.GetComponentStatusV2Response;
 import com.baidubce.cce.models.GetDiagnosisReportDetailRequest;
 import com.baidubce.cce.models.GetDiagnosisReportDetailResponse;
 import com.baidubce.cce.models.GetInspectionItemsRequest;
@@ -50,6 +62,10 @@ import com.baidubce.cce.models.GetTheListOfClusterNodeGroupsV2Response;
 import com.baidubce.cce.models.GetTheListOfClusterNodesV2Request;
 import com.baidubce.cce.models.GetTheListOfClusterNodesV2Response;
 import com.baidubce.cce.models.HasInspectingTaskRequest;
+import com.baidubce.cce.models.InstallAddonRequest;
+import com.baidubce.cce.models.InstallAddonResponse;
+import com.baidubce.cce.models.ListClustersRequest;
+import com.baidubce.cce.models.ListClustersResponse;
 import com.baidubce.cce.models.ListDiagnosisReportsRequest;
 import com.baidubce.cce.models.ListDiagnosisReportsResponse;
 import com.baidubce.cce.models.ModifyIGAutoScalerRequest;
@@ -72,12 +88,24 @@ import com.baidubce.cce.models.StepsToObtainNodeEventsV2Request;
 import com.baidubce.cce.models.StepsToObtainNodeEventsV2Response;
 import com.baidubce.cce.models.SynchronizeNodeMetadataV2Request;
 import com.baidubce.cce.models.SynchronizeNodeMetadataV2Response;
+import com.baidubce.cce.models.UnInstallAddonRequest;
+import com.baidubce.cce.models.UnInstallAddonResponse;
+import com.baidubce.cce.models.UpdateAddonRequest;
+import com.baidubce.cce.models.UpdateAddonResponse;
 import com.baidubce.cce.models.UpdateAutoscalerConfigurationV2Request;
 import com.baidubce.cce.models.UpdateAutoscalerConfigurationV2Response;
+import com.baidubce.cce.models.UpdateClusterCertRequest;
+import com.baidubce.cce.models.UpdateClusterCertResponse;
+import com.baidubce.cce.models.UpdateClusterDeleteProtecRequest;
+import com.baidubce.cce.models.UpdateClusterDeleteProtecResponse;
+import com.baidubce.cce.models.UpdateClusterDiskEncrypRequest;
+import com.baidubce.cce.models.UpdateClusterDiskEncrypResponse;
 import com.baidubce.cce.models.UpdateInspectionItemsRequest;
 import com.baidubce.cce.models.UpdateInspectionSubscriptionConfigRequest;
 import com.baidubce.cce.models.UpdateNodeAttributesV2Request;
 import com.baidubce.cce.models.UpdateNodeAttributesV2Response;
+import com.baidubce.cce.models.UpgradeAddonRequest;
+import com.baidubce.cce.models.UpgradeAddonResponse;
 import com.baidubce.cce.models.ViewTaskDetailsV2Request;
 import com.baidubce.cce.models.ViewTaskDetailsV2Response;
 import org.junit.Test;
@@ -173,6 +201,20 @@ public class CceClientTest {
         System.out.println(response);
     }
     /**
+     * createAClusterV2
+     *
+     */
+    @Test
+    public void createAClusterV2Test() {
+        CreateAClusterV2Request createAClusterV2Request = new CreateAClusterV2Request();
+        createAClusterV2Request.setCluster(null);
+        createAClusterV2Request.setMasters(new ArrayList<>());
+        createAClusterV2Request.setNodes(new ArrayList<>());
+        createAClusterV2Request.setOptions(null);
+        CreateAClusterV2Response response = cceClient.createAClusterV2(createAClusterV2Request);
+        System.out.println(response);
+    }
+    /**
      * createAShrinkingNodeGroupTaskV2
      *
      */
@@ -258,6 +300,20 @@ public class CceClientTest {
         System.out.println(response);
     }
     /**
+     * deleteCluster
+     *
+     */
+    @Test
+    public void deleteClusterTest() {
+        DeleteClusterRequest deleteClusterRequest = new DeleteClusterRequest();
+        deleteClusterRequest.setClusterID("");
+        deleteClusterRequest.setDeleteResource(false);
+        deleteClusterRequest.setDeleteCDSSnapshot(false);
+        deleteClusterRequest.setMoveOut(false);
+        DeleteClusterResponse response = cceClient.deleteCluster(deleteClusterRequest);
+        System.out.println(response);
+    }
+    /**
      * deleteNodeGroupV2
      *
      */
@@ -283,6 +339,52 @@ public class CceClientTest {
         deleteNodesClusterScalingV2Request.setInstanceIDs(new ArrayList<>());
         deleteNodesClusterScalingV2Request.setScaleDown(false);
         DeleteNodesClusterScalingV2Response response = cceClient.deleteNodesClusterScalingV2(deleteNodesClusterScalingV2Request);
+        System.out.println(response);
+    }
+    /**
+     * getAdminKubeconfig
+     *
+     */
+    @Test
+    public void getAdminKubeconfigTest() {
+        GetAdminKubeconfigRequest getAdminKubeconfigRequest = new GetAdminKubeconfigRequest();
+        getAdminKubeconfigRequest.setClusterID("");
+        getAdminKubeconfigRequest.setType("");
+        GetAdminKubeconfigResponse response = cceClient.getAdminKubeconfig(getAdminKubeconfigRequest);
+        System.out.println(response);
+    }
+    /**
+     * getCluster
+     *
+     */
+    @Test
+    public void getClusterTest() {
+        GetClusterRequest getClusterRequest = new GetClusterRequest();
+        getClusterRequest.setClusterID("");
+        GetClusterResponse response = cceClient.getCluster(getClusterRequest);
+        System.out.println(response);
+    }
+    /**
+     * getClusterEventSteps
+     *
+     */
+    @Test
+    public void getClusterEventStepsTest() {
+        GetClusterEventStepsRequest getClusterEventStepsRequest = new GetClusterEventStepsRequest();
+        getClusterEventStepsRequest.setClusterID("");
+        GetClusterEventStepsResponse response = cceClient.getClusterEventSteps(getClusterEventStepsRequest);
+        System.out.println(response);
+    }
+    /**
+     * getComponentStatusV2
+     *
+     */
+    @Test
+    public void getComponentStatusV2Test() {
+        GetComponentStatusV2Request getComponentStatusV2Request = new GetComponentStatusV2Request();
+        getComponentStatusV2Request.setClusterID("");
+        getComponentStatusV2Request.setAddons("");
+        GetComponentStatusV2Response response = cceClient.getComponentStatusV2(getComponentStatusV2Request);
         System.out.println(response);
     }
     /**
@@ -468,6 +570,36 @@ public class CceClientTest {
         cceClient.hasInspectingTask(hasInspectingTaskRequest);
     }
     /**
+     * installAddon
+     *
+     */
+    @Test
+    public void installAddonTest() {
+        InstallAddonRequest installAddonRequest = new InstallAddonRequest();
+        installAddonRequest.setClusterID("");
+        installAddonRequest.setName("");
+        installAddonRequest.setParams("");
+        installAddonRequest.setVersion("");
+        InstallAddonResponse response = cceClient.installAddon(installAddonRequest);
+        System.out.println(response);
+    }
+    /**
+     * listClusters
+     *
+     */
+    @Test
+    public void listClustersTest() {
+        ListClustersRequest listClustersRequest = new ListClustersRequest();
+        listClustersRequest.setKeywordType("");
+        listClustersRequest.setKeyword("");
+        listClustersRequest.setOrderBy("");
+        listClustersRequest.setOrder("");
+        listClustersRequest.setPageNo(0);
+        listClustersRequest.setPageSize(0);
+        ListClustersResponse response = cceClient.listClusters(listClustersRequest);
+        System.out.println(response);
+    }
+    /**
      * listDiagnosisReports
      *
      */
@@ -633,6 +765,33 @@ public class CceClientTest {
         System.out.println(response);
     }
     /**
+     * unInstallAddon
+     *
+     */
+    @Test
+    public void unInstallAddonTest() {
+        UnInstallAddonRequest unInstallAddonRequest = new UnInstallAddonRequest();
+        unInstallAddonRequest.setClusterID("");
+        unInstallAddonRequest.setName("");
+        unInstallAddonRequest.setInstanceName("");
+        UnInstallAddonResponse response = cceClient.unInstallAddon(unInstallAddonRequest);
+        System.out.println(response);
+    }
+    /**
+     * updateAddon
+     *
+     */
+    @Test
+    public void updateAddonTest() {
+        UpdateAddonRequest updateAddonRequest = new UpdateAddonRequest();
+        updateAddonRequest.setClusterID("");
+        updateAddonRequest.setName("");
+        updateAddonRequest.setInstanceName("");
+        updateAddonRequest.setParams("");
+        UpdateAddonResponse response = cceClient.updateAddon(updateAddonRequest);
+        System.out.println(response);
+    }
+    /**
      * updateAutoscalerConfigurationV2
      *
      */
@@ -653,6 +812,42 @@ public class CceClientTest {
         updateAutoscalerConfigurationV2Request.setSkipNodesWithSystemPods(false);
         updateAutoscalerConfigurationV2Request.setCustomConfigs(new HashMap<>());
         UpdateAutoscalerConfigurationV2Response response = cceClient.updateAutoscalerConfigurationV2(updateAutoscalerConfigurationV2Request);
+        System.out.println(response);
+    }
+    /**
+     * updateClusterCert
+     *
+     */
+    @Test
+    public void updateClusterCertTest() {
+        UpdateClusterCertRequest updateClusterCertRequest = new UpdateClusterCertRequest();
+        updateClusterCertRequest.setClusterID("");
+        updateClusterCertRequest.setConfigureAPIServerCertSAN(null);
+        UpdateClusterCertResponse response = cceClient.updateClusterCert(updateClusterCertRequest);
+        System.out.println(response);
+    }
+    /**
+     * updateClusterDeleteProtec
+     *
+     */
+    @Test
+    public void updateClusterDeleteProtecTest() {
+        UpdateClusterDeleteProtecRequest updateClusterDeleteProtecRequest = new UpdateClusterDeleteProtecRequest();
+        updateClusterDeleteProtecRequest.setClusterID("");
+        updateClusterDeleteProtecRequest.setForbidDelete(false);
+        UpdateClusterDeleteProtecResponse response = cceClient.updateClusterDeleteProtec(updateClusterDeleteProtecRequest);
+        System.out.println(response);
+    }
+    /**
+     * updateClusterDiskEncryp
+     *
+     */
+    @Test
+    public void updateClusterDiskEncrypTest() {
+        UpdateClusterDiskEncrypRequest updateClusterDiskEncrypRequest = new UpdateClusterDiskEncrypRequest();
+        updateClusterDiskEncrypRequest.setClusterID("");
+        updateClusterDiskEncrypRequest.setConfigureKMSEncryption(null);
+        UpdateClusterDiskEncrypResponse response = cceClient.updateClusterDiskEncryp(updateClusterDiskEncrypRequest);
         System.out.println(response);
     }
     /**
@@ -691,6 +886,21 @@ public class CceClientTest {
         updateNodeAttributesV2Request.setTaints(new ArrayList<>());
         updateNodeAttributesV2Request.setCceInstancePriority(0);
         UpdateNodeAttributesV2Response response = cceClient.updateNodeAttributesV2(updateNodeAttributesV2Request);
+        System.out.println(response);
+    }
+    /**
+     * upgradeAddon
+     *
+     */
+    @Test
+    public void upgradeAddonTest() {
+        UpgradeAddonRequest upgradeAddonRequest = new UpgradeAddonRequest();
+        upgradeAddonRequest.setClusterID("");
+        upgradeAddonRequest.setName("");
+        upgradeAddonRequest.setTargetVersion("");
+        upgradeAddonRequest.setInstanceName("");
+        upgradeAddonRequest.setParams("");
+        UpgradeAddonResponse response = cceClient.upgradeAddon(upgradeAddonRequest);
         System.out.println(response);
     }
     /**

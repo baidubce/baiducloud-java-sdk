@@ -25,6 +25,9 @@ public class ExampleCreateAShrinkingNodeGroupTaskV2 {
         deleteOption.setDeleteResource(false);
         deleteOption.setDeleteCDSSnapshot(false);
         deleteOption.setMoveOut(false);
+        deleteOption.setDrainNode(false);
+        deleteOption.setRebuild(false);
+        deleteOption.setBatchRefundResource(false);
 
         CreateAShrinkingNodeGroupTaskV2Request createAShrinkingNodeGroupTaskV2Request = new CreateAShrinkingNodeGroupTaskV2Request();
         createAShrinkingNodeGroupTaskV2Request.setClusterID("");

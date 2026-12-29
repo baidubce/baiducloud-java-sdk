@@ -5,37 +5,37 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class Step {
     /**
-     * 
+     * 步骤名称
      */
     private String stepName;
 
     /**
-     * 
+     * 步骤状态，可选 [ todo, doing, paused, done, failed]
      */
     private String stepStatus;
 
     /**
-     * 
+     * 是否准备就绪
      */
     private Boolean ready;
 
     /**
-     * 
+     * 步骤开始时间
      */
     private String startTime;
 
     /**
-     * 
+     * 步骤结束时间
      */
     private String finishedTime;
 
     /**
-     * 
+     * 步骤花费时间
      */
     private Integer costSeconds;
 
     /**
-     * 
+     * 重试次数
      */
     private Integer retryCount;
 
@@ -43,6 +43,11 @@ public class Step {
      * 
      */
     private Object errInfo;
+
+    /**
+     * errorInfo
+     */
+    private ReconcileResponse errorInfo;
 
     public Step setStepName(String stepName) {
         this.stepName = stepName;
@@ -116,10 +121,20 @@ public class Step {
         return this.errInfo;
     }
 
+    public Step setErrorInfo(ReconcileResponse errorInfo) {
+        this.errorInfo = errorInfo;
+        return this;
+    }
+
+    public ReconcileResponse getErrorInfo() {
+        return this.errorInfo;
+    }
+
     @Override
     public String toString() {
         return "Step{" + "stepName=" + stepName + "\n" + "stepStatus=" + stepStatus + "\n" + "ready=" + ready + "\n" + "startTime=" + startTime + "\n" + "finishedTime="
-                + finishedTime + "\n" + "costSeconds=" + costSeconds + "\n" + "retryCount=" + retryCount + "\n" + "errInfo=" + errInfo + "\n" + "}";
+                + finishedTime + "\n" + "costSeconds=" + costSeconds + "\n" + "retryCount=" + retryCount + "\n" + "errInfo=" + errInfo + "\n" + "errorInfo=" + errorInfo + "\n"
+                + "}";
     }
 
 }

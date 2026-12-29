@@ -25,6 +25,9 @@ public class ExampleDeleteNodesClusterScalingV2 {
         deleteOption.setDeleteResource(false);
         deleteOption.setDeleteCDSSnapshot(false);
         deleteOption.setMoveOut(false);
+        deleteOption.setDrainNode(false);
+        deleteOption.setRebuild(false);
+        deleteOption.setBatchRefundResource(false);
 
         DeleteNodesClusterScalingV2Request deleteNodesClusterScalingV2Request = new DeleteNodesClusterScalingV2Request();
         deleteNodesClusterScalingV2Request.setClusterID("");

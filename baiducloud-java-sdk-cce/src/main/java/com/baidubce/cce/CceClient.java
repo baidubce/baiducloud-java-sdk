@@ -23,6 +23,8 @@ import com.baidubce.cce.models.CheckClusterIPCIDRRequest;
 import com.baidubce.cce.models.CheckClusterIPCIDRResponse;
 import com.baidubce.cce.models.CheckContainerNetworkCIDRRequest;
 import com.baidubce.cce.models.CheckContainerNetworkCIDRResponse;
+import com.baidubce.cce.models.CreateAClusterV2Request;
+import com.baidubce.cce.models.CreateAClusterV2Response;
 import com.baidubce.cce.models.CreateAShrinkingNodeGroupTaskV2Request;
 import com.baidubce.cce.models.CreateAShrinkingNodeGroupTaskV2Response;
 import com.baidubce.cce.models.CreateAnAutoscalerV2Request;
@@ -35,10 +37,20 @@ import com.baidubce.cce.models.CreateInspectionRequest;
 import com.baidubce.cce.models.CreateInspectionResponse;
 import com.baidubce.cce.models.CreateNodeGroupV2Request;
 import com.baidubce.cce.models.CreateNodeGroupV2Response;
+import com.baidubce.cce.models.DeleteClusterRequest;
+import com.baidubce.cce.models.DeleteClusterResponse;
 import com.baidubce.cce.models.DeleteNodeGroupV2Request;
 import com.baidubce.cce.models.DeleteNodeGroupV2Response;
 import com.baidubce.cce.models.DeleteNodesClusterScalingV2Request;
 import com.baidubce.cce.models.DeleteNodesClusterScalingV2Response;
+import com.baidubce.cce.models.GetAdminKubeconfigRequest;
+import com.baidubce.cce.models.GetAdminKubeconfigResponse;
+import com.baidubce.cce.models.GetClusterEventStepsRequest;
+import com.baidubce.cce.models.GetClusterEventStepsResponse;
+import com.baidubce.cce.models.GetClusterRequest;
+import com.baidubce.cce.models.GetClusterResponse;
+import com.baidubce.cce.models.GetComponentStatusV2Request;
+import com.baidubce.cce.models.GetComponentStatusV2Response;
 import com.baidubce.cce.models.GetDiagnosisReportDetailRequest;
 import com.baidubce.cce.models.GetDiagnosisReportDetailResponse;
 import com.baidubce.cce.models.GetInspectionItemsRequest;
@@ -65,6 +77,10 @@ import com.baidubce.cce.models.GetTheListOfClusterNodeGroupsV2Response;
 import com.baidubce.cce.models.GetTheListOfClusterNodesV2Request;
 import com.baidubce.cce.models.GetTheListOfClusterNodesV2Response;
 import com.baidubce.cce.models.HasInspectingTaskRequest;
+import com.baidubce.cce.models.InstallAddonRequest;
+import com.baidubce.cce.models.InstallAddonResponse;
+import com.baidubce.cce.models.ListClustersRequest;
+import com.baidubce.cce.models.ListClustersResponse;
 import com.baidubce.cce.models.ListDiagnosisReportsRequest;
 import com.baidubce.cce.models.ListDiagnosisReportsResponse;
 import com.baidubce.cce.models.ModifyIGAutoScalerRequest;
@@ -87,12 +103,24 @@ import com.baidubce.cce.models.StepsToObtainNodeEventsV2Request;
 import com.baidubce.cce.models.StepsToObtainNodeEventsV2Response;
 import com.baidubce.cce.models.SynchronizeNodeMetadataV2Request;
 import com.baidubce.cce.models.SynchronizeNodeMetadataV2Response;
+import com.baidubce.cce.models.UnInstallAddonRequest;
+import com.baidubce.cce.models.UnInstallAddonResponse;
+import com.baidubce.cce.models.UpdateAddonRequest;
+import com.baidubce.cce.models.UpdateAddonResponse;
 import com.baidubce.cce.models.UpdateAutoscalerConfigurationV2Request;
 import com.baidubce.cce.models.UpdateAutoscalerConfigurationV2Response;
+import com.baidubce.cce.models.UpdateClusterCertRequest;
+import com.baidubce.cce.models.UpdateClusterCertResponse;
+import com.baidubce.cce.models.UpdateClusterDeleteProtecRequest;
+import com.baidubce.cce.models.UpdateClusterDeleteProtecResponse;
+import com.baidubce.cce.models.UpdateClusterDiskEncrypRequest;
+import com.baidubce.cce.models.UpdateClusterDiskEncrypResponse;
 import com.baidubce.cce.models.UpdateInspectionItemsRequest;
 import com.baidubce.cce.models.UpdateInspectionSubscriptionConfigRequest;
 import com.baidubce.cce.models.UpdateNodeAttributesV2Request;
 import com.baidubce.cce.models.UpdateNodeAttributesV2Response;
+import com.baidubce.cce.models.UpgradeAddonRequest;
+import com.baidubce.cce.models.UpgradeAddonResponse;
 import com.baidubce.cce.models.ViewTaskDetailsV2Request;
 import com.baidubce.cce.models.ViewTaskDetailsV2Response;
 
@@ -108,36 +136,44 @@ public class CceClient extends AbstractBceClient {
     private static final String CONSTANT_INSTANCEGROUP = "instancegroup";
     private static final String CONSTANT_INSTANCE_GROUP_I_D = "[instanceGroupID]";
     private static final String CONSTANT_ATTACH_INSTANCES = "attachInstances";
-    private static final String CONSTANT_INSTANCE_SCALE_DOWN = "instanceScaleDown";
-    private static final String CONSTANT_AUTOSCALER = "autoscaler";
-    private static final String CONSTANT_NET = "net";
-    private static final String CONSTANT_RECOMMEND_CLUSTERIP_CIDR = "recommend_clusterip_cidr";
     private static final String CONSTANT_DIAGNOSIS = "diagnosis";
     private static final String CONSTANT_REPORT = "report";
+    private static final String CONSTANT_ADDON = "addon";
     private static final String CONSTANT_INSPECTION = "inspection";
+    private static final String CONSTANT_AUTOSCALER = "autoscaler";
+    private static final String CONSTANT_NET = "net";
     private static final String CONSTANT_RECOMMEND_CONTAINER_CIDR = "recommend_container_cidr";
+    private static final String CONSTANT_KUBECONFIG = "kubeconfig";
+    private static final String CONSTANT_ADMIN = "admin";
     private static final String CONSTANT_REPLICAS = "replicas";
     private static final String CONSTANT_TASKS = "tasks";
     private static final String CONSTANT_INSTANCES = "instances";
-    private static final String CONSTANT_CHECK_CLUSTERIP_CIDR = "check_clusterip_cidr";
-    private static final String CONSTANT_INSPECTION_PLAN = "inspection_plan";
     private static final String CONSTANT_SYNC = "sync";
     private static final String CONSTANT_DIAGNOSES = "diagnoses";
+    private static final String CONSTANT_KMSENCRYPTION = "kmsencryption";
+    private static final String CONSTANT_INSTANCE = "instance";
+    private static final String CONSTANT_CHECK_AUXILIARYIP_CIDR = "check_auxiliaryip_cidr";
+    private static final String CONSTANT_UPGRADE = "upgrade";
+    private static final String CONSTANT_FORBIDDELETE = "forbiddelete";
+    private static final String CONSTANT_SCALEUP = "scaleup";
+    private static final String CONSTANT_INSPECTIONS = "inspections";
+    private static final String CONSTANT_INSTANCE_SCALE_DOWN = "instanceScaleDown";
+    private static final String CONSTANT_RECOMMEND_CLUSTERIP_CIDR = "recommend_clusterip_cidr";
+    private static final String CONSTANT_APISERVERCERTSAN = "apiservercertsan";
+    private static final String CONSTANT_CHECK_CLUSTERIP_CIDR = "check_clusterip_cidr";
+    private static final String CONSTANT_INSPECTION_PLAN = "inspection_plan";
     private static final String CONSTANT_API = "api";
     private static final String CONSTANT_CCE = "cce";
     private static final String CONSTANT_ARTIFACT_SERVICE = "artifact-service";
     private static final String CONSTANT_V1 = "v1";
     private static final String CONSTANT_MACHINE_SPECS = "machine-specs";
-    private static final String CONSTANT_INSTANCE = "instance";
     private static final String CONSTANT_INSPECTION_REPORTER_TYPE = "inspection_reporter_type";
     private static final String CONSTANT_EVENT = "event";
-    private static final String CONSTANT_CHECK_AUXILIARYIP_CIDR = "check_auxiliaryip_cidr";
     private static final String CONSTANT_INSPECTION_ITEMS = "inspection_items";
     private static final String CONSTANT_TASK = "task";
-    private static final String CONSTANT_SCALEUP = "scaleup";
     private static final String CONSTANT_INSPECTION_LATEST_REPORT = "inspection_latest_report";
-    private static final String CONSTANT_INSPECTIONS = "inspections";
     private static final String CONSTANT_CHECK_CONTAINER_NETWORK_CIDR = "check_container_network_cidr";
+    private static final String CONSTANT_CLUSTERS = "clusters";
     private static final String CONSTANT_SCALEDOWN = "scaledown";
 
     /**
@@ -205,6 +241,18 @@ public class CceClient extends AbstractBceClient {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_V2, CONSTANT_NET, CONSTANT_CHECK_CONTAINER_NETWORK_CIDR);
         RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
         return invokeHttpClient(internalRequest, CheckContainerNetworkCIDRResponse.class);
+    }
+
+    /**
+     * createAClusterV2
+     * 
+     * @param request 入参结构体
+     * @return CreateAClusterV2Response
+     */
+    public CreateAClusterV2Response createAClusterV2(CreateAClusterV2Request request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_V2, CONSTANT_CLUSTER);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, CreateAClusterV2Response.class);
     }
 
     /**
@@ -301,6 +349,26 @@ public class CceClient extends AbstractBceClient {
     }
 
     /**
+     * deleteCluster
+     * 
+     * @param request 入参结构体
+     * @return DeleteClusterResponse
+     */
+    public DeleteClusterResponse deleteCluster(DeleteClusterRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.DELETE, CONSTANT_V2, CONSTANT_CLUSTER, request.getClusterID());
+        if (request.getDeleteResource() != null) {
+            internalRequest.addParameter("deleteResource", String.valueOf(request.getDeleteResource()));
+        }
+        if (request.getDeleteCDSSnapshot() != null) {
+            internalRequest.addParameter("deleteCDSSnapshot", String.valueOf(request.getDeleteCDSSnapshot()));
+        }
+        if (request.getMoveOut() != null) {
+            internalRequest.addParameter("moveOut", String.valueOf(request.getMoveOut()));
+        }
+        return invokeHttpClient(internalRequest, DeleteClusterResponse.class);
+    }
+
+    /**
      * deleteNodeGroupV2
      * 
      * @param request 入参结构体
@@ -328,6 +396,54 @@ public class CceClient extends AbstractBceClient {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.PUT, CONSTANT_V2, CONSTANT_CLUSTER, request.getClusterID(), CONSTANT_INSTANCES);
         RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
         return invokeHttpClient(internalRequest, DeleteNodesClusterScalingV2Response.class);
+    }
+
+    /**
+     * getAdminKubeconfig
+     * 
+     * @param request 入参结构体
+     * @return GetAdminKubeconfigResponse
+     */
+    public GetAdminKubeconfigResponse getAdminKubeconfig(GetAdminKubeconfigRequest request) {
+        InternalRequest internalRequest =
+                this.createRequest(request, HttpMethodName.GET, CONSTANT_V2, CONSTANT_KUBECONFIG, request.getClusterID(), CONSTANT_ADMIN, request.getType());
+        return invokeHttpClient(internalRequest, GetAdminKubeconfigResponse.class);
+    }
+
+    /**
+     * getCluster
+     * 
+     * @param request 入参结构体
+     * @return GetClusterResponse
+     */
+    public GetClusterResponse getCluster(GetClusterRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, CONSTANT_V2, CONSTANT_CLUSTER, request.getClusterID());
+        return invokeHttpClient(internalRequest, GetClusterResponse.class);
+    }
+
+    /**
+     * getClusterEventSteps
+     * 
+     * @param request 入参结构体
+     * @return GetClusterEventStepsResponse
+     */
+    public GetClusterEventStepsResponse getClusterEventSteps(GetClusterEventStepsRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, CONSTANT_V2, CONSTANT_EVENT, CONSTANT_CLUSTER, request.getClusterID());
+        return invokeHttpClient(internalRequest, GetClusterEventStepsResponse.class);
+    }
+
+    /**
+     * getComponentStatusV2
+     * 
+     * @param request 入参结构体
+     * @return GetComponentStatusV2Response
+     */
+    public GetComponentStatusV2Response getComponentStatusV2(GetComponentStatusV2Request request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, CONSTANT_V2, CONSTANT_CLUSTER, request.getClusterID(), CONSTANT_ADDON);
+        if (request.getAddons() != null) {
+            internalRequest.addParameter("addons", request.getAddons());
+        }
+        return invokeHttpClient(internalRequest, GetComponentStatusV2Response.class);
     }
 
     /**
@@ -569,6 +685,47 @@ public class CceClient extends AbstractBceClient {
     }
 
     /**
+     * installAddon
+     * 
+     * @param request 入参结构体
+     * @return InstallAddonResponse
+     */
+    public InstallAddonResponse installAddon(InstallAddonRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.POST, CONSTANT_V2, CONSTANT_CLUSTER, request.getClusterID(), CONSTANT_ADDON);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, InstallAddonResponse.class);
+    }
+
+    /**
+     * listClusters
+     * 
+     * @param request 入参结构体
+     * @return ListClustersResponse
+     */
+    public ListClustersResponse listClusters(ListClustersRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.GET, CONSTANT_V2, CONSTANT_CLUSTERS);
+        if (request.getKeywordType() != null) {
+            internalRequest.addParameter("keywordType", request.getKeywordType());
+        }
+        if (request.getKeyword() != null) {
+            internalRequest.addParameter("keyword", request.getKeyword());
+        }
+        if (request.getOrderBy() != null) {
+            internalRequest.addParameter("orderBy", request.getOrderBy());
+        }
+        if (request.getOrder() != null) {
+            internalRequest.addParameter("order", request.getOrder());
+        }
+        if (request.getPageNo() != null) {
+            internalRequest.addParameter("pageNo", String.valueOf(request.getPageNo()));
+        }
+        if (request.getPageSize() != null) {
+            internalRequest.addParameter("pageSize", String.valueOf(request.getPageSize()));
+        }
+        return invokeHttpClient(internalRequest, ListClustersResponse.class);
+    }
+
+    /**
      * listDiagnosisReports
      * 
      * @param request 入参结构体
@@ -757,6 +914,30 @@ public class CceClient extends AbstractBceClient {
     }
 
     /**
+     * unInstallAddon
+     * 
+     * @param request 入参结构体
+     * @return UnInstallAddonResponse
+     */
+    public UnInstallAddonResponse unInstallAddon(UnInstallAddonRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.DELETE, CONSTANT_V2, CONSTANT_CLUSTER, request.getClusterID(), CONSTANT_ADDON);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, UnInstallAddonResponse.class);
+    }
+
+    /**
+     * updateAddon
+     * 
+     * @param request 入参结构体
+     * @return UpdateAddonResponse
+     */
+    public UpdateAddonResponse updateAddon(UpdateAddonRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.PUT, CONSTANT_V2, CONSTANT_CLUSTER, request.getClusterID(), CONSTANT_ADDON);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, UpdateAddonResponse.class);
+    }
+
+    /**
      * updateAutoscalerConfigurationV2
      * 
      * @param request 入参结构体
@@ -766,6 +947,42 @@ public class CceClient extends AbstractBceClient {
         InternalRequest internalRequest = this.createRequest(request, HttpMethodName.PUT, CONSTANT_V2, CONSTANT_AUTOSCALER, request.getClusterID());
         RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
         return invokeHttpClient(internalRequest, UpdateAutoscalerConfigurationV2Response.class);
+    }
+
+    /**
+     * updateClusterCert
+     * 
+     * @param request 入参结构体
+     * @return UpdateClusterCertResponse
+     */
+    public UpdateClusterCertResponse updateClusterCert(UpdateClusterCertRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.PUT, CONSTANT_V2, CONSTANT_CLUSTER, request.getClusterID(), CONSTANT_APISERVERCERTSAN);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, UpdateClusterCertResponse.class);
+    }
+
+    /**
+     * updateClusterDeleteProtec
+     * 
+     * @param request 入参结构体
+     * @return UpdateClusterDeleteProtecResponse
+     */
+    public UpdateClusterDeleteProtecResponse updateClusterDeleteProtec(UpdateClusterDeleteProtecRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.PUT, CONSTANT_V2, CONSTANT_CLUSTER, request.getClusterID(), CONSTANT_FORBIDDELETE);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, UpdateClusterDeleteProtecResponse.class);
+    }
+
+    /**
+     * updateClusterDiskEncryp
+     * 
+     * @param request 入参结构体
+     * @return UpdateClusterDiskEncrypResponse
+     */
+    public UpdateClusterDiskEncrypResponse updateClusterDiskEncryp(UpdateClusterDiskEncrypRequest request) {
+        InternalRequest internalRequest = this.createRequest(request, HttpMethodName.PUT, CONSTANT_V2, CONSTANT_CLUSTER, request.getClusterID(), CONSTANT_KMSENCRYPTION);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, UpdateClusterDiskEncrypResponse.class);
     }
 
     /**
@@ -800,6 +1017,19 @@ public class CceClient extends AbstractBceClient {
                 this.createRequest(request, HttpMethodName.PUT, CONSTANT_V2, CONSTANT_CLUSTER, request.getClusterID(), CONSTANT_INSTANCE, request.getInstanceID());
         RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
         return invokeHttpClient(internalRequest, UpdateNodeAttributesV2Response.class);
+    }
+
+    /**
+     * upgradeAddon
+     * 
+     * @param request 入参结构体
+     * @return UpgradeAddonResponse
+     */
+    public UpgradeAddonResponse upgradeAddon(UpgradeAddonRequest request) {
+        InternalRequest internalRequest =
+                this.createRequest(request, HttpMethodName.POST, CONSTANT_V2, CONSTANT_CLUSTER, request.getClusterID(), CONSTANT_ADDON, CONSTANT_UPGRADE);
+        RequestBodyUtils.fillPayloadAsJson(internalRequest, request);
+        return invokeHttpClient(internalRequest, UpgradeAddonResponse.class);
     }
 
     /**

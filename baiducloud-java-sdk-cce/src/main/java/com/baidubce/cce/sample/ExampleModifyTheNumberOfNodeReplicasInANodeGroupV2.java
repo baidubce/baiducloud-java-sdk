@@ -25,6 +25,9 @@ public class ExampleModifyTheNumberOfNodeReplicasInANodeGroupV2 {
         deleteOption.setDeleteResource(false);
         deleteOption.setDeleteCDSSnapshot(false);
         deleteOption.setMoveOut(false);
+        deleteOption.setDrainNode(false);
+        deleteOption.setRebuild(false);
+        deleteOption.setBatchRefundResource(false);
 
         ModifyTheNumberOfNodeReplicasInANodeGroupV2Request modifyTheNumberOfNodeReplicasInANodeGroupV2Request = new ModifyTheNumberOfNodeReplicasInANodeGroupV2Request();
         modifyTheNumberOfNodeReplicasInANodeGroupV2Request.setClusterID("");
